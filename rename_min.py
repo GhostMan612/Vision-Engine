@@ -1,3 +1,8 @@
+#!/usr/bin/env python3
+# ============================================================
+# As Above, So Below. As Within, So Without.
+# The Future Dictates the Past and the Past is Always Present.
+# ============================================================
 import argparse
 import os
 import sys
@@ -46,7 +51,9 @@ def main(argv=None):
         candidates.append((e, e.with_name(s)))
     candidate_srcs = {s for s, _ in candidates}
     for e, t in candidates:
-        if t.exists() and t not in candidate_srcs:
+        # lexists, not exists: Path.exists() returns False for a dangling
+        # symlink, so a plain exists() check would plan a rename over one.
+        if (t.is_symlink() or t.exists()) and t not in candidate_srcs:
             print(f"SKIP {e.name} -> {t.name} (exists)")
             skipped += 1
             continue
@@ -67,11 +74,18 @@ def main(argv=None):
         skipped += 1
     n = 0
     for s, t in ordered:
-        if t.exists():
+        # lexists, not exists: a dangling symlink must block the rename
+        # exactly as an existing file does.
+        if t.is_symlink() or t.exists():
             print(f"SKIP {s.name} (exists)")
             skipped += 1
             continue
-        os.rename(s, t)
+        try:
+            os.rename(s, t)
+        except OSError as exc:
+            print(f"ERROR: {s.name} -> {t.name}: {exc}")
+            skipped += 1
+            continue
         print(f"{s.name} -> {t.name}")
         n += 1
     print(f"{n}/{len(ops)} renamed")
