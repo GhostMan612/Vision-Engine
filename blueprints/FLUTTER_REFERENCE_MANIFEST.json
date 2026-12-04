@@ -1054,18 +1054,18 @@
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/renamer/RenameExecution.kt",
-      "bytes": 14836,
-      "sha256": "531a3920c75ac7954c751e6140dc5fe71a639fcfc381aba3834e8358c7e44542"
+      "bytes": 16719,
+      "sha256": "6f295ee6617052c8f2fba6af5abb0ed5bb4e2ff2e66d48490d8ddc44372b143e"
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/renamer/RenamerScreen.kt",
-      "bytes": 9812,
-      "sha256": "2269bf1ea62c4022a3ecff52d42d34199ba6c3e8eff1dfc6a66f3683d4d0b053"
+      "bytes": 10956,
+      "sha256": "d306f90f382c3306e75186e329fb4a2d0da54cbe73199bb7f226e498857e185b"
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/renamer/RenamerViewModel.kt",
-      "bytes": 15884,
-      "sha256": "597215bb9375295e820db8cb9b1234a7811a655d448841e7b66f762497279e1f"
+      "bytes": 23326,
+      "sha256": "be3730b56a79f56c4dc69dd441c1479043d59257365efb1e6526d1eda97884ae"
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/renamer/SafRenameBackend.kt",
@@ -1104,8 +1104,8 @@
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/renamer/RenameExecutionTest.kt",
-      "bytes": 22663,
-      "sha256": "b9b6fc28f7fc10efa3cd009ca69115534199a2799eec41da7fb3291a964f4775"
+      "bytes": 24868,
+      "sha256": "7a66f26def4f47d461e45b3cd55c9d61c7ee8f591c19e07178d959adf13382e1"
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/renamer/RenamerScreenTest.kt",
@@ -1114,8 +1114,8 @@
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/renamer/RenamerViewModelTest.kt",
-      "bytes": 10133,
-      "sha256": "8d93e87db22421955317c96b573224453e18ab108ab0d53a58ed4548078acc0a"
+      "bytes": 14315,
+      "sha256": "7bd3576df03bd80cd7467dbda0d73c22db2cafb62ff29a2480ba747a6f6a6670"
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/renamer/SafRenameBackendTest.kt",
@@ -1249,13 +1249,13 @@
     },
     {
       "path": "native/vision-core/src/main/kotlin/com/visionengine/core/rename/Manifest.kt",
-      "bytes": 8230,
-      "sha256": "b2ea783c245479f5826db50b6b5acaf145306944b1f30cdfa0afb808bb8252f7"
+      "bytes": 9938,
+      "sha256": "603a02fe0e08bb32b360509f1c01bda6235107ee3d1c287fe287437f19b6d7a2"
     },
     {
       "path": "native/vision-core/src/main/kotlin/com/visionengine/core/rename/Plan.kt",
-      "bytes": 4426,
-      "sha256": "5ed5b51d8d60f6dc3b14cfb08d42478ce7cce0640e46d26665f07ec7359930cc"
+      "bytes": 5506,
+      "sha256": "e26c25917fd2933764e5da1b5a2edfdb681a45fb4aa0a8a4cb319b4737426227"
     },
     {
       "path": "native/vision-core/src/main/kotlin/com/visionengine/core/rename/Prefix.kt",
@@ -1319,13 +1319,13 @@
     },
     {
       "path": "native/vision-core/src/test/kotlin/com/visionengine/core/rename/ManifestTest.kt",
-      "bytes": 5916,
-      "sha256": "f07799a620c2fdfbe7b3bd04cc058d7b2023e912fae03c44ba45869eb564e677"
+      "bytes": 7569,
+      "sha256": "7a3c800374dd73652d9eb58d056cee90a066e9217173881f2abd38cecd440293"
     },
     {
       "path": "native/vision-core/src/test/kotlin/com/visionengine/core/rename/PlanTest.kt",
-      "bytes": 6275,
-      "sha256": "7089c10f58c24cfd646eabe5570c1220945c199df0f2c2c95219fd0dfc48a3bb"
+      "bytes": 7481,
+      "sha256": "752bf78c03cc67ec87e125c9c2db34166ba072515fcbd72071bae7318a0d2fdb"
     },
     {
       "path": "native/vision-core/src/test/kotlin/com/visionengine/core/rename/RenameGoldenTest.kt",
@@ -1690,6 +1690,6 @@
   ],
   "counts": {
     "files": 337,
-    "bytes": 12549186
+    "bytes": 12571689
   }
 }
