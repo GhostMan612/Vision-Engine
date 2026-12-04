@@ -5,7 +5,9 @@
 # repo's second workflow tried to build a package that does not exist.
 # For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python
 
+
 name: Python application
+
 
 on:
   push:
@@ -13,13 +15,17 @@ on:
   pull_request:
     branches: [ "main" ]
 
+
 permissions:
   contents: read
+
 
 jobs:
   build:
 
+
     runs-on: ubuntu-latest
+
 
     steps:
     - uses: actions/checkout@v4
@@ -34,10 +40,14 @@ jobs:
     - name: Lint with flake8
       run: |
         # stop the build if there are Python syntax errors or undefined names
-        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+        flake8 . --count --select=E9,F63,F7,F82,F401 --show-source --statistics
         # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
         flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
     - name: Test with pytest
       run: |
         python -m py_compile rename_camera_prefixes.py rename_min.py tools/*.py
         pytest -q tests/
+    - name: Verify reference manifest
+      run: |
+        python tools/verify_reference.py
+        python tools/make_reference_manifest.py --check
