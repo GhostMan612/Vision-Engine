@@ -3,41 +3,13 @@
 // The Future Dictates the Past and the Past is Always Present.
 // ============================================================
 
-enum ManipKind { shiftDateTime, stripGps, setOrientation, crop, resize }
+enum ManipKind { shiftDateTime, stripGps, setOrientation }
 
 String kindName(ManipKind kind) => switch (kind) {
       ManipKind.shiftDateTime => 'Date shift',
       ManipKind.stripGps => 'GPS strip',
       ManipKind.setOrientation => 'Orientation fix',
-      ManipKind.crop => 'Crop',
-      ManipKind.resize => 'Resize',
     };
-
-bool isExifKind(ManipKind kind) => switch (kind) {
-      ManipKind.shiftDateTime ||
-      ManipKind.stripGps ||
-      ManipKind.setOrientation =>
-        true,
-      ManipKind.crop || ManipKind.resize => false,
-    };
-
-class ManipPlan {
-  const ManipPlan({
-    required this.kind,
-    required this.sourcePath,
-    required this.destinationPath,
-    this.before,
-    this.after,
-    required this.overwriteInPlace,
-  });
-
-  final ManipKind kind;
-  final String sourcePath;
-  final String destinationPath;
-  final String? before;
-  final String? after;
-  final bool overwriteInPlace;
-}
 
 class ManipReceipt {
   const ManipReceipt({
@@ -52,5 +24,25 @@ class ManipReceipt {
   final bool changed;
   final bool verified;
   final List<String> warnings;
+
+  /// Outcome of the post-op re-read against the expected end state:
+  /// 're-read ok: ...', 're-read mismatch: ...', or an inconclusive note.
+  /// Never empty after an op that reached the re-read step.
   final String reRead;
+
+  ManipReceipt copyWith({
+    ManipKind? kind,
+    bool? changed,
+    bool? verified,
+    List<String>? warnings,
+    String? reRead,
+  }) {
+    return ManipReceipt(
+      kind: kind ?? this.kind,
+      changed: changed ?? this.changed,
+      verified: verified ?? this.verified,
+      warnings: warnings ?? this.warnings,
+      reRead: reRead ?? this.reRead,
+    );
+  }
 }
