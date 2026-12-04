@@ -1,0 +1,285 @@
+[
+  {
+    "name": "leading_only",
+    "files": [
+      "20200101_plain.jpg",
+      "IMG_20260905_110523079_HDR.jpg",
+      "MY_IMG_foo.jpg",
+      "VID_20260902_200800398.mp4"
+    ],
+    "dirs": [],
+    "symlinks": {},
+    "opts": {},
+    "planned": [
+      [
+        "IMG_20260905_110523079_HDR.jpg",
+        "20260905_110523079_HDR.jpg"
+      ],
+      [
+        "VID_20260902_200800398.mp4",
+        "20260902_200800398.mp4"
+      ]
+    ],
+    "collisions": [],
+    "counts": {
+      "scanned": 4,
+      "planned": 2,
+      "skippedNoPrefix": 2,
+      "skippedIsDir": 0,
+      "skippedEmptyResult": 0,
+      "collisions": 0
+    },
+    "skippedSymlink": 0
+  },
+  {
+    "name": "case_gate_default",
+    "files": [
+      "IMG_upper.jpg",
+      "img_lower.jpg",
+      "vid_lower.mp4"
+    ],
+    "dirs": [],
+    "symlinks": {},
+    "opts": {},
+    "planned": [
+      [
+        "IMG_upper.jpg",
+        "upper.jpg"
+      ]
+    ],
+    "collisions": [],
+    "counts": {
+      "scanned": 3,
+      "planned": 1,
+      "skippedNoPrefix": 2,
+      "skippedIsDir": 0,
+      "skippedEmptyResult": 0,
+      "collisions": 0
+    },
+    "skippedSymlink": 0
+  },
+  {
+    "name": "case_gate_ignore",
+    "files": [
+      "IMG_upper.jpg",
+      "img_lower.jpg",
+      "vid_lower.mp4"
+    ],
+    "dirs": [],
+    "symlinks": {},
+    "opts": {
+      "ignore_case": true
+    },
+    "planned": [
+      [
+        "IMG_upper.jpg",
+        "upper.jpg"
+      ],
+      [
+        "img_lower.jpg",
+        "lower.jpg"
+      ],
+      [
+        "vid_lower.mp4",
+        "lower.mp4"
+      ]
+    ],
+    "collisions": [],
+    "counts": {
+      "scanned": 3,
+      "planned": 3,
+      "skippedNoPrefix": 0,
+      "skippedIsDir": 0,
+      "skippedEmptyResult": 0,
+      "collisions": 0
+    },
+    "skippedSymlink": 0
+  },
+  {
+    "name": "empty_skip",
+    "files": [
+      "IMG_",
+      "IMG_ok.jpg",
+      "VID_"
+    ],
+    "dirs": [],
+    "symlinks": {},
+    "opts": {},
+    "planned": [
+      [
+        "IMG_ok.jpg",
+        "ok.jpg"
+      ]
+    ],
+    "collisions": [],
+    "counts": {
+      "scanned": 3,
+      "planned": 1,
+      "skippedNoPrefix": 0,
+      "skippedIsDir": 0,
+      "skippedEmptyResult": 2,
+      "collisions": 0
+    },
+    "skippedSymlink": 0
+  },
+  {
+    "name": "collision_trio",
+    "files": [
+      "A.jpg",
+      "C.jpg",
+      "D.jpg",
+      "IMG_A.jpg",
+      "IMG_B.jpg",
+      "IMG_C.jpg",
+      "IMG_D.jpg",
+      "VID_B.jpg"
+    ],
+    "dirs": [],
+    "symlinks": {},
+    "opts": {},
+    "planned": [
+      [
+        "IMG_B.jpg",
+        "B.jpg"
+      ]
+    ],
+    "collisions": [
+      "IMG_A.jpg -> A.jpg (target exists)",
+      "IMG_C.jpg -> C.jpg (target exists)",
+      "IMG_D.jpg -> D.jpg (target exists)",
+      "VID_B.jpg -> B.jpg (duplicate target in batch)"
+    ],
+    "counts": {
+      "scanned": 8,
+      "planned": 1,
+      "skippedNoPrefix": 3,
+      "skippedIsDir": 0,
+      "skippedEmptyResult": 0,
+      "collisions": 4
+    },
+    "skippedSymlink": 0
+  },
+  {
+    "name": "recursive",
+    "files": [
+      "IMG_top.jpg",
+      "sub/IMG_nested.jpg",
+      "sub/keep.jpg"
+    ],
+    "dirs": [
+      "sub"
+    ],
+    "symlinks": {},
+    "opts": {
+      "recursive": true
+    },
+    "planned": [
+      [
+        "IMG_nested.jpg",
+        "nested.jpg"
+      ],
+      [
+        "IMG_top.jpg",
+        "top.jpg"
+      ]
+    ],
+    "collisions": [],
+    "counts": {
+      "scanned": 4,
+      "planned": 2,
+      "skippedNoPrefix": 1,
+      "skippedIsDir": 1,
+      "skippedEmptyResult": 0,
+      "collisions": 0
+    },
+    "skippedSymlink": 0
+  },
+  {
+    "name": "custom_prefix",
+    "files": [
+      "IMG_c.jpg",
+      "PHOTO_a.jpg",
+      "VIDEO_b.mp4"
+    ],
+    "dirs": [],
+    "symlinks": {},
+    "opts": {
+      "prefixes": [
+        "PHOTO_",
+        "VIDEO_"
+      ]
+    },
+    "planned": [
+      [
+        "PHOTO_a.jpg",
+        "a.jpg"
+      ],
+      [
+        "VIDEO_b.mp4",
+        "b.mp4"
+      ]
+    ],
+    "collisions": [],
+    "counts": {
+      "scanned": 3,
+      "planned": 2,
+      "skippedNoPrefix": 1,
+      "skippedIsDir": 0,
+      "skippedEmptyResult": 0,
+      "collisions": 0
+    },
+    "skippedSymlink": 0
+  },
+  {
+    "name": "subdir_entry",
+    "files": [
+      "IMG_top.jpg"
+    ],
+    "dirs": [
+      "sub"
+    ],
+    "symlinks": {},
+    "opts": {},
+    "planned": [
+      [
+        "IMG_top.jpg",
+        "top.jpg"
+      ]
+    ],
+    "collisions": [],
+    "counts": {
+      "scanned": 2,
+      "planned": 1,
+      "skippedNoPrefix": 0,
+      "skippedIsDir": 1,
+      "skippedEmptyResult": 0,
+      "collisions": 0
+    },
+    "skippedSymlink": 0
+  },
+  {
+    "name": "symlink_destination",
+    "files": [
+      "IMG_A.jpg"
+    ],
+    "dirs": [],
+    "symlinks": {
+      "A.jpg": "missing-dest",
+      "IMG_link.jpg": "IMG_A.jpg"
+    },
+    "opts": {},
+    "planned": [],
+    "collisions": [
+      "IMG_A.jpg -> A.jpg (target exists)"
+    ],
+    "counts": {
+      "scanned": 3,
+      "planned": 0,
+      "skippedNoPrefix": 0,
+      "skippedIsDir": 0,
+      "skippedEmptyResult": 0,
+      "collisions": 1
+    },
+    "skippedSymlink": 2
+  }
+]

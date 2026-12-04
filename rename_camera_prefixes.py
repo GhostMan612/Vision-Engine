@@ -51,8 +51,10 @@ python rename_camera_prefixes.py "C:\\photos\\camera" --execute --recursive
 
 Exit codes
 ----------
-0 = success, 1 = usage error, 2 = collisions, skips, or errors (dry-run and
-execute alike — a partial run is not silent success).
+0 = success (clean run, or clean undo).
+1 = fatal error: target is not a directory, manifest not found.
+2 = usage error (argparse exits 2) or collisions, skips, or errors
+    (dry-run and execute alike — a partial run is not silent success).
 """
 
 from __future__ import annotations
@@ -61,6 +63,7 @@ import argparse
 import csv
 import logging
 import os
+import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -121,16 +124,30 @@ def strip_leading_prefix(
 
     ONLY strips at position 0. Never strips mid-string occurrences.
     Returns None (not empty string) when there is no match, so callers can
-    distinguish "skip" from "would become empty".
+    distinguish "skip" from "would become empty". Empty prefixes never
+    match (an empty prefix would match every filename and plan a self-rename).
     """
-    name_cmp = filename if case_sensitive else filename.upper()
     for prefix in prefixes:
-        p_cmp = prefix if case_sensitive else prefix.upper()
-        if name_cmp.startswith(p_cmp):
-            stripped = filename[len(prefix):]  # len is same regardless of case
-            if not stripped:
-                return ""  # signals empty-result -> caller must skip
-            return stripped
+        if not prefix:
+            continue
+        if case_sensitive:
+            if filename.startswith(prefix):
+                stripped = filename[len(prefix):]
+                if not stripped:
+                    return ""  # signals empty-result -> caller must skip
+                return stripped
+        else:
+            # Case-insensitive match must slice by the length of the text
+            # actually matched in the filename, not by len(prefix): case
+            # folding can change length ('ß'.upper() -> 'SS'), so slicing
+            # by the prefix length mangles the name. re.IGNORECASE returns
+            # the exact span in the original string.
+            match = re.match(re.escape(prefix), filename, re.IGNORECASE)
+            if match:
+                stripped = filename[match.end():]
+                if not stripped:
+                    return ""  # signals empty-result -> caller must skip
+                return stripped
     return None
 
 
@@ -308,24 +325,39 @@ def undo_from_manifest(manifest_path: Path, logger: logging.Logger, dry_run: boo
     restored = 0
     errors: List[str] = []
     with manifest_path.open("r", newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-    pending = {}
-    for row in reversed(rows):
+        reader = csv.DictReader(f)
+        rows = list(reader)
+    required = set(MANIFEST_FIELDNAMES)
+    present = set(reader.fieldnames or [])
+    missing = sorted(required - present)
+    if missing:
+        errors.append(
+            "ERROR: manifest is missing required column(s): "
+            + ", ".join(missing)
+            + " — refusing to undo from a malformed manifest"
+        )
+        return restored, errors
+    # Keyed by row index, not by new_path: two rows may legitimately share
+    # a new_path (duplicate manifest rows), and keying by new_path silently
+    # collapses them so one restore is lost.
+    pending: dict[int, dict] = {}
+    for i, row in enumerate(reversed(rows)):
         if row.get("status") and row["status"] != "renamed":
             # A dry-run ("planned") or skipped row was never renamed; there
             # is nothing to restore. Skipping here is what stops a dry-run
             # manifest from undoing renames that never happened.
             errors.append(f"SKIP (not a completed rename): {row['new_name']} (status={row['status']})")
             continue
-        pending[row["new_path"]] = row
+        pending[i] = row
     vacated: set[str] = set()
     while pending:
-        ready = [row for row in reversed(list(pending.values()))
-                 if row["original_path"] not in pending]
+        pending_new = {row["new_path"] for row in pending.values()}
+        ready = [(i, row) for i, row in pending.items()
+                 if row["original_path"] not in pending_new]
         if not ready:
             errors.append("SKIP: cyclic undo dependencies; manual recovery required")
             break
-        for row in ready:
+        for i, row in ready:
             try:
                 new_path = Path(row["new_path"])
                 orig_path = Path(row["original_path"])
@@ -349,7 +381,7 @@ def undo_from_manifest(manifest_path: Path, logger: logging.Logger, dry_run: boo
             except OSError as exc:
                 errors.append(f"ERROR restoring {row.get('new_name', '?')}: {exc}")
             finally:
-                pending.pop(row.get("new_path", ""), None)
+                pending.pop(i, None)
     return restored, errors
 
 
@@ -380,7 +412,10 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
                         help="Restore original names from a manifest CSV instead of renaming.")
     parser.add_argument("--verbose", action="store_true", help="List every file decision.")
     parser.add_argument("--log-file", default=None, help="Also write log output to this file.")
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    if any(p == "" for p in args.prefixes):
+        parser.error("--prefixes must not contain an empty string (it matches every filename)")
+    return args
 
 
 def setup_logging(verbose: bool, log_file: Optional[str]) -> logging.Logger:
@@ -411,6 +446,11 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     # ---- Undo mode ----
     if args.undo:
+        if args.manifest is not None:
+            # --manifest is the output path for rename mode; undo reads the
+            # manifest given to --undo and writes none. Say so loudly
+            # instead of silently ignoring it.
+            logger.warning("--manifest is ignored in --undo mode (undo reads the manifest given to --undo; it writes none)")
         manifest = Path(args.undo)
         if not manifest.is_file():
             logger.error(f"ERROR: manifest not found: {manifest}")

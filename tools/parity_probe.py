@@ -13,6 +13,10 @@ planned ops + collisions + counts. Then proves pure renames preserve bytes
 Run: C:\\venv-hub\\venv\\Scripts\\python.exe tools\\parity_probe.py
 (workdir: C:\\vision engine). Uses the hub interpreter as-is; touches nothing
 outside temp dirs. Exit 0 = full parity, 1 = mismatch.
+Flags: --write-golden writes tools/golden_cases.json (the shared Python
+plan corpus for Dart/Kotlin to consume); --no-dart skips the Dart
+comparisons (Python-side assertions still run) for machines without a
+Dart toolchain — the run reports SKIPPED, not PASS, for those cases.
 """
 
 from __future__ import annotations
@@ -71,9 +75,35 @@ CASES = [
         "opts": {},
     },
     {
-        "name": "chain_sources",
-        "files": ["IMG_VID_a.jpg", "VID_a.jpg"],
+        "name": "recursive",
+        "files": ["IMG_top.jpg", "sub/IMG_nested.jpg", "sub/keep.jpg"],
+        "dirs": ["sub"],
+        "opts": {"recursive": True},
+    },
+    {
+        "name": "custom_prefix",
+        "files": ["PHOTO_a.jpg", "VIDEO_b.mp4", "IMG_c.jpg"],
+        "opts": {"prefixes": ["PHOTO_", "VIDEO_"]},
+    },
+    {
+        "name": "subdir_entry",
+        "files": ["IMG_top.jpg"],
+        "dirs": ["sub"],
         "opts": {},
+    },
+    {
+        # Dart-side comparison skipped: dump_plan's RenameEntry has no
+        # symlink field, so Dart cannot express "this entry is a symlink".
+        # Python behaviour is asserted on its own; the RenameEntry
+        # extension is spec'd for the local model.
+        "name": "symlink_destination",
+        "files": ["IMG_A.jpg"],
+        "symlinks": {"A.jpg": "missing-dest", "IMG_link.jpg": "IMG_A.jpg"},
+        "opts": {},
+        "dart": False,
+        "py_planned": [],
+        "py_collisions": ["IMG_A.jpg -> A.jpg (target exists)"],
+        "py_skipped_symlink": 2,
     },
 ]
 
@@ -109,19 +139,29 @@ def snapshot_hashes(target: Path) -> dict[str, str]:
 def main() -> int:
     logging.basicConfig(level=logging.WARNING)
     truth = load_truth()
-    dart = find_dart()
+    no_dart = "--no-dart" in sys.argv
+    dart = None if no_dart else find_dart()
     failures = 0
+    skipped_dart = 0
+    golden: list[dict] = []
+    write_golden = "--write-golden" in sys.argv
 
     for case in CASES:
         with tempfile.TemporaryDirectory(prefix="ve-parity-") as tmp:
             target = Path(tmp)
+            for dirname in case.get("dirs", []):
+                (target / dirname).mkdir(parents=True, exist_ok=True)
             for name in case["files"]:
-                (target / name).write_bytes(b"SYNTHETIC:" + name.encode())
-            prefixes = ("IMG_", "VID_")
+                path = target / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b"SYNTHETIC:" + name.encode())
+            for link, dest in case.get("symlinks", {}).items():
+                (target / link).symlink_to(target / dest)
+            prefixes = tuple(case["opts"].get("prefixes", ("IMG_", "VID_")))
             report = truth.build_plan(
                 target,
                 prefixes,
-                False,
+                case["opts"].get("recursive", False),
                 not case["opts"].get("ignore_case", False),
             )
             py_planned = sorted(
@@ -136,14 +176,45 @@ def main() -> int:
                 "skippedEmptyResult": report.skipped_empty_result,
                 "collisions": len(report.skipped_collision),
             }
+            golden.append({
+                "name": case["name"],
+                "files": sorted(case["files"]),
+                "dirs": sorted(case.get("dirs", [])),
+                "symlinks": case.get("symlinks", {}),
+                "opts": case["opts"],
+                "planned": [[op.old_name, op.new_name] for op in sorted(report.planned, key=lambda o: o.old_name)],
+                "collisions": py_collisions,
+                "counts": py_counts,
+                "skippedSymlink": report.skipped_symlink,
+            })
+            if not case.get("dart", True):
+                ok = (
+                    [op.old_name for op in report.planned] == case["py_planned"]
+                    and py_collisions == sorted(case["py_collisions"])
+                    and report.skipped_symlink == case["py_skipped_symlink"]
+                )
+                print(f"[{case['name']}] {'PASS (python-only)' if ok else 'MISMATCH (python-only)'} "
+                      f"planned={len(py_planned)} collisions={len(py_collisions)}")
+                if not ok:
+                    failures += 1
+                continue
+            if no_dart:
+                print(f"[{case['name']}] SKIPPED (no dart) "
+                      f"planned={len(py_planned)} collisions={len(py_collisions)}")
+                skipped_dart += 1
+                continue
+            if case["opts"].get("recursive"):
+                listed = sorted(target.rglob("*"))
+            else:
+                listed = sorted(target.iterdir())
             entries = [
                 {
-                    "path": str(target / name),
-                    "name": name,
+                    "path": str(p),
+                    "name": p.name,
+                    "isDir": p.is_dir() and not p.is_symlink(),
+                    "isFile": p.is_file() and not p.is_symlink(),
                 }
-                for name in sorted(
-                    p.name for p in target.iterdir() if p.is_file()
-                )
+                for p in listed
             ]
             existing = sorted(str(p) for p in target.rglob("*"))
             entries_path = target / "entries.json"
@@ -162,6 +233,10 @@ def main() -> int:
             ]
             if case["opts"].get("ignore_case"):
                 cmd.append("--ignore-case")
+            if case["opts"].get("recursive"):
+                cmd.append("--recursive")
+            if "prefixes" in case["opts"]:
+                cmd += ["--prefixes", ",".join(case["opts"]["prefixes"])]
             proc = subprocess.run(
                 cmd,
                 cwd=str(DART_PKG),
@@ -226,6 +301,19 @@ def main() -> int:
         )
         print(f"[chain_execution] {'PASS' if chain_ok else 'FAIL'}")
         failures += 0 if chain_ok else 1
+
+    if write_golden:
+        # Shared golden corpus: every plan case with the Python plan output.
+        # The Dart side (and Kotlin, later) can consume this file directly
+        # instead of re-deriving expectations. Regenerate with
+        # `python tools/parity_probe.py --write-golden` (needs dart on PATH
+        # for the Dart comparisons; the golden file itself is Python output).
+        golden_path = ROOT / "tools" / "golden_cases.json"
+        golden_path.write_text(
+            json.dumps(golden, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        print(f"[golden] wrote {golden_path} ({len(golden)} cases)")
 
     print(f"parity: {'GREEN' if failures == 0 else 'RED'} "
           f"({len(CASES)} plan cases + byte proof)")

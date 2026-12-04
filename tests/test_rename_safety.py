@@ -214,3 +214,101 @@ def test_cli_no_runnable_plan_reports_collision(tmp_path: Path) -> None:
     assert result == 2
     assert (tmp_path / "IMG_a.jpg").read_bytes() == b"first"
     assert (tmp_path / "a.jpg").read_bytes() == b"second"
+
+
+def test_cli_ignore_case_flag(tmp_path: Path) -> None:
+    seed(tmp_path, {"img_a.jpg": b"a", "VID_b.mp4": b"b", "IMG_c.jpg": b"c"})
+    assert renamer.main([str(tmp_path), "--ignore-case", "--execute"]) == 0
+    assert (tmp_path / "a.jpg").read_bytes() == b"a"
+    assert (tmp_path / "b.mp4").read_bytes() == b"b"
+    assert (tmp_path / "c.jpg").read_bytes() == b"c"
+    # Case-sensitive default leaves the lowercase file alone.
+    seed(tmp_path, {"img_d.jpg": b"d"})
+    assert renamer.main([str(tmp_path), "--execute"]) == 0
+    assert (tmp_path / "img_d.jpg").read_bytes() == b"d"
+
+
+def test_cli_prefixes_flag(tmp_path: Path) -> None:
+    seed(tmp_path, {"PHOTO_a.jpg": b"a", "IMG_b.jpg": b"b"})
+    assert renamer.main([str(tmp_path), "--prefixes", "PHOTO_", "--execute"]) == 0
+    assert (tmp_path / "a.jpg").read_bytes() == b"a"
+    assert (tmp_path / "IMG_b.jpg").read_bytes() == b"b"
+
+
+def test_cli_log_file_flag(tmp_path: Path) -> None:
+    seed(tmp_path, {"IMG_a.jpg": b"a"})
+    log = tmp_path / "run.log"
+    assert renamer.main([str(tmp_path), "--execute", "--log-file", str(log)]) == 0
+    text = log.read_text(encoding="utf-8")
+    assert "Scanning:" in text
+    assert "RENAMED: IMG_a.jpg -> a.jpg" in text
+
+
+def test_cli_verbose_lists_every_planned_file(tmp_path: Path, capsys: pytest.CaptureFixture) -> None:
+    seed(tmp_path, {f"IMG_{i:02d}.jpg": b"x" for i in range(12)})
+    assert renamer.main([str(tmp_path), "--verbose"]) == 0
+    out = capsys.readouterr().out
+    assert out.count("WOULD RENAME") == 12
+    assert "and " not in out or "more (use --verbose" not in out
+
+
+def test_empty_prefix_is_usage_error_and_never_matches(tmp_path: Path) -> None:
+    assert renamer.strip_leading_prefix("IMG_a.jpg", ("",)) is None
+    assert renamer.strip_leading_prefix("IMG_a.jpg", ("", "IMG_")) == "a.jpg"
+    seed(tmp_path, {"IMG_a.jpg": b"a"})
+    with pytest.raises(SystemExit) as exc:
+        renamer.main([str(tmp_path), "--prefixes", ""])
+    assert exc.value.code == 2
+    assert (tmp_path / "IMG_a.jpg").read_bytes() == b"a"
+
+
+def test_case_insensitive_fold_never_mangles_length_changing_folds() -> None:
+    # 'ß'.upper() is 'SS', so the old upper()+slice-by-prefix-length
+    # approach matched prefix "SS" against "ßx.jpg" and sliced it to ".jpg".
+    # The regex match returns no match here instead of a mangled name.
+    assert renamer.strip_leading_prefix("ßx.jpg", ("SS",), case_sensitive=False) is None
+    assert renamer.strip_leading_prefix("img_a.jpg", ("IMG_",), case_sensitive=False) == "a.jpg"
+    assert renamer.strip_leading_prefix("IMG_a.jpg", ("img_",), case_sensitive=False) == "a.jpg"
+
+
+def test_undo_malformed_manifest_returns_clean_error(tmp_path: Path) -> None:
+    bad = tmp_path / "bad.csv"
+    bad.write_text("original_name,new_name,status\nIMG_a.jpg,a.jpg,renamed\n", encoding="utf-8")
+    restored, errors = renamer.undo_from_manifest(bad, LOGGER, dry_run=True)
+    assert restored == 0
+    assert len(errors) == 1
+    assert "missing required column" in errors[0]
+    assert "new_path" in errors[0]
+
+
+def test_undo_duplicate_new_path_rows_are_not_silently_collapsed(tmp_path: Path) -> None:
+    # Two rows share new_path X but point at different originals. The old
+    # pending dict keyed by new_path kept one row and silently dropped the
+    # other restore; both rows must now be accounted for.
+    (tmp_path / "X.jpg").write_bytes(b"data")
+    manifest = tmp_path / "dup.csv"
+    with manifest.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=renamer.MANIFEST_FIELDNAMES)
+        writer.writeheader()
+        writer.writerow({"original_name": "IMG_A.jpg", "new_name": "X.jpg",
+                         "original_path": str(tmp_path / "IMG_A.jpg"),
+                         "new_path": str(tmp_path / "X.jpg"), "status": "renamed"})
+        writer.writerow({"original_name": "IMG_B.jpg", "new_name": "X.jpg",
+                         "original_path": str(tmp_path / "IMG_B.jpg"),
+                         "new_path": str(tmp_path / "X.jpg"), "status": "renamed"})
+    restored, errors = renamer.undo_from_manifest(manifest, LOGGER, dry_run=False)
+    assert restored == 1
+    assert len(errors) == 1
+    assert "SKIP (not found)" in errors[0]
+
+
+def test_undo_with_manifest_flag_warns_it_is_ignored(tmp_path: Path, capsys: pytest.CaptureFixture) -> None:
+    seed(tmp_path, {"IMG_a.jpg": b"a"})
+    manifest = tmp_path / "run.csv"
+    assert renamer.main([str(tmp_path), "--execute", "--manifest", str(manifest)]) == 0
+    assert (tmp_path / "a.jpg").read_bytes() == b"a"
+    result = renamer.main([str(tmp_path), "--undo", str(manifest), "--execute",
+                           "--manifest", str(tmp_path / "other.csv")])
+    assert result == 0
+    assert (tmp_path / "IMG_a.jpg").read_bytes() == b"a"
+    assert "--manifest is ignored in --undo mode" in capsys.readouterr().out
