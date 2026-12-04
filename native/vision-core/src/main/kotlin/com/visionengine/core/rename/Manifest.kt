@@ -29,6 +29,17 @@ const val MANIFEST_STATUS_PLANNED: String = "planned"
 const val MANIFEST_STATUS_RENAMED: String = "renamed"
 const val MANIFEST_STATUS_SKIPPED: String = "skipped"
 
+/**
+ * The rename ran (the provider returned a new document URI) but the
+ * post-rename display name could not be re-read or did not match.
+ * The file IS renamed on disk, so this row is restorable — stamping
+ * it `skipped` (the pre-fix behavior) permanently hid it from undo.
+ */
+const val MANIFEST_STATUS_RENAMED_UNVERIFIED: String = "renamed_unverified"
+
+/** The row was restored by an undo run; there is nothing left to undo. */
+const val MANIFEST_STATUS_RESTORED: String = "restored"
+
 private fun escape(value: String): String {
     if (value.contains(',') ||
         value.contains('"') ||
@@ -47,8 +58,11 @@ private fun escape(value: String): String {
  * `renamed` on every row must never come back):
  * - [executed] is false (dry run / unexecuted plan) -> every row is
  *   `planned`.
- * - [executed] is true -> only ops in [renamedOps] are `renamed`;
- *   planned ops that did not run are `skipped`.
+ * - [executed] is true -> ops in [renamedOps] are `renamed`; ops in
+ *   [renamedUnverifiedOps] are `renamed_unverified` (the rename ran
+ *   but the post-rename name could not be verified — the file IS
+ *   renamed, so it stays restorable); planned ops that did not run
+ *   are `skipped`.
  *
  * The caller passes [renamedOps] as the set of ops that really
  * executed; [RenameOp] is a data class, so set membership is by
@@ -59,6 +73,7 @@ fun manifestToCsv(
     contentUris: Map<String, String> = emptyMap(),
     executed: Boolean = false,
     renamedOps: Set<RenameOp> = emptySet(),
+    renamedUnverifiedOps: Set<RenameOp> = emptySet(),
 ): String {
     val out = StringBuilder()
     out.append(manifestFieldnames.joinToString(",")).append('\n')
@@ -66,6 +81,7 @@ fun manifestToCsv(
         val status = when {
             !executed -> MANIFEST_STATUS_PLANNED
             op in renamedOps -> MANIFEST_STATUS_RENAMED
+            op in renamedUnverifiedOps -> MANIFEST_STATUS_RENAMED_UNVERIFIED
             else -> MANIFEST_STATUS_SKIPPED
         }
         out.append(
@@ -76,6 +92,30 @@ fun manifestToCsv(
                 escape(op.dstPath),
                 escape(contentUris[op.srcPath] ?: ""),
                 escape(status),
+            ).joinToString(","),
+        ).append('\n')
+    }
+    return out.toString()
+}
+
+/**
+ * Write already-parsed [rows] back as a manifest CSV, preserving
+ * every row's fields and status verbatim. Used to rewrite a manifest
+ * after undo (restored rows are re-stamped `restored`); it never
+ * invents or drops rows.
+ */
+fun manifestRowsToCsv(rows: List<ManifestRow>): String {
+    val out = StringBuilder()
+    out.append(manifestFieldnames.joinToString(",")).append('\n')
+    for (row in rows) {
+        out.append(
+            listOf(
+                escape(row.originalName),
+                escape(row.newName),
+                escape(row.originalPath),
+                escape(row.newPath),
+                escape(row.contentUri),
+                escape(row.status),
             ).joinToString(","),
         ).append('\n')
     }
@@ -237,10 +277,13 @@ fun undoOrder(rows: List<ManifestRow>): List<ManifestRow> = rows.reversed()
 
 /**
  * The undo status gate (PR #1): a row is restorable ONLY if its
- * status is `renamed`. Rows with `planned`, `skipped`, or any other
- * status were never renamed — there is nothing to restore, and a
+ * status is `renamed` or `renamed_unverified`. Rows with `planned`,
+ * `skipped`, `restored`, or any other status were never renamed or
+ * were already restored — there is nothing to restore, and a
  * dry-run manifest must never undo renames that never happened.
  * The undo executor itself is S4; this slice supplies the codec and
  * this pure predicate.
  */
-fun isRestorable(row: ManifestRow): Boolean = row.status == MANIFEST_STATUS_RENAMED
+fun isRestorable(row: ManifestRow): Boolean =
+    row.status == MANIFEST_STATUS_RENAMED ||
+        row.status == MANIFEST_STATUS_RENAMED_UNVERIFIED
