@@ -156,9 +156,11 @@ def build_plan(
     # (e.g., IMG_X.jpg and VID_X.jpg would both -> X.jpg — impossible here
     #  since timestamps differ, but we check anyway).
     seen_destinations: set[Path] = set()
-    # Pre-register existing names that will NOT be renamed, so we never
-    # overwrite a file that is staying put.
-    staying_names: set[str] = set()
+    # Pre-register full paths of entries that will NOT be renamed, so we
+    # never overwrite a file that is staying put. Full paths, not bare
+    # names: in --recursive mode a staying file in a subfolder (sub/A.jpg)
+    # must not block a top-level rename to A.jpg.
+    staying_paths: set[Path] = set()
     # First pass: classify.
     candidates: List[Tuple[Path, str]] = []
     for entry in entries:
@@ -167,8 +169,10 @@ def build_plan(
             # Symlink (to a file, a dir, or broken) — never renamed, even
             # when it points at a regular file. The docstring promises
             # symlinks are never renamed; is_file() alone would let a
-            # symlink-to-file through.
+            # symlink-to-file through. Register it as staying: a dangling
+            # symlink still occupies its destination name.
             report.skipped_symlink += 1
+            staying_paths.add(entry)
             continue
         if entry.is_dir():
             report.skipped_is_dir += 1
@@ -179,21 +183,21 @@ def build_plan(
             continue
         stripped = strip_leading_prefix(entry.name, prefixes, case_sensitive)
         if stripped is None:
-            staying_names.add(entry.name)
+            staying_paths.add(entry)
             report.skipped_no_prefix += 1
         elif stripped == "":
             report.skipped_empty_result += 1
         else:
             candidates.append((entry, stripped))
 
-    # Also register staying files' full paths for collision checks.
-    staying_paths = {target_dir / n for n in staying_names}
-
+    candidate_sources = {c[0] for c in candidates}
     for src, stripped_name in candidates:
         dst = src.with_name(stripped_name)
         # Collision 1: destination already exists on disk AND is not itself
-        # part of this rename batch (i.e., would be overwritten).
-        if dst.exists() and dst not in [c[0] for c in candidates]:
+        # part of this rename batch (i.e., would be overwritten). lexists,
+        # not exists: Path.exists() returns False for a dangling symlink,
+        # so a plain exists() check would plan a rename straight over one.
+        if (dst.is_symlink() or dst.exists()) and dst not in candidate_sources:
             report.skipped_collision.append(f"{src.name} -> {stripped_name} (target exists)")
             continue
         # Collision 2: destination equals a file that is staying put.
@@ -247,7 +251,9 @@ def execute_plan(report: RenameReport, logger: logging.Logger) -> RenameReport:
     for op in ordered:
         try:
             # Final guard at execution time (TOCTOU protection): re-check target.
-            if op.dst.exists():
+            # lexists, not exists: a dangling symlink must block the rename
+            # exactly as an existing file does.
+            if op.dst.is_symlink() or op.dst.exists():
                 msg = f"SKIP (appeared during run): {op.old_name} -> {op.new_name} (target exists)"
                 logger.warning(msg)
                 report.skipped_collision.append(msg)

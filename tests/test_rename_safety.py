@@ -153,10 +153,47 @@ def test_symlinks_are_not_sources_or_destinations(tmp_path: Path) -> None:
     report = renamer.build_plan(tmp_path)
     assert report.skipped_symlink == 3
     assert report.skipped_no_prefix == 1
-    assert [op.old_name for op in report.planned] == ["IMG_b.jpg"]
+    # b.jpg is a dangling symlink occupying its destination name: the
+    # rename onto it must be collision-skipped, not planned. A previous
+    # version of this test asserted the opposite (planned == ["IMG_b.jpg"]).
+    assert [op.old_name for op in report.planned] == []
+    assert report.skipped_collision == ["IMG_b.jpg -> b.jpg (target exists)"]
+    renamer.execute_plan(report, LOGGER)
+    assert (tmp_path / "IMG_b.jpg").read_bytes() == b"B"
+    assert (tmp_path / "b.jpg").is_symlink()
     assert (tmp_path / "IMG_link.jpg").is_symlink()
     assert (tmp_path / "IMG_dangling.jpg").is_symlink()
-    assert (tmp_path / "b.jpg").is_symlink()
+
+
+def test_recursive_staying_file_in_subfolder_does_not_block_top_level_rename(tmp_path: Path) -> None:
+    seed(tmp_path, {"IMG_A.jpg": b"top"})
+    (tmp_path / "sub").mkdir()
+    seed(tmp_path / "sub", {"A.jpg": b"staying"})
+    report = renamer.build_plan(tmp_path, recursive=True)
+    assert [op.old_name for op in report.planned] == ["IMG_A.jpg"]
+    assert report.skipped_collision == []
+    renamer.execute_plan(report, LOGGER)
+    assert (tmp_path / "A.jpg").read_bytes() == b"top"
+    assert (tmp_path / "sub" / "A.jpg").read_bytes() == b"staying"
+
+
+def test_recursive_dangling_symlink_destination_is_collision(tmp_path: Path) -> None:
+    seed(tmp_path, {"IMG_A.jpg": b"top"})
+    (tmp_path / "A.jpg").symlink_to(tmp_path / "missing-dest")
+    (tmp_path / "sub").mkdir()
+    seed(tmp_path / "sub", {"IMG_B.jpg": b"sub"})
+    (tmp_path / "sub" / "B.jpg").symlink_to(tmp_path / "missing-dest")
+    report = renamer.build_plan(tmp_path, recursive=True)
+    assert [op.old_name for op in report.planned] == []
+    assert sorted(report.skipped_collision) == [
+        "IMG_A.jpg -> A.jpg (target exists)",
+        "IMG_B.jpg -> B.jpg (target exists)",
+    ]
+    renamer.execute_plan(report, LOGGER)
+    assert (tmp_path / "IMG_A.jpg").read_bytes() == b"top"
+    assert (tmp_path / "sub" / "IMG_B.jpg").read_bytes() == b"sub"
+    assert (tmp_path / "A.jpg").is_symlink()
+    assert (tmp_path / "sub" / "B.jpg").is_symlink()
 
 
 def test_chain_undo_dryrun_reports_both_restorations(tmp_path: Path) -> None:
