@@ -1589,8 +1589,8 @@
     },
     {
       "path": "rename_camera_prefixes.py",
-      "bytes": 22377,
-      "sha256": "558b854b1e7436edf8b383ae4dd00e59e02e56009d77efdb4b755f2721e0cf6a"
+      "bytes": 24337,
+      "sha256": "644b6c0425c75a46a3d383821ce172074b7477b7997703bde2880618ee73c21b"
     },
     {
       "path": "rename_min.py",
@@ -1609,13 +1609,13 @@
     },
     {
       "path": "tests/test_rename_safety.py",
-      "bytes": 9748,
-      "sha256": "4ada570947880812b6d4f3cd565b94fd4d55b13844edbd7a83109bfe91984809"
+      "bytes": 14643,
+      "sha256": "290800328117f02244c0d4d6bc9f090edef6bcd394b88bc208851c0bd5d5fea9"
     },
     {
-      "path": "tools/apply_vision_engine_overlay.py",
-      "bytes": 34935,
-      "sha256": "2c60501c36d0b88394eb768e4f674530e1848c17358141a7e5266061318ea2de"
+      "path": "tools/golden_cases.json",
+      "bytes": 5077,
+      "sha256": "9eef2ef48a1922c84cb552bd81bef0d11d9a71dde04fa66fc1c5f7bd29aa0cf2"
     },
     {
       "path": "tools/make_fixtures.py",
@@ -1629,8 +1629,8 @@
     },
     {
       "path": "tools/parity_probe.py",
-      "bytes": 8059,
-      "sha256": "6f4b1f0f606d4653cd526ca7a082b617d24f1fb04a032114a730a7eea0e2a4b2"
+      "bytes": 12232,
+      "sha256": "c685f2ab1d11dad0bec02513705131d7bd0dda17df093ec844f857716e17745c"
     },
     {
       "path": "tools/smoke_checklist.ps1",
@@ -1645,6 +1645,6 @@
   ],
   "counts": {
     "files": 328,
-    "bytes": 1703316
+    "bytes": 1684486
   }
 }
