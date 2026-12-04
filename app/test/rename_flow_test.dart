@@ -75,4 +75,90 @@ void main() {
       dir.deleteSync(recursive: true);
     }
   });
+
+  test('chained renames both execute and preserve bytes', () {
+    final Directory dir = Directory.systemTemp.createTempSync('ve-chain-');
+    try {
+      File('${dir.path}${Platform.pathSeparator}IMG_VID_a.jpg')
+          .writeAsBytesSync(<int>[1, 2]);
+      File('${dir.path}${Platform.pathSeparator}VID_a.jpg')
+          .writeAsBytesSync(<int>[3, 4, 5]);
+      final LocalRenameAdapter adapter = LocalRenameAdapter(dir);
+      final RenameReport plan = adapter.preview(
+        prefixes: defaultPrefixes,
+        caseSensitive: true,
+        recursive: false,
+      );
+      expect(plan.toRename, 2);
+      final ExecuteResult result = adapter.execute(plan);
+      expect(result.renamed, 2);
+      expect(result.errors, isEmpty);
+      expect(_names(dir), <String>['VID_a.jpg', 'a.jpg']);
+      expect(
+        File('${dir.path}${Platform.pathSeparator}VID_a.jpg')
+            .readAsBytesSync(),
+        <int>[1, 2],
+      );
+      expect(
+        File('${dir.path}${Platform.pathSeparator}a.jpg').readAsBytesSync(),
+        <int>[3, 4, 5],
+      );
+      final String csv = manifestToCsv(
+        plan.planned,
+        statuses: result.statuses,
+        status: 'skipped',
+      );
+      final List<ManifestRow> rows = parseManifestCsv(csv);
+      expect(rows.length, 2);
+      expect(rows.every((ManifestRow r) => r.status == 'renamed'), isTrue);
+    } finally {
+      dir.deleteSync(recursive: true);
+    }
+  });
+
+  test('manifest records per-op status and undo skips non-renamed rows', () {
+    final Directory dir = Directory.systemTemp.createTempSync('ve-manifest-');
+    try {
+      File('${dir.path}${Platform.pathSeparator}IMG_a.jpg')
+          .writeAsBytesSync(<int>[1, 2, 3]);
+      File('${dir.path}${Platform.pathSeparator}IMG_b.jpg')
+          .writeAsBytesSync(<int>[4, 5]);
+      final LocalRenameAdapter adapter = LocalRenameAdapter(dir);
+      final RenameReport plan = adapter.preview(
+        prefixes: defaultPrefixes,
+        caseSensitive: true,
+        recursive: false,
+      );
+      expect(plan.toRename, 2);
+      File('${dir.path}${Platform.pathSeparator}b.jpg')
+          .writeAsBytesSync(<int>[0]);
+      final ExecuteResult result = adapter.execute(plan);
+      expect(result.renamed, 1);
+      expect(result.skipped, 1);
+      final String csv = manifestToCsv(
+        plan.planned,
+        statuses: result.statuses,
+        status: 'skipped',
+      );
+      final List<ManifestRow> rows = parseManifestCsv(csv);
+      expect(rows.length, 2);
+      expect(
+        rows.map((ManifestRow r) => r.status).toSet(),
+        <String>{'renamed', 'skipped'},
+      );
+      final UndoResult undo = adapter.undoRows(rows);
+      expect(undo.restored, 1);
+      expect(undo.skipped, 1);
+      expect(
+        File('${dir.path}${Platform.pathSeparator}IMG_a.jpg').existsSync(),
+        isTrue,
+      );
+      expect(
+        File('${dir.path}${Platform.pathSeparator}b.jpg').existsSync(),
+        isTrue,
+      );
+    } finally {
+      dir.deleteSync(recursive: true);
+    }
+  });
 }
