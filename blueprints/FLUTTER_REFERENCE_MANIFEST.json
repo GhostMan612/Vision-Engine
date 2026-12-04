@@ -1,11 +1,11 @@
 {
   "tag": "flutter-final-v2",
-  "scope": "all git-tracked files except this manifest; refreshed 2026-11-27 after Phase 3-5 + deferred work (verify_reference.py GREEN)",
+  "scope": "all git-tracked files except this manifest; refreshed 2026-12-04 with line-ending-normalized SHA-256 (CRLF/LF-insensitive). Tag flutter-final-v2 not yet created — re-freeze pending (see vision-engine-adversarial-audit-2026-12-04.md).",
   "files": [
     {
       "path": ".github/workflows/python-app.yml",
-      "bytes": 1508,
-      "sha256": "fc9154d676168f6fd8f8888aa4e5ee94c66fbc4cd32ecb5f04f3554b3f728def"
+      "bytes": 1618,
+      "sha256": "01fcc094a39a0c8fb49958126fedf3da7b4f51324cc33ef784fbcc09bcd1eefa"
     },
     {
       "path": ".gitignore",
@@ -54,8 +54,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 71,
-      "sha256": "e2852b25abff78e464e62673e95277ad7ce81c8ac28263899c5f5968e2248756"
+      "bytes": 69,
+      "sha256": "464c54e042b4ead8632e1cca68baa65372d08a3b2ebe3ae1f1b0f291d60d96e2"
     },
     {
       "path": "RULES.md",
@@ -69,18 +69,18 @@
     },
     {
       "path": "VISION_ENGINE_OVERLAY_README.md",
-      "bytes": 4346,
-      "sha256": "102aaaeb4e5f743b75bfbc59320c0a4e27d62d9c0c3d5710d47222e283ee0a02"
+      "bytes": 4295,
+      "sha256": "9f0878a6670e3904979336a4bbc33f6789c9ebc47cff787e4c2f0b2461553a57"
     },
     {
       "path": "Vision_Engine_Remediation_Plan.md",
-      "bytes": 11680,
-      "sha256": "afa7d7bb6667c61748b6554eb69f9566d11f77cc903db7e7709c2b765e9994fa"
+      "bytes": 11587,
+      "sha256": "c045bf7fe23d8717eab546df8997df181043ab6253c3d7f64613c7bfbf85ee19"
     },
     {
       "path": "app/.gitignore",
-      "bytes": 794,
-      "sha256": "0581d23086f7283dc97d2d5bde4f60724f8115f67baa76949596790ab9800dd7"
+      "bytes": 746,
+      "sha256": "441eaa1de5b3db9fae056e7503567e9f8dd94173e1389c60f76956abf729015a"
     },
     {
       "path": "app/.metadata",
@@ -89,33 +89,33 @@
     },
     {
       "path": "app/README.md",
-      "bytes": 652,
-      "sha256": "a8c78ddada50615c4680ce45296845a39c168ce6ad4ef5af4b7eef7ab4b78899"
+      "bytes": 635,
+      "sha256": "4c4894146b83bb071210a40e1ad03c468b80a58e6f4faf557200a5b6d9a9b587"
     },
     {
       "path": "app/analysis_options.yaml",
-      "bytes": 1585,
-      "sha256": "98d70dd5a9033911f40e2e7f3ff9d74618e2aa13652990efe860ed0fe1cedfa9"
+      "bytes": 1547,
+      "sha256": "d6702eea40def1dc7143adfcf5a3fdf59b8f83ac2ca298857c502775830813a7"
     },
     {
       "path": "app/android/.gitignore",
-      "bytes": 267,
-      "sha256": "c9af75dbc2c8aa867476a09426c80b178c4aeed8b9393ae48503eedfa3273d71"
+      "bytes": 253,
+      "sha256": "b027c9de1011765c015e5819bf857c0d75bfcd0886fb01721c091159012e50f1"
     },
     {
       "path": "app/android/app/build.gradle.kts",
-      "bytes": 2543,
-      "sha256": "cfc2505c273933428295c97ab3ac2d4f0d47dfe7d290f79a93c016ade9c7304e"
+      "bytes": 2477,
+      "sha256": "9e089337965c825b413e8293effdf0a5e20089ad29e77883b2900211b3a985b3"
     },
     {
       "path": "app/android/app/src/debug/AndroidManifest.xml",
-      "bytes": 385,
-      "sha256": "b01a4541a8144c15bc617bab7eb267c99fa1476368fbbda5a12cdbf4e316a34c"
+      "bytes": 378,
+      "sha256": "30b0832ed8b92dfbd6ae2abfa939ccf26333d37600056b1572bd4a397a18a74b"
     },
     {
       "path": "app/android/app/src/main/AndroidManifest.xml",
-      "bytes": 2603,
-      "sha256": "c4051a123768facc8e26478b723b4273970c8557494cb7dd635e98b01b8ad4ca"
+      "bytes": 2552,
+      "sha256": "455f05f91944290e2f1846a38e7d12e1a29dff2e9a45066b49cc9885fa7f236e"
     },
     {
       "path": "app/android/app/src/main/kotlin/com/visionengine/ExifOps.kt",
@@ -134,73 +134,73 @@
     },
     {
       "path": "app/android/app/src/main/res/drawable-v21/launch_background.xml",
-      "bytes": 450,
-      "sha256": "dca312ec77de83e43ef70a825c299b51451247286c29167d62f19165750b8793"
+      "bytes": 438,
+      "sha256": "7ca6d5cec2169c5a98661a119db23a6f3399c8fef2256ff04f3a642831282478"
     },
     {
       "path": "app/android/app/src/main/res/drawable/launch_background.xml",
-      "bytes": 446,
-      "sha256": "2df60e2cfbee873ce2858088cf003e6b93498f2f568476da437610467ea1a9d7"
+      "bytes": 434,
+      "sha256": "94433756fe10005ddd6fc55cc5c0b1e9f3c10b66a08ceac795ece6713d34e28a"
     },
     {
       "path": "app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
       "bytes": 544,
-      "sha256": "6a7c8f0d703e3682108f9662f813302236240d3f8f638bb391e32bfb96055fef"
+      "sha256": "0f8ba640389248ef1042f6ad5e1d227a9cb2289bd806d15deb84889096ecd7ce"
     },
     {
       "path": "app/android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
       "bytes": 442,
-      "sha256": "c7c0c0189145e4e32a401c61c9bdc615754b0264e7afae24e834bb81049eaf81"
+      "sha256": "12bc7f24da8e062aa53882dfa05f1d47cb89977e1e6f37dbc62354c2efd09550"
     },
     {
       "path": "app/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
       "bytes": 721,
-      "sha256": "e14aa40904929bf313fded22cf7e7ffcbf1d1aac4263b5ef1be8bfce650397aa"
+      "sha256": "e72cd68c4fc86130aa94f3cfa3e5a84afad6ff5a365b25a279ed56059cc3e26a"
     },
     {
       "path": "app/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
       "bytes": 1031,
-      "sha256": "4d470bf22d5c17d84edc5f82516d1ba8a1c09559cd761cefb792f86d9f52b540"
+      "sha256": "b247895d5083646dfd6a8039e990a59d9cd2ee2476540d0b780e7f0be00f9b72"
     },
     {
       "path": "app/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
       "bytes": 1443,
-      "sha256": "3c34e1f298d0c9ea3455d46db6b7759c8211a49e9ec6e44b635fc5c87dfb4180"
+      "sha256": "ac28999aa0f66c0855654e8a0a462a8dcbf0255e0ece057ff63865007aa4513e"
     },
     {
       "path": "app/android/app/src/main/res/values-night/styles.xml",
-      "bytes": 1013,
-      "sha256": "ea763597dc1a84c8034251caee98d7753e0fbf57340ffc94677427de4b537516"
+      "bytes": 995,
+      "sha256": "8c5bad5152f217e837519f9c15211d19f39bd45f5f67faf6dd81cb4b299e518f"
     },
     {
       "path": "app/android/app/src/main/res/values/styles.xml",
-      "bytes": 1014,
-      "sha256": "cca15a99b59380a548bf6a890f7ca5380ee509b1f9bbb2f5f9ec3589fa25c2f7"
+      "bytes": 996,
+      "sha256": "937d7c82f539c72eb94fd3a3773f29b3d3fef1997213c92cb632298cedf4bda9"
     },
     {
       "path": "app/android/app/src/profile/AndroidManifest.xml",
-      "bytes": 385,
-      "sha256": "b01a4541a8144c15bc617bab7eb267c99fa1476368fbbda5a12cdbf4e316a34c"
+      "bytes": 378,
+      "sha256": "30b0832ed8b92dfbd6ae2abfa939ccf26333d37600056b1572bd4a397a18a74b"
     },
     {
       "path": "app/android/build.gradle.kts",
-      "bytes": 2059,
-      "sha256": "95835f521c5688f23c32a854920ff25527c96db9e33cc7bb8c4d468649660fc6"
+      "bytes": 2002,
+      "sha256": "a349dd7b10a9699877ce27ab21cadd86ba3363256cb6ad0b6a8a60a54f0cc17f"
     },
     {
       "path": "app/android/gradle.properties",
-      "bytes": 306,
-      "sha256": "7714698de712a7872e371f0dbae626c255fc83ac1c15e52e7cd9fcaa241b5092"
+      "bytes": 300,
+      "sha256": "0f82b18017fba6bb5ce3aa4b2d1a00c9382fc8aae7b1d9326e44b18abd66d80b"
     },
     {
       "path": "app/android/gradle/wrapper/gradle-wrapper.properties",
-      "bytes": 207,
-      "sha256": "594a00250ef7a36609a01f3263bf5ed63963afaf9ca9f82f2cd1de0f6f056383"
+      "bytes": 202,
+      "sha256": "b690d26223576fe4e63889fad9a00df81945cb870b9476cc5a563152a1a88a74"
     },
     {
       "path": "app/android/settings.gradle.kts",
-      "bytes": 796,
-      "sha256": "092ba880c8d4a07591aafc082f45deedc9afcf60c113a4bb3d13cbe1a1fce9de"
+      "bytes": 770,
+      "sha256": "016759283e88ade6eba92910583feeef88b962839b957aa414296afd2952d122"
     },
     {
       "path": "app/assets/fixtures/ve_exif.jpg",
@@ -215,7 +215,7 @@
     {
       "path": "app/assets/fixtures/ve_plain.png",
       "bytes": 454,
-      "sha256": "afc297ae08e6d0a82d3d4541565f7f3e9b63e929bfda3d55ea0f2e0b5d2c566e"
+      "sha256": "cf6fac9ebac5422dd7d7dbc799baf5db5cb917f0665957725c70d3a61260cfd3"
     },
     {
       "path": "app/assets/fixtures/ve_thumb.jpg",
@@ -379,8 +379,8 @@
     },
     {
       "path": "app/pubspec.yaml",
-      "bytes": 4480,
-      "sha256": "13533f196f4af81b079d70e915ee267055524ca8fa53c44e4fd046ff140091ac"
+      "bytes": 4371,
+      "sha256": "2244fc724fd3f9b933d3bd76ebf9b6fbc55b4a2366be5b5574d0dc959cbc36cf"
     },
     {
       "path": "app/test/dcim_rename_service_test.dart",
@@ -449,18 +449,18 @@
     },
     {
       "path": "blueprints/CHECKLIST.md",
-      "bytes": 7170,
-      "sha256": "6b082e9f03187a0a65083c6845f389cff1ee472836156b3259331a643a6d9c54"
+      "bytes": 7059,
+      "sha256": "f4159667999d5edb361824695fcab00e4d1d1a99362a8ea87c6a2bd2fd2c23ad"
     },
     {
       "path": "blueprints/CHECKPOINTS.md",
-      "bytes": 4403,
-      "sha256": "b69483a9ae45b20c1913adc0f5d628c2d19070396dee389191f85c7924925c82"
+      "bytes": 4341,
+      "sha256": "fe103a80de8879f53aaa6bea2ebb2d2bd242830bba050c03ee939f4921897776"
     },
     {
       "path": "blueprints/CURRENT_STATE.md",
-      "bytes": 22157,
-      "sha256": "9139b1669b7c25d154646a8d339191a1703fca0683e693a9d9197d5c0383f9e8"
+      "bytes": 21864,
+      "sha256": "b022ca9d28a15376a3a46af403e0b0a0061a9553fc4672e0e18c5b844cb2dcea"
     },
     {
       "path": "blueprints/FLUTTER_REFERENCE_BASELINE.md",
@@ -484,8 +484,8 @@
     },
     {
       "path": "blueprints/ROADMAP.md",
-      "bytes": 6476,
-      "sha256": "592ed5f2d07ff7060e2ea1105d07a536b16a99b6a39031e7f8b908af833d86a4"
+      "bytes": 6388,
+      "sha256": "1da1bc747a4a6e6dba3e1aa6e64961d821161721d2f1e34e5c1a40eff335b39a"
     },
     {
       "path": "blueprints/VISION_ENGINE_MASTER_BLUEPRINT.md",
@@ -494,8 +494,8 @@
     },
     {
       "path": "blueprints/VISION_ENGINE_SAFETY_REMEDIATION_PLAN.md",
-      "bytes": 12217,
-      "sha256": "e8c18a4a35a7797b35b9b50a4a83eaf5431c10eb9c28d20eec6dd1b000363236"
+      "bytes": 12116,
+      "sha256": "7c73819f3dfd3dd3a04ed85bf41875b0a5d3b604f256120eada985e650c44dcb"
     },
     {
       "path": "blueprints/blueprint-sections/BP-01-core-renamer.md",
@@ -544,8 +544,8 @@
     },
     {
       "path": "blueprints/decisions/ADR-005-native-android-platform.md",
-      "bytes": 3928,
-      "sha256": "1bed68c8ce96bbaa6e325677e7a449f9a37ee9b1b7f17c7cc8b0cc63af1ad20f"
+      "bytes": 3862,
+      "sha256": "be133997b981eca67e696043a587d18f832b756526e8359a3981b6d27cb9e88f"
     },
     {
       "path": "blueprints/decisions/ADR-006-phase4-promotion.md",
@@ -579,53 +579,53 @@
     },
     {
       "path": "blueprints/standalone-v1/CHECKLIST.md",
-      "bytes": 7969,
-      "sha256": "1ed73b5b5f282504e67d67c926fb6b3a452f40a0283b36e8015f204a4bc255ba"
+      "bytes": 7823,
+      "sha256": "1eb98b4efe1ca9cc3d868e45d3ae634ca3c5c0628d9b200d57e0328ec907d860"
     },
     {
       "path": "blueprints/standalone-v1/README.md",
-      "bytes": 14044,
-      "sha256": "2785641464e60fa54fd38554a99ed4a1f7cecb88cdd3206878b780f6dcc2c712"
+      "bytes": 13875,
+      "sha256": "b4fb01081a744e5c600e5fdfd78699fd7466ad2ebab73e80503d9d0c7aac6e46"
     },
     {
       "path": "blueprints/standalone-v1/RECOMMENDATIONS.md",
-      "bytes": 20257,
-      "sha256": "3ef3b14964508ee3c05be0c055513c0660d19e4668e23ea7b49e63143a9a50ea"
+      "bytes": 19882,
+      "sha256": "8193fceabde224a7925c14b625a8f5cf21ce044114e609ecd77fd875e8891543"
     },
     {
       "path": "blueprints/standalone-v1/S1-MP6-DEVICE-RERUN.md",
-      "bytes": 23193,
-      "sha256": "7605f0d4b1ae49bd5b51279c4eef01073eaec842a149ad4b7d0c66eb61614363"
+      "bytes": 22774,
+      "sha256": "80d116fe3db74ed545ddc2b16288b394bff7cc20437e2325325e06d15031fa70"
     },
     {
       "path": "blueprints/standalone-v1/S2-NATIVE-RENAME-PORT.md",
-      "bytes": 31555,
-      "sha256": "98367b210a2ab113e3b602573e13edf981e6a54848dcfce0b4812c706337d7c8"
+      "bytes": 31051,
+      "sha256": "6b97237c576acc7deb06fbeaaa0f39fb741f4413ab4cddf226d4ececb29db913"
     },
     {
       "path": "blueprints/standalone-v1/S3-SAF-PICKER-GRANTS.md",
-      "bytes": 31972,
-      "sha256": "75f6103ad350813fde9dd43082e57f0fbe24f8a84d425d9f5ca398f0e021041b"
+      "bytes": 31430,
+      "sha256": "c9084ec3ec395e30c38808f0e0a312ecb31d0053e2be8525903d83acf49615fb"
     },
     {
       "path": "blueprints/standalone-v1/S4-RENAMER-SCREEN.md",
-      "bytes": 36990,
-      "sha256": "bd5fbacb5061e7ca34f7dec19b69a91e8b40103af9622a434a7f4259e755afae"
+      "bytes": 36346,
+      "sha256": "54c61ba7a88a4790d74e38a1e4cd6624f2418df7c419f6125915f1522854f0c0"
     },
     {
       "path": "blueprints/standalone-v1/S5-DEVICE-RUNBOOK.md",
-      "bytes": 7644,
-      "sha256": "c9c86fe9a9f60824cf2b45a6453485f76ced3561ad56a8794dc92e9768b1103f"
+      "bytes": 7480,
+      "sha256": "7f211670d6c9e4180b7389446e567827f4f85f11ca75a87135f93aea645624b2"
     },
     {
       "path": "blueprints/standalone-v1/S5-MP7-VIEWER.md",
-      "bytes": 51097,
-      "sha256": "4e4a245e838a2acb35adfe298fa381b15458e5f53ae2a24c44a56ea3de5c5897"
+      "bytes": 50215,
+      "sha256": "b6eee95b2b12469430f6dabeb832552b5e9a44769fa95273ded859426bf9d2fb"
     },
     {
       "path": "blueprints/standalone-v1/S6-MP8-MP9-PARITY-RETIREMENT.md",
-      "bytes": 22529,
-      "sha256": "ca7fc6e6d99a34335eec74f32f616c09eefc21986020cae0d8f546afd42aa3b3"
+      "bytes": 22167,
+      "sha256": "ae871e39fc075c734a8c33dce39c47b7d6a3b8c015d5254d90974133ffcf04de"
     },
     {
       "path": "docs/android-metadata-matrix.md",
@@ -674,8 +674,8 @@
     },
     {
       "path": "muse.md",
-      "bytes": 30625,
-      "sha256": "de85b1d2d672df728c8474e8090a8638b2a48e0f58327341b2ad7c81718faa35"
+      "bytes": 30228,
+      "sha256": "7413d876b94c4e6b664c247ae93d3d5d9e83855999201d2ced398580b74b2066"
     },
     {
       "path": "native/.gitignore",
@@ -684,8 +684,8 @@
     },
     {
       "path": "native/README.md",
-      "bytes": 7715,
-      "sha256": "6be77f4d9ae82af4b666828041011bc81b71c7c95ee9cb7ddea0e65b69061183"
+      "bytes": 7569,
+      "sha256": "2df768bf0bd55510e9e9279f2724fca62c7729cf3ca7881ea5293698ab56e42e"
     },
     {
       "path": "native/build.gradle.kts",
@@ -754,8 +754,8 @@
     },
     {
       "path": "native/gradle/wrapper/gradle-wrapper.properties",
-      "bytes": 207,
-      "sha256": "594a00250ef7a36609a01f3263bf5ed63963afaf9ca9f82f2cd1de0f6f056383"
+      "bytes": 202,
+      "sha256": "b690d26223576fe4e63889fad9a00df81945cb870b9476cc5a563152a1a88a74"
     },
     {
       "path": "native/gradlew",
@@ -764,8 +764,8 @@
     },
     {
       "path": "native/gradlew.bat",
-      "bytes": 2404,
-      "sha256": "c13c6e91b9a517783976de213d46398c661ea9e17651376d7301e839eaedcc62"
+      "bytes": 2314,
+      "sha256": "f4f428c5626b3d90cef3bd4e7fd3ad3ea5760442db8c09d586b5bfe031dbe5e3"
     },
     {
       "path": "native/settings.gradle.kts",
@@ -779,13 +779,13 @@
     },
     {
       "path": "native/vision-android/build.gradle.kts",
-      "bytes": 1132,
-      "sha256": "44c2e2cb81d7513856b1dc451e940304e869cf35afd2fc7aff6208a73efda986"
+      "bytes": 1095,
+      "sha256": "fad8c301acffb387d01ad70481a96b9f4e0614f466ce3d59aec4ad9d93f77f54"
     },
     {
       "path": "native/vision-android/src/androidTest/AndroidManifest.xml",
-      "bytes": 367,
-      "sha256": "bec6659851dcb88233a378f0a225f5260ec571ec01312f06fc3720b65189a6c0"
+      "bytes": 356,
+      "sha256": "5571f9108728d8acc4c28e80eaed8262aa118f37b12101fb8fb29ac444987150"
     },
     {
       "path": "native/vision-android/src/androidTest/assets/fixtures/ve_exif.jpg",
@@ -800,7 +800,7 @@
     {
       "path": "native/vision-android/src/androidTest/assets/fixtures/ve_plain.png",
       "bytes": 454,
-      "sha256": "afc297ae08e6d0a82d3d4541565f7f3e9b63e929bfda3d55ea0f2e0b5d2c566e"
+      "sha256": "cf6fac9ebac5422dd7d7dbc799baf5db5cb917f0665957725c70d3a61260cfd3"
     },
     {
       "path": "native/vision-android/src/androidTest/assets/fixtures/ve_thumb.jpg",
@@ -819,13 +819,13 @@
     },
     {
       "path": "native/vision-android/src/androidTest/kotlin/com/visionengine/android/pipeline/TestDocsProvider.kt",
-      "bytes": 1855,
-      "sha256": "269d8e253acf40a302f595bfc4fe8c51b6592483bccb2bf2debfec1f1274f304"
+      "bytes": 1792,
+      "sha256": "3afe81c5b9d9fabb9bb656af8e6e13943d38c82f0361bd3e5eb1db1653a1d3e3"
     },
     {
       "path": "native/vision-android/src/androidTest/kotlin/com/visionengine/android/pipeline/UriPipelineDeviceTest.kt",
-      "bytes": 5638,
-      "sha256": "43e7edb6c3a1d74b8edc3c86402bec49673d9d53f4a6b9a8d36b72678f652c47"
+      "bytes": 5488,
+      "sha256": "b3414f8deae36211f731a75698041a34dcda3ebd2c5314dcf0b6bb4ee940716c"
     },
     {
       "path": "native/vision-android/src/androidTest/kotlin/com/visionengine/android/thumbs/ThumbsDeviceTest.kt",
@@ -844,8 +844,8 @@
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/meta/AndroidMetadataExtractor.kt",
-      "bytes": 4843,
-      "sha256": "418165be44194092000fcd713aae595585b6bb6a19fdbc632ea19589d906df0f"
+      "bytes": 4694,
+      "sha256": "961404565677ab522b491e99129b60a55b9191e7bfe1408c43fc358dd1ffb284"
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/meta/ExifOps.kt",
@@ -864,33 +864,33 @@
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/pipeline/MediaPipeline.kt",
-      "bytes": 12441,
-      "sha256": "70f0378f46fcf61bef49d021d76f0c84846c463f46f0d2212c1a19d30b43a096"
+      "bytes": 12085,
+      "sha256": "cbad4873cb3de4107119be2d95a2c668214bf294f5b76668725bdd2484b1eba3"
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/pipeline/ViewerPipeline.kt",
-      "bytes": 638,
-      "sha256": "d545e70ee17476b77ac795750b05c2118b30e8fcbaf1201e441f3d49b41b5d79"
+      "bytes": 619,
+      "sha256": "3b9cd80d5a060039d287c0b5c32540e6d0d5efe9cac2802e8b1ef7894bba61eb"
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/saf/FolderDisplayName.kt",
-      "bytes": 1631,
-      "sha256": "739d204cb00f760b700fdd36c84b9e6bc9f6358bc0347a5b8c02949d16637945"
+      "bytes": 1582,
+      "sha256": "12f68ab5cfbb9a3b76dfb584f541f239a2056c8d1064ec08882fd76639b119a2"
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/saf/GrantHealth.kt",
-      "bytes": 719,
-      "sha256": "2ef1f91e2f7e76941b9bbf6757f5dc46aa32ff70d6320bec5cb72802dfb4e97d"
+      "bytes": 699,
+      "sha256": "c972d94704e90450c67ef7da435b50492cda9fed6e1ca4bb5e0053b5ca496937"
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/saf/GrantModel.kt",
-      "bytes": 2867,
-      "sha256": "e6b8dbce584108b3934523df0266f5311030ad4a5d4a8f378015bfd1bd1eebda"
+      "bytes": 2758,
+      "sha256": "a0e51cc64d4c0388c17ae8bdd5df089458b6879d74f1dc3c961238518be15978"
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/saf/GrantStore.kt",
-      "bytes": 4294,
-      "sha256": "768ea60f09ccecc8c647b2e6cc4ba090316520182278db8835340bf6dcb34ed4"
+      "bytes": 4175,
+      "sha256": "28c41c17db2702824340791c701cb3fb36eedfe14f6f8c50fa89a967a79468bd"
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/saf/SafDiscovery.kt",
@@ -899,8 +899,8 @@
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/saf/SafPicker.kt",
-      "bytes": 1004,
-      "sha256": "9df42510e6eeb1be5fabd8c73176beaea5fa655c9376359b59a9a05bd24095b9"
+      "bytes": 975,
+      "sha256": "0b69ae331827a5078a03f81acb1beca9c23d242dadf91e1f1b3c5c87b3527739"
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/thumbs/PhotoThumbs.kt",
@@ -934,18 +934,18 @@
     },
     {
       "path": "native/vision-android/src/test/kotlin/com/visionengine/android/pipeline/CorruptImageStrictLegacyGraphicsTest.kt",
-      "bytes": 1790,
-      "sha256": "cdaf28b953d267eeea0419f91e67cd5251440889b1a8a031c0ec0cd4ed125f73"
+      "bytes": 1734,
+      "sha256": "1d92f955c1b0a2e38f09c05f3ef4ec3179c13da851cccdd367ad355135290a99"
     },
     {
       "path": "native/vision-android/src/test/kotlin/com/visionengine/android/pipeline/PipelineTest.kt",
-      "bytes": 7768,
-      "sha256": "7bb9d1ccdded5f98d3ecfe3601902e5cfbff2e7d0579b66752ab09b17efe5e85"
+      "bytes": 7567,
+      "sha256": "3edf870473217b8723046fc1fe7b52d9412c014af916c5bf9f30178f09f8e6f2"
     },
     {
       "path": "native/vision-android/src/test/kotlin/com/visionengine/android/pipeline/UriPipelineTest.kt",
-      "bytes": 17798,
-      "sha256": "320380211c04af699c46f533400fd5042eb0faabf1b6bce7ebce67dbb2ab8641"
+      "bytes": 17321,
+      "sha256": "811e1c363bf16d17bb3712ba5c89701b9d108ef49c3a3a3c6dcec511c055101f"
     },
     {
       "path": "native/vision-android/src/test/kotlin/com/visionengine/android/saf/DiscoveryTest.kt",
@@ -954,8 +954,8 @@
     },
     {
       "path": "native/vision-android/src/test/kotlin/com/visionengine/android/saf/GrantModelTest.kt",
-      "bytes": 4982,
-      "sha256": "bf43acae837a928d50b562e5d3cf8be80f0315594f34d1970259cfbafcad0a3a"
+      "bytes": 4846,
+      "sha256": "758230c975aed6833ae75dc001b77d239201a68a3e3c07cb9b6c31aee4c0d994"
     },
     {
       "path": "native/vision-android/src/test/kotlin/com/visionengine/android/thumbs/PhotoThumbsTest.kt",
@@ -980,7 +980,7 @@
     {
       "path": "native/vision-android/src/test/resources/fixtures/ve_plain.png",
       "bytes": 454,
-      "sha256": "afc297ae08e6d0a82d3d4541565f7f3e9b63e929bfda3d55ea0f2e0b5d2c566e"
+      "sha256": "cf6fac9ebac5422dd7d7dbc799baf5db5cb917f0665957725c70d3a61260cfd3"
     },
     {
       "path": "native/vision-android/src/test/resources/fixtures/ve_thumb.jpg",
@@ -989,18 +989,18 @@
     },
     {
       "path": "native/vision-app/build.gradle.kts",
-      "bytes": 2021,
-      "sha256": "dd6dd2382106e7c497bb8ef0ec2f29c6cb4d77518e8da286b1933abb02b61deb"
+      "bytes": 1950,
+      "sha256": "3dae32c544943bd38af086f2f10159ade0c5466cf3353bb9ef9a300cbb391166"
     },
     {
       "path": "native/vision-app/src/main/AndroidManifest.xml",
-      "bytes": 560,
-      "sha256": "835d994bfaf06da9f27340a69246ad04835282ca9caad8f1f6711857efcb216a"
+      "bytes": 546,
+      "sha256": "b1f13b3f28b4ae50b79b751ec7b80861c944a2c342519f96188d0626a4a834fe"
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/AppRoot.kt",
-      "bytes": 9544,
-      "sha256": "dbc917589b06cf6dfa114be637b72b3daa7b435bb2f5ca36208213371f68a934"
+      "bytes": 9307,
+      "sha256": "37fb54ee62e8af5ff5c85dd5a75f785990c3305f53e6cf3ef6e864e109ffb3ff"
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/MainActivity.kt",
@@ -1009,38 +1009,38 @@
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/MainViewModel.kt",
-      "bytes": 5944,
-      "sha256": "5bae3d15a76b2094007c7cfc14cac14361572f3df71de6dbd98d92260bca51aa"
+      "bytes": 5783,
+      "sha256": "f214ab4f13a9bc6dbc148951b0fb0e8c7396e568b3acf6e31ca498e569d48388"
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/renamer/RenameExecution.kt",
-      "bytes": 15328,
-      "sha256": "cd9946c02c1b61a4ece6175908c189b881611cc72cb79728e637b4f1ef671404"
+      "bytes": 14836,
+      "sha256": "531a3920c75ac7954c751e6140dc5fe71a639fcfc381aba3834e8358c7e44542"
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/renamer/RenamerScreen.kt",
-      "bytes": 10068,
-      "sha256": "b85a7a50671d5cd046bb46960d9e149e6ea7fcd046f0f9396f522a8a3569ac35"
+      "bytes": 9812,
+      "sha256": "2269bf1ea62c4022a3ecff52d42d34199ba6c3e8eff1dfc6a66f3683d4d0b053"
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/renamer/RenamerViewModel.kt",
-      "bytes": 16333,
-      "sha256": "f23ef8010f84e7ccceacd05f65c6801a264732a1e869d9a379efc4a4df53a02c"
+      "bytes": 15884,
+      "sha256": "597215bb9375295e820db8cb9b1234a7811a655d448841e7b66f762497279e1f"
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/renamer/SafRenameBackend.kt",
-      "bytes": 2896,
-      "sha256": "fc59a7a7d89d06340ffd3cd0058acec0176eb9ebfa109d1c370df34563a69850"
+      "bytes": 2805,
+      "sha256": "066ec0a1513e846eca6263167ef77c951aa0a544990c313e2bb5c1649e750953"
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/viewer/ViewerScreen.kt",
-      "bytes": 11039,
-      "sha256": "37a9ee810249b2696aeb6e2420953d3de4e314410542dbe9238154e6a647ae4c"
+      "bytes": 10740,
+      "sha256": "6d9a3b5cba03a98eed043017211bdbb612335442c112a7d3480d564bab130ccf"
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/viewer/ViewerViewModel.kt",
-      "bytes": 15074,
-      "sha256": "922c67b9ab51fed5f7ae43ad24cbf1fd78dedc309e51ebd0600fd36c0bafb473"
+      "bytes": 14621,
+      "sha256": "f2490dbeff1ee364425c00b3354aa212dfa02565742011b66b4c162b4fd25d6d"
     },
     {
       "path": "native/vision-app/src/main/res/values/themes.xml",
@@ -1049,53 +1049,53 @@
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/AppRootTest.kt",
-      "bytes": 2768,
-      "sha256": "e9ceea9a993502d4e3959adb2ac3ed25803dc44c23acf5e93ed53c44f10b1870"
+      "bytes": 2691,
+      "sha256": "28ea64c4f4cc5fee1688dd69b22a51c878c69391037321941125d9e5de20d6a9"
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/MainViewModelTest.kt",
-      "bytes": 1041,
-      "sha256": "a6443ee1d50fb9cbad5a07d278adf345956104a42f680d4c4a7bac02d2657862"
+      "bytes": 1014,
+      "sha256": "56e67df53dbb4f8c59d3aa76c366e37801fe53d36d395d7f99d4950a9c022f44"
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/renamer/FakeRenameBackend.kt",
-      "bytes": 2322,
-      "sha256": "6d657e3684f87c51f9e3224fee975db8fca422f46d6989ad52897d7ecdd215fa"
+      "bytes": 2255,
+      "sha256": "a8c3cfaeea0ba519bdc145cab12070875f10dc59e225007d06a3c19764d07507"
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/renamer/RenameExecutionTest.kt",
-      "bytes": 23334,
-      "sha256": "0e737f6f3a5a0be8e973c54cb79e9ec7da02ee256cc5f9892347e02ec58ecaa4"
+      "bytes": 22663,
+      "sha256": "b9b6fc28f7fc10efa3cd009ca69115534199a2799eec41da7fb3291a964f4775"
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/renamer/RenamerScreenTest.kt",
-      "bytes": 7703,
-      "sha256": "b8081d658819a5af003ad352a90c3c58c4cd7aaf6df48e6f1771532258d9baab"
+      "bytes": 7489,
+      "sha256": "b31acb69a388084b05995eba4276774001caf4ecddc5c91f2ebf1da3fd2049c0"
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/renamer/RenamerViewModelTest.kt",
-      "bytes": 10434,
-      "sha256": "9f7543b858e01b6e212234b307c257d544029ee480fe4eca446fe9f6f6eaa41a"
+      "bytes": 10133,
+      "sha256": "8d93e87db22421955317c96b573224453e18ab108ab0d53a58ed4548078acc0a"
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/renamer/SafRenameBackendTest.kt",
-      "bytes": 6362,
-      "sha256": "940a6a12f012df55e2b32d51bcb0335cc22c249599a84d443ac310481b4c6cac"
+      "bytes": 6153,
+      "sha256": "8f6cac0576ed064bd6da961937c09bef7325f60871869cf418656b55ce76f99c"
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/renamer/SafTestFixtures.kt",
-      "bytes": 1590,
-      "sha256": "74387bce3fadb364a3b8b1f5274693c41a9142cfa1730394e46528cb157e1583"
+      "bytes": 1539,
+      "sha256": "6a9b9f7a5f6645cb4ecd282d87d95f376c7199418aff88958eaa3dc69a1b8323"
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/viewer/ViewerScreenTest.kt",
-      "bytes": 13752,
-      "sha256": "0d397e19d560d56f2129abecc3eed631e2076f404c078c2103c5f238b97a2214"
+      "bytes": 13358,
+      "sha256": "024fb854cb5116e245305c20f7343caa7240d60d02d54e49095f65b210cea736"
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/viewer/ViewerViewModelTest.kt",
-      "bytes": 25193,
-      "sha256": "5526bee0825ccd5641c353bd35a2c882a6421fc8eadeb0cb498bec592a360e6d"
+      "bytes": 24475,
+      "sha256": "bdc1472604dc57eeff995ab5d36e4ad03b83cc7b148795491d712d50f61cf42f"
     },
     {
       "path": "native/vision-app/src/test/resources/fixtures/ve_minimal.mp4",
@@ -1129,8 +1129,8 @@
     },
     {
       "path": "native/vision-core/src/main/kotlin/com/visionengine/core/DetailFields.kt",
-      "bytes": 5149,
-      "sha256": "02a5d473d2f84df6f9e5c8da12981d447de18ed1dc213f2467f285e0d06d32a2"
+      "bytes": 4958,
+      "sha256": "6759d649f9841b829cb88125e588a57ede59ba7e64fcb6d511a459431c6bfa4a"
     },
     {
       "path": "native/vision-core/src/main/kotlin/com/visionengine/core/ExtractStatus.kt",
@@ -1204,28 +1204,28 @@
     },
     {
       "path": "native/vision-core/src/main/kotlin/com/visionengine/core/rename/ExecutionOrder.kt",
-      "bytes": 1716,
-      "sha256": "1a3fc80fd8a88f4fb22d655a36ff7a5e5702006d923424252c4d02d369ba65f4"
+      "bytes": 1674,
+      "sha256": "1a3fc5b77d144d34807577495e637f379107cb651b6fe70b8700f52ce9d2c95a"
     },
     {
       "path": "native/vision-core/src/main/kotlin/com/visionengine/core/rename/Manifest.kt",
-      "bytes": 8476,
-      "sha256": "ebeee8bc4b5d5494053e4aa0216432397d38bfd429c28712f41e9dbb053f37ca"
+      "bytes": 8230,
+      "sha256": "b2ea783c245479f5826db50b6b5acaf145306944b1f30cdfa0afb808bb8252f7"
     },
     {
       "path": "native/vision-core/src/main/kotlin/com/visionengine/core/rename/Plan.kt",
-      "bytes": 4537,
-      "sha256": "1ac08d045427a7dd24977aad8d7408a260dd152f310032c305746306c3933957"
+      "bytes": 4426,
+      "sha256": "5ed5b51d8d60f6dc3b14cfb08d42478ce7cce0640e46d26665f07ec7359930cc"
     },
     {
       "path": "native/vision-core/src/main/kotlin/com/visionengine/core/rename/Prefix.kt",
-      "bytes": 1874,
-      "sha256": "55b651d1abb64dab06c6557319cd8582b28fad1f871a86ab21328f95010b1d16"
+      "bytes": 1829,
+      "sha256": "06558512d1a295060822935d8eb49b34e655c45d7223279f932a4a9efe09e82b"
     },
     {
       "path": "native/vision-core/src/main/kotlin/com/visionengine/core/rename/RenameModels.kt",
-      "bytes": 2988,
-      "sha256": "b0ae10e8e319d2029e7c44a98b118f2280af3ff23cd02afcfe8f4b9b2ea69f6d"
+      "bytes": 2902,
+      "sha256": "f5dccb592d88ca06681571a8cab4d0403fba8662ba36b243da9061402bc4e476"
     },
     {
       "path": "native/vision-core/src/test/kotlin/com/visionengine/core/CacheTest.kt",
@@ -1234,8 +1234,8 @@
     },
     {
       "path": "native/vision-core/src/test/kotlin/com/visionengine/core/DetailFieldsTest.kt",
-      "bytes": 9048,
-      "sha256": "1d9c87f001c53654389f0f84a8e1497ef9690b93cf1569b738d834a11aab368c"
+      "bytes": 8826,
+      "sha256": "311d2a46db05575239513dcd65eddc0fb9b1b1722083b94984ffc13af08b519a"
     },
     {
       "path": "native/vision-core/src/test/kotlin/com/visionengine/core/DimensionsTest.kt",
@@ -1274,48 +1274,48 @@
     },
     {
       "path": "native/vision-core/src/test/kotlin/com/visionengine/core/rename/ExecutionOrderTest.kt",
-      "bytes": 2985,
-      "sha256": "b5a8bad2afe1255f180c35ac7d920ea6726f337b996405ac9407fe7ae29d0827"
+      "bytes": 2904,
+      "sha256": "d7f7d12cdcbe723a933a72cc0e09ed765071dac409b2d1bbc493df79e72dcea6"
     },
     {
       "path": "native/vision-core/src/test/kotlin/com/visionengine/core/rename/ManifestTest.kt",
-      "bytes": 6073,
-      "sha256": "8a28ec46a9c11bf8c3481655bf0b1cfb0caec6ce09874d2ea943b3e591255f17"
+      "bytes": 5916,
+      "sha256": "f07799a620c2fdfbe7b3bd04cc058d7b2023e912fae03c44ba45869eb564e677"
     },
     {
       "path": "native/vision-core/src/test/kotlin/com/visionengine/core/rename/PlanTest.kt",
-      "bytes": 6453,
-      "sha256": "2d684698d8dc06deeb3303dc7986173057dca62921599abbeeacb2d1b80efdec"
+      "bytes": 6275,
+      "sha256": "7089c10f58c24cfd646eabe5570c1220945c199df0f2c2c95219fd0dfc48a3bb"
     },
     {
       "path": "native/vision-core/src/test/kotlin/com/visionengine/core/rename/RenameGoldenTest.kt",
-      "bytes": 4053,
-      "sha256": "b1b7a27854ea971d9531cbc759681a8ef533d7549643f4056e3d2f02f8e75c6b"
+      "bytes": 3947,
+      "sha256": "e35669034e5a8526ba3dc72d1aee8a81c943942081e5b38802873a0088ba5792"
     },
     {
       "path": "native/vision-core/src/test/kotlin/com/visionengine/core/rename/StripTest.kt",
-      "bytes": 2646,
-      "sha256": "9a8f40dcfc70e42c63eafce513eba6e6dce4b688d243c46ff607e7b4a0599065"
+      "bytes": 2577,
+      "sha256": "153f6d6293340db6e7d5c4b37d93cea70d6e979f29ed6fef3e3d4ade8d0f8b6e"
     },
     {
       "path": "native/vision-core/src/test/resources/golden/case_gate.json",
-      "bytes": 748,
-      "sha256": "5c438372f2c99f3a53c5f3ff254207111099c86bd4ec7f2db922e4a5a4228bf2"
+      "bytes": 725,
+      "sha256": "326cae650d949f8dca5ea52acbd9aa3c8fb73ffdc28084a0e8fe7550e117ab3f"
     },
     {
       "path": "native/vision-core/src/test/resources/golden/collision_trio.json",
-      "bytes": 1038,
-      "sha256": "7761f6d5f436ebccd538039868f783d4adf76b9c8e625774f0a6a7f54d35f445"
+      "bytes": 1006,
+      "sha256": "3d5aa77ce5907afb82bd00ca7931eca45cb73fa6a4b41f6115033dd667c3be0d"
     },
     {
       "path": "native/vision-core/src/test/resources/golden/empty_skip.json",
-      "bytes": 521,
-      "sha256": "62bb743d97bde4f4fc847fc0475565c33a26d05cad20a94c714a89896649ee4d"
+      "bytes": 507,
+      "sha256": "4f1e7bf693110419f37041017a1b2e450c36196e0662b725cd9fbeaa1509d68a"
     },
     {
       "path": "native/vision-core/src/test/resources/golden/leading_only.json",
-      "bytes": 916,
-      "sha256": "fc59de53a2a1659948a6671f2cb5effdd8a3eba3d9caa02d1924171d28c14a39"
+      "bytes": 893,
+      "sha256": "a3a3ecac19b3ebeac0ed610b1c9da26280b080db8b18210077c357d10d4a6a88"
     },
     {
       "path": "native/vision-core/src/test/resources/golden/orientation_vectors.json",
@@ -1329,13 +1329,13 @@
     },
     {
       "path": "native/vision-core/src/test/resources/golden/recursive.json",
-      "bytes": 713,
-      "sha256": "4c7a0ae588eb01d4d7a2c873337cdb25849334297c2ea0cfcf441777ffa3052f"
+      "bytes": 695,
+      "sha256": "115d247ca99d6827c9ed9ce65fcc0fdc32505407b570bcce921b766620673a0f"
     },
     {
       "path": "native/vision-core/src/test/resources/golden/sort_determinism.json",
-      "bytes": 626,
-      "sha256": "adc54b56bce7b21382ab50cfbd9f762874d5d8cf818e13d462a2d5709d620e64"
+      "bytes": 608,
+      "sha256": "e1b83795e5b539d0532cfe01fcefcb0b9f66dbdf67f0424cc72c2a8e39d6a8ad"
     },
     {
       "path": "native/vision-core/src/test/resources/golden/video_meta.json",
@@ -1589,28 +1589,33 @@
     },
     {
       "path": "rename_camera_prefixes.py",
-      "bytes": 22367,
-      "sha256": "8d51420795e0a81b71f885e04c99859722b68fc280dbc2b66db7f0f7acc44a3b"
+      "bytes": 22377,
+      "sha256": "558b854b1e7436edf8b383ae4dd00e59e02e56009d77efdb4b755f2721e0cf6a"
     },
     {
       "path": "rename_min.py",
-      "bytes": 2496,
-      "sha256": "c5d5902ac011de4f945c3ca65ebc1f1c28b190156126356d8796d2043f3edfcd"
+      "bytes": 3127,
+      "sha256": "410f94bf7e3e354be4512b8e68c7452b8db27a1939d86ae4ca165bdb142a2608"
+    },
+    {
+      "path": "tests/test_reference_gate.py",
+      "bytes": 1670,
+      "sha256": "819ed83598af382208c5cc757f65a11b6f40db988f3d4e5e09416f94e0ba3c55"
     },
     {
       "path": "tests/test_rename.py",
-      "bytes": 6912,
-      "sha256": "edbf09f42910fac6d4f2521c198aaf4cbd1727a148c87567517f090b9fe3e79c"
+      "bytes": 6710,
+      "sha256": "8808bee2bdafd64ca84f2e0a575e95599138ee30023f4ca144180b379be8b7fb"
     },
     {
       "path": "tests/test_rename_safety.py",
-      "bytes": 8115,
-      "sha256": "069432c133204e568719dc72d3f989c492e5371bcde27a305bbd9a82f583efbd"
+      "bytes": 9748,
+      "sha256": "4ada570947880812b6d4f3cd565b94fd4d55b13844edbd7a83109bfe91984809"
     },
     {
       "path": "tools/apply_vision_engine_overlay.py",
-      "bytes": 35579,
-      "sha256": "949b699abd2dbf485b67d5bfab352677ced5a9e578c2f9a03efcedbd0180dfd3"
+      "bytes": 34935,
+      "sha256": "2c60501c36d0b88394eb768e4f674530e1848c17358141a7e5266061318ea2de"
     },
     {
       "path": "tools/make_fixtures.py",
@@ -1619,13 +1624,13 @@
     },
     {
       "path": "tools/make_reference_manifest.py",
-      "bytes": 2072,
-      "sha256": "6f1ac9e087d6837c08bef41a1b0747fcb0383a8f23e98e7f106f2aa681dfff61"
+      "bytes": 4070,
+      "sha256": "d4cdb4656bba07f7d7c8297fe8e54242f2097fae6cd433a83cde80f06db14db5"
     },
     {
       "path": "tools/parity_probe.py",
-      "bytes": 8295,
-      "sha256": "e80bc320d09a349bce6d83ef94a3166464092a37ac7b36bb68334db93bd82276"
+      "bytes": 8059,
+      "sha256": "6f4b1f0f606d4653cd526ca7a082b617d24f1fb04a032114a730a7eea0e2a4b2"
     },
     {
       "path": "tools/smoke_checklist.ps1",
@@ -1634,12 +1639,12 @@
     },
     {
       "path": "tools/verify_reference.py",
-      "bytes": 1747,
-      "sha256": "130333ee68d566a1fe74d814f646fc508e3475dd1c81d2f8f4a02d69be2a12d0"
+      "bytes": 3174,
+      "sha256": "91b52d7d7c2c77e666bfe10517abed39d0385491b6ff982d95f52bf25c94f791"
     }
   ],
   "counts": {
-    "files": 327,
-    "bytes": 1712037
+    "files": 328,
+    "bytes": 1703316
   }
 }
