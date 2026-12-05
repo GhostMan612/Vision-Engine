@@ -18,8 +18,10 @@ Fit here (lightest of the repos): Pack 5's path jail for the SAF renamer is the 
 
 ## FFmpeg Master Handbook
 
-- `ffmpeg_master_handbook_4_ai7q.pdf` — Media Processing & FFmpeg master set, all 4 packs (core pipeline/containers/codecs, audio/loudness/ID3/cover art, video filters/filter_complex/GPU/HLS, capstone)
+- `media_ffmpeg_ytdlp_complete_masterbook_9_87ry.pdf` — Media Processing, FFmpeg & yt-dlp Complete 10-Pack Masterbook, all 10 packs, 21 pp (FFmpeg core pipeline/containers/codecs; audio/loudness/ID3/cover art; video filters/filter_complex/GPU/HLS; yt-dlp core acquisition/formats; yt-dlp audio/playlists/chapters/tags; yt-dlp Python API/hooks; EXIF/ID3/Mutagen; subtitles/Whisper/waveforms; production pipelines/Media3/security; gallery/decoder/index)
 
-Fit: Pack 3 §2 thumbnails + contact sheets; Pack 1 remux for renames that change containers. Note: FFmpeg does NOT fix bug B2 — no EXIF content in the handbook at all (grid thumbs never EXIF-corrected). NVENC is inert here (Latitude CPU-only) — h264_mediacodec is the on-device path.
+This 10-pack SUPERSEDES the FFmpeg 4-pack previously on this branch (ffmpeg_master_handbook_4_ai7q.pdf, removed in this commit). Packs 1–3 are unchanged from the 4-pack; Packs 4–9 are new; Pack 10 is the revised gallery.
 
-Working notes (tuned to this repo): `~/workspace/research_notes/ffmpeg-master-handbook-notes.md` on Phoenix's side.
+Fit: Pack 3 §2 thumbnails + contact sheets; Pack 1 remux for renames that change containers. Note: Pack 7 now HAS EXIF-orientation content (Pillow exif_transpose + exiftool for the Python tooling), but B2 itself remains a Kotlin ExifReader fix — the book doesn't fix it (grid thumbs never EXIF-corrected). New here: Pack 8 contact sheets + waveform previews for the viewer; Pack 9 path jail for the SAF renamer. NVENC is inert here (Latitude CPU-only) — h264_mediacodec is the on-device path.
+
+Working notes (tuned to this repo): `~/workspace/research_notes/ffmpeg-master-handbook-notes.md` (1,343 lines) on Phoenix's side.
