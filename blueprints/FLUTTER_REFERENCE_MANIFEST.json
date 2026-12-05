@@ -254,8 +254,8 @@
     },
     {
       "path": "app/lib/adapters/local_rename_adapter.dart",
-      "bytes": 3728,
-      "sha256": "ad1df1189904c1d0233e2d74c40bc685961e44c5deec4bc06877a3d9dfa0437f"
+      "bytes": 5017,
+      "sha256": "2f5d353fcd6d89cee984a0239c935d46424c7408396bd41b081260fdf53ff235"
     },
     {
       "path": "app/lib/adapters/manip_adapter.dart",
@@ -314,18 +314,18 @@
     },
     {
       "path": "app/lib/features/rename/dcim_rename_service.dart",
-      "bytes": 4587,
-      "sha256": "00416c1bd9c6efc62d84d971996af6c65cd7f572f13fa221b8eb2317760b7ed8"
+      "bytes": 4977,
+      "sha256": "2760ccf80925197523e2d1540c3bdc59911750d4b75080261c4f3a938b0707dd"
     },
     {
       "path": "app/lib/features/rename/dcim_screen.dart",
-      "bytes": 4671,
-      "sha256": "51bf39e1f8505ff2dbdd41bab6c2c8b66e11422fde13bc2aab3ab296ffb309db"
+      "bytes": 5376,
+      "sha256": "46db64a4b507ab52c9c668e769b059f556aae5b9db7754b18e68b810ebfa0ffa"
     },
     {
       "path": "app/lib/features/rename/rename_screen.dart",
-      "bytes": 4742,
-      "sha256": "8af372155feb6295bfa77518efb1dd9fbb87d81cee6d673d48915bf1bf5736f8"
+      "bytes": 4769,
+      "sha256": "f887252224a344210c6f7e714b9647dc4ddb55a214d9a05c0dd3f11e1930169e"
     },
     {
       "path": "app/lib/features/settings/settings_screen.dart",
@@ -364,8 +364,8 @@
     },
     {
       "path": "app/lib/main.dart",
-      "bytes": 3851,
-      "sha256": "b3b387a044ab032a3f319a298a7f9cfad5ac8e514d28a2ff11ec0ea45731e343"
+      "bytes": 3868,
+      "sha256": "7c4fb24e9b08e019304b88c9c3cec271fe14392d5cec91530d62813503a2ab4c"
     },
     {
       "path": "app/lib/settings_store.dart",
@@ -384,8 +384,8 @@
     },
     {
       "path": "app/test/dcim_rename_service_test.dart",
-      "bytes": 2208,
-      "sha256": "062ae1c236cde945a4deb404d18461fe26d2388b4385e25df2d446c6a7ea0994"
+      "bytes": 5632,
+      "sha256": "8a9c54cc060ebc2c5048a7c22ef11b32b9ebf2b0ae22562206f83b7bf8e9c776"
     },
     {
       "path": "app/test/erase_service_test.dart",
@@ -424,8 +424,8 @@
     },
     {
       "path": "app/test/rename_flow_test.dart",
-      "bytes": 2842,
-      "sha256": "98f4df776db02c441d0f35abefd83f50e30360e90a69da380ed7fa6049579c1c"
+      "bytes": 5856,
+      "sha256": "92d0c42b53858495bbf6666ab2df2f06845e29b4c8f4894be78b9a1785638855"
     },
     {
       "path": "app/test/slideshow_service_test.dart",
@@ -1534,13 +1534,18 @@
     },
     {
       "path": "packages/rename_core/lib/rename_core.dart",
-      "bytes": 370,
-      "sha256": "8b7a4814aec8bc565bd12f290b1e1cf0d80e2c6e64a33806f84d2758df8e34e4"
+      "bytes": 405,
+      "sha256": "6b7fb7bb405eabc1ee9ebb005e609ab053b2aa8f4f565709cb6a8a670e7569b1"
+    },
+    {
+      "path": "packages/rename_core/lib/src/execution_order.dart",
+      "bytes": 1686,
+      "sha256": "6ae689f34c34d9326054a6cf84b01ecdfebc46f3660bcb8c17486a38dfbc012d"
     },
     {
       "path": "packages/rename_core/lib/src/manifest.dart",
-      "bytes": 3016,
-      "sha256": "377313b34dde48b14320d76ce7df7baed26c1000cf15355e4618f1e343b29a19"
+      "bytes": 3099,
+      "sha256": "cef1d0ae738a252cd01ae2341f6dddcc2a7f1364ae0a747fa5d696ba47d44c95"
     },
     {
       "path": "packages/rename_core/lib/src/model.dart",
@@ -1549,8 +1554,8 @@
     },
     {
       "path": "packages/rename_core/lib/src/plan.dart",
-      "bytes": 3105,
-      "sha256": "414e3bb939f67483e2c2c3f515a248438600ab781189af31ae498425eccf70cf"
+      "bytes": 3177,
+      "sha256": "4b7dffd2632b09e221d9a93136043c5a1dab5b6d5068386c2082d8ba5fedda22"
     },
     {
       "path": "packages/rename_core/lib/src/prefix.dart",
@@ -1566,6 +1571,11 @@
       "path": "packages/rename_core/pubspec.yaml",
       "bytes": 235,
       "sha256": "3ba9f7f711fb41c803666d48cd4f019872584f9ca75aacc2b363132c0441422c"
+    },
+    {
+      "path": "packages/rename_core/test/execution_order_test.dart",
+      "bytes": 2398,
+      "sha256": "7962b5a24d2c543bc6e3643479403d2d07af07fa932440f56b578e4eea1b870e"
     },
     {
       "path": "packages/rename_core/test/golden/case_gate.json",
@@ -1604,13 +1614,13 @@
     },
     {
       "path": "packages/rename_core/test/manifest_test.dart",
-      "bytes": 2411,
-      "sha256": "5a249a239573d22e48dbbc416b1263b2c633629d6ece00e47e3dfa99838417dc"
+      "bytes": 2997,
+      "sha256": "ee16a543c685ef55bd0d483cc6ddb5503cd955d7123fb913d079a37f4eda8e40"
     },
     {
       "path": "packages/rename_core/test/plan_test.dart",
-      "bytes": 3351,
-      "sha256": "ee27e32273d8292bc8360d2f85946e790dd27071babc5f6f9fa580ce66f95b72"
+      "bytes": 4389,
+      "sha256": "336167e871b1deb87eb4e8b2909c47c8a470176a6519fffbc65407d9b80e3da1"
     },
     {
       "path": "packages/rename_core/test/strip_test.dart",
@@ -1689,7 +1699,7 @@
     }
   ],
   "counts": {
-    "files": 337,
-    "bytes": 12549186
+    "files": 339,
+    "bytes": 12563950
   }
 }
