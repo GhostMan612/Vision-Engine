@@ -48,6 +48,34 @@ void main() {
       );
     });
 
+    test('dangling symlink destination blocks the rename and is never a source', () {
+      final RenameReport report = buildPlan(
+        entries: <RenameEntry>[
+          file('/t/IMG_A.jpg', 'IMG_A.jpg'),
+          const RenameEntry(
+            path: '/t/A.jpg',
+            name: 'A.jpg',
+            isFile: false,
+            isSymlink: true,
+          ),
+          const RenameEntry(
+            path: '/t/IMG_link.jpg',
+            name: 'IMG_link.jpg',
+            isFile: false,
+            isSymlink: true,
+          ),
+        ],
+        existingPaths: <String>{'/t/IMG_A.jpg', '/t/A.jpg', '/t/IMG_link.jpg'},
+      );
+      expect(report.scanned, 3);
+      expect(report.planned, isEmpty);
+      expect(report.skippedSymlink, 2);
+      expect(
+        report.skippedCollision,
+        <String>['IMG_A.jpg -> A.jpg (target exists)'],
+      );
+    });
+
     test('chains through batch sources are planned, not collisions', () {
       final RenameReport report = buildPlan(
         entries: <RenameEntry>[

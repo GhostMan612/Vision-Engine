@@ -48,6 +48,10 @@ class LocalRenameAdapter {
         );
       } else if (entity is File) {
         entries.add(RenameEntry(path: entity.path, name: name));
+      } else if (entity is Link) {
+        entries.add(
+          RenameEntry(path: entity.path, name: name, isFile: false, isSymlink: true),
+        );
       } else {
         entries.add(
           RenameEntry(path: entity.path, name: name, isFile: false),
@@ -65,7 +69,7 @@ class LocalRenameAdapter {
     final List<RenameEntry> entries = listEntries(recursive: recursive);
     final Set<String> existing = <String>{};
     for (final RenameEntry entry in entries) {
-      if (!entry.isDir && entry.isFile) {
+      if (!entry.isDir && (entry.isFile || entry.isSymlink)) {
         existing.add(entry.path);
       }
     }
@@ -83,7 +87,8 @@ class LocalRenameAdapter {
     int skipped = 0;
     final List<String> errors = <String>[];
     for (final RenameOp op in report.planned) {
-      if (File(op.dstPath).existsSync()) {
+      if (FileSystemEntity.typeSync(op.dstPath, followLinks: false) !=
+          FileSystemEntityType.notFound) {
         report.skippedCollision.add(
           'SKIP (appeared during run): '
           '${op.oldName} -> ${op.newName} (target exists)',
