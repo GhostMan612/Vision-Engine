@@ -61,3 +61,15 @@ Fit here: Pack 7 — the MCP-1/F2 fix shape (atomic .tmp + flush: true + rename(
 Corrections: the book invents identifiers that look Tagger-shaped but aren't in any repo — verify every identifier against the repo before pasting. Pack 4 §2 snippet is broken as printed (dev.log('...') string literal breaks across two lines — Dart syntax error, corrected in the notes). Stale flags: --trace-skia is legacy (Perfetto is the current path); --enable-impeller is a no-op (Impeller is default); flutter drive is the legacy route (modern: flutter test integration_test).
 
 Working notes (tuned to this repo): `~/workspace/research_notes/dart-flutter-master-handbook-notes.md` (357 → 1,134 lines) on Phoenix's side.
+
+## OSS Licensing, Compliance & SBOM Governance Complete 10-Pack Masterbook
+
+- `oss_licensing_compliance_sbom_complete_masterbook_0_zd9d.pdf` — OSS Licensing, Compliance & SBOM Governance Complete 10-Pack Masterbook, all 10 packs, 12 pp A4 (Pack 10 first, 3 pp, then Packs 1–9). Packs: 1 License Taxonomy; 2 Copyleft & Linking; 3 AI Model & Weight Terms; 4 Media, Fonts & Maps; 5 Android Attribution (AboutLibraries 15.3.0); 6 Polyglot Auditing; 7 SBOM Standards (CycloneDX 1.7, SPDX 3.0); 8 Dual-License & NOTICE; 9 CI License & SBOM Gates; 10 Gallery, Decoder & Index (4 blueprints, 22-row decoder, 4 agent prompts, 10 Golden Rules).
+
+Fit here: MEDIUM — Vision has NO root LICENSE file (no LICENSE, no NOTICE, zero SPDX headers, zero AboutLibraries) — Pack 1's rule ("no license = All Rights Reserved") applies to Glenn's own code here. Pack 5's native .so blind spot is live: ML Kit / CameraX AARs carry forced pins for bundled .so files that are 16 KB-aligned (android/app/build.gradle.kts:161–175) — those pins are the manual JSON entries Pack 5 wants under config/licenses.
+
+Corrections: C2 — Pack 9's CI gate as printed violates Glenn's SHA-pin decision (anchore/sbom-action@v0, trivy-action@master) AND is a fragment (starts at jobs:, no on:/name:/checkout) — do not copy verbatim; re-pin to SHAs per the Git book. C3 — scanners: "license" + severity HIGH,CRITICAL is suspect (license findings carry no severity). C4 — AboutLibraries 15.3.0 VERIFIED current (13 Oct 2026) but the book never states its floor: AGP 9 / Kotlin 2.4 / compileSdk 37. C13 — zero license/SBOM CI gates in ANY repo; Pack 9 is greenfield everywhere.
+
+Decisions for Glenn: D2 root LICENSE for Vision (MIT? GPL? LicenseRef-Proprietary?); D3 Pack 9 gate adoption order + SHA re-pinning (token-blocked, draft-from-here); D8 AboutLibraries 15.3.0 adoption order + toolchain bumps.
+
+Working notes (tuned to this repo): `~/workspace/research_notes/oss-licensing-compliance-sbom-master-handbook-notes.md` on Phoenix's side.
