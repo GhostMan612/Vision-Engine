@@ -47,4 +47,25 @@ void main() {
     expect(r.changed, isFalse);
     expect(r.warnings, isNotEmpty);
   });
+
+  test('buildMp4 failure leaves no partial file at the destination', () async {
+    final Directory dir =
+        await Directory.systemTemp.createTemp('ve-mp4-atomic-');
+    try {
+      final File photo =
+          File('${dir.path}${Platform.pathSeparator}p.jpg');
+      await photo.writeAsBytes(synthJpg(60, 40));
+      final File out = File(
+        '${dir.path}${Platform.pathSeparator}out_slideshow.mp4',
+      );
+      final SlideshowReceipt r = await const SlideshowService()
+          .buildMp4(<String>[photo.path], outPath: out.path);
+      expect(r.changed, isFalse);
+      expect(r.verified, isFalse);
+      expect(await out.exists(), isFalse);
+      expect(await File('${out.path}.tmp').exists(), isFalse);
+    } finally {
+      await dir.delete(recursive: true);
+    }
+  });
 }
