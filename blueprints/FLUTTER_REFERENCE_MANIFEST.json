@@ -1079,8 +1079,8 @@
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/viewer/ViewerViewModel.kt",
-      "bytes": 14621,
-      "sha256": "f2490dbeff1ee364425c00b3354aa212dfa02565742011b66b4c162b4fd25d6d"
+      "bytes": 14777,
+      "sha256": "2b8636e41319caf745f2ca836ed276dfaa43d643c9c032e8035c9047c49b8f39"
     },
     {
       "path": "native/vision-app/src/main/res/values/themes.xml",
@@ -1690,6 +1690,6 @@
   ],
   "counts": {
     "files": 337,
-    "bytes": 12549186
+    "bytes": 12549342
   }
 }
