@@ -196,6 +196,25 @@ def test_recursive_dangling_symlink_destination_is_collision(tmp_path: Path) -> 
     assert (tmp_path / "sub" / "B.jpg").is_symlink()
 
 
+@pytest.mark.skipif(os.name == "nt" or not hasattr(os, "symlink"), reason="POSIX symlink test")
+def test_recursive_symlinked_directory_is_never_descended(tmp_path: Path) -> None:
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    seed(outside, {"IMG_escape.jpg": b"outside"})
+    target = tmp_path / "target"
+    target.mkdir()
+    seed(target, {"IMG_top.jpg": b"top"})
+    (target / "linkdir").symlink_to(outside)
+    report = renamer.build_plan(target, recursive=True)
+    assert [op.old_name for op in report.planned] == ["IMG_top.jpg"]
+    assert report.skipped_outside_jail == 1
+    assert all("outside" not in str(op.src) for op in report.planned)
+    renamer.execute_plan(report, LOGGER)
+    assert (target / "top.jpg").read_bytes() == b"top"
+    assert (outside / "IMG_escape.jpg").read_bytes() == b"outside"
+    assert not (outside / "escape.jpg").exists()
+
+
 def test_chain_undo_dryrun_reports_both_restorations(tmp_path: Path) -> None:
     seed(tmp_path, {"IMG_VID_a.jpg": b"first", "VID_a.jpg": b"second"})
     report = renamer.build_plan(tmp_path)
