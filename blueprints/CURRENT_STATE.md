@@ -2,6 +2,30 @@
 
 > Updated every session per RULES.md §4.2. Evidence > status.
 
+## Implementation record (2026-12-04, main `b2f3503`, last verified 2026-12-04)
+
+- **PR #12 reference gate (merged 2026-12-04, head `9aeb036`):**
+  CRLF-insensitive hashing in both reference tools, manifest
+  regenerated (328 files, verify exits 0), CI wire via browser
+  route (Glenn signed in); main CI green on `9aeb036`.
+- **PR #13 Python robustness (merged 2026-12-04, head `b2f3503`):**
+  undo column validation + duplicate-row handling, prefix edge
+  cases (`ß` case-fold), parity-probe cases + golden corpus, dead
+  overlay tool deleted; suite 32 → 44 passed; main CI green on
+  `b2f3503`.
+- **Open drafts (need laptop gates, not Python CI):** PR #14 Dart
+  rename integrity (B3/B4/M7/M8/M9/M12), PR #15 Dart slideshow +
+  manip safety (B1/B2/M1/M10/M11), PR #16 native rename safety
+  (B1/R-M1/R-M2/R-M6/C-M4) — all CI-green on Python only;
+  Flutter/Gradle gates are Glenn-side. PR #17 Kotlin Android
+  handbooks (docs). PR #18 this docs reconciliation.
+- **Frozen reference — gate repaired, decision still open:** PR #12
+  merged, so `tools/verify_reference.py` now exits 0 at main
+  `b2f3503` (manifest 328 files, CRLF-insensitive). The
+  `flutter-final-v2` tag still does not exist; whether to re-freeze
+  honestly or retire the freeze is still Glenn's OPEN DECISION.
+  Until settled, MP8's certification cannot ground an MP9 decision.
+
 ## Implementation record (2026-11-19–2026-12-04, main `e5f25db`, last verified 2026-12-04)
 
 - **PR #10 S5 MP7 Viewer (merged 2026-11-19 by Glenn, head
@@ -30,9 +54,9 @@
 - **Frozen reference — OPEN DECISION for Glenn:** the
   `flutter-final-v2` tag named in the manifest was never
   created; `tools/verify_reference.py` exits 1 at main
-  `e5f25db` (101 files differ, all CRLF-explained). Repair is
-  PR #12 (line-ending normalization) + Glenn's
-  re-freeze-vs-retire decision. Until settled, MP8's
+  `e5f25db` (101 files differ, all CRLF-explained). Gate mechanics
+  repaired by merged PR #12 (2026-12-04, `9aeb036`); Glenn's
+  re-freeze-vs-retire decision still open. Until settled, MP8's
   certification cannot ground an MP9 decision.
 - **G2's only remaining item:** the real-shot read-only smoke
   (Glenn-side operator paste, B160V, never committed).
@@ -143,8 +167,9 @@
   caused by PRs #1–#9 moving pinned files, not by the S5
   branch); NOTE 2026-12-04 (main `e5f25db`): the manifest was
   refreshed at `e5f25db` yet the gate still exits 1 — 101 files
-  differ, all CRLF-explained; repair is PR #12 + Glenn's
-  freeze decision (open). The video URI retriever
+  differ, all CRLF-explained; gate mechanics repaired by merged
+  PR #12 (2026-12-04, `9aeb036`) + Glenn's freeze decision (open).
+  The video URI retriever
   defaults over a `FileDescriptor` source are host-gate-
   verified, not proven on this VM.
 - **Next:** G2 real-shot smoke (Glenn-side, B160V); S6 MP9
@@ -344,4 +369,5 @@
   2026-11-24 session) from S5/S6 evolution; the new Phase 3 files join the
   frozen-manifest mismatch. NOTE 2026-12-04 (main `e5f25db`): the manifest was
   refreshed at `e5f25db` yet the gate still exits 1 — 101 files differ, all
-  CRLF-explained; repair is PR #12 + Glenn's freeze decision (open).
+  CRLF-explained; gate mechanics repaired by merged PR #12 (2026-12-04,
+  `9aeb036`) + Glenn's freeze decision (open).

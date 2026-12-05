@@ -15,7 +15,8 @@
 > re-frozen to post-freeze content under the old tag, and
 > `tools/verify_reference.py` exits 1 at main `e5f25db` (101 files
 > differ, all CRLF-explained). Whether to re-freeze honestly or
-> retire the freeze is an OPEN DECISION for Glenn (repair: PR #12).
+> retire the freeze is an OPEN DECISION for Glenn (gate mechanics
+> repaired by merged PR #12, 2026-12-04, `9aeb036`).
 > Do not read this ADR's freeze premise as current fact.
 > Full analysis: `blueprints/NATIVE_ANDROID_MIGRATION_BLUEPRINT.md`.
 

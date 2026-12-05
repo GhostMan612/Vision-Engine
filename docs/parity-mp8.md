@@ -13,8 +13,9 @@
 > in the manifest was never created; and the "verify_reference
 > exit 0" claim is NOT reproducible at main `e5f25db` (the gate
 > exits 1, 101 files differ, all CRLF-explained — adversarial
-> audit 2026-12-04). Repair is PR #12 + Glenn's re-freeze-vs-retire
-> decision (open).
+> audit 2026-12-04). Gate mechanics repaired by merged PR #12
+> (2026-12-04, `9aeb036`); Glenn's re-freeze-vs-retire decision
+> still open.
 
 ## Inputs (SHAs + tag)
 

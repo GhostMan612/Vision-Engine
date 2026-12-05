@@ -54,28 +54,28 @@
     },
     {
       "path": "README.md",
-      "bytes": 69,
-      "sha256": "464c54e042b4ead8632e1cca68baa65372d08a3b2ebe3ae1f1b0f291d60d96e2"
+      "bytes": 2532,
+      "sha256": "d2a41a0c3f511a4c3b9c82f217e12f1a2650a507399a761b0e04a759384edacd"
     },
     {
       "path": "RULES.md",
-      "bytes": 6604,
-      "sha256": "c406731978467561e07b496a5b3b964a8b207f669a6c7d6482c6018a1b064551"
+      "bytes": 7011,
+      "sha256": "cc1876696c1e05bab1a7afac9741db10da4be609496efa744c0d0b888b3720ea"
     },
     {
       "path": "SESSION_HANDOFF.md",
-      "bytes": 24433,
-      "sha256": "75312e059cd07cd43e4646bbd80f54fe6cc037b857785927e17dc35d20f1f35c"
+      "bytes": 26824,
+      "sha256": "a1d7e8baeacd6c033e0e6f26c1c563d7f2a104cbe5d91a37d584a89f06251e21"
     },
     {
       "path": "VISION_ENGINE_OVERLAY_README.md",
-      "bytes": 4295,
-      "sha256": "9f0878a6670e3904979336a4bbc33f6789c9ebc47cff787e4c2f0b2461553a57"
+      "bytes": 4892,
+      "sha256": "c2ad61ecd4b4c769dd6ebe15b60efa9af1e7398b7a00bff37502217afc0a1bca"
     },
     {
       "path": "Vision_Engine_Remediation_Plan.md",
-      "bytes": 11587,
-      "sha256": "c045bf7fe23d8717eab546df8997df181043ab6253c3d7f64613c7bfbf85ee19"
+      "bytes": 12390,
+      "sha256": "96e3051e17b93aa8ccc157ac3737d258c64a74bd93271c16cf803e002875e63e"
     },
     {
       "path": "app/.gitignore",
@@ -444,53 +444,53 @@
     },
     {
       "path": "blueprints/ARCHITECTURE.md",
-      "bytes": 4795,
-      "sha256": "f856b56a88c7b84356ba376912d4c4f19fa408cd292e2e9ff2203e2cb21750cb"
+      "bytes": 6238,
+      "sha256": "c6698e09260dd20da312c4ab237112a2872600a117f9a8a19efa87f483c99b24"
     },
     {
       "path": "blueprints/CHECKLIST.md",
-      "bytes": 7059,
-      "sha256": "f4159667999d5edb361824695fcab00e4d1d1a99362a8ea87c6a2bd2fd2c23ad"
+      "bytes": 7821,
+      "sha256": "84c343d8df1db239bd8f9aa18b0fdd06df8a374600ff182f75a7f005231113fe"
     },
     {
       "path": "blueprints/CHECKPOINTS.md",
-      "bytes": 4341,
-      "sha256": "fe103a80de8879f53aaa6bea2ebb2d2bd242830bba050c03ee939f4921897776"
+      "bytes": 5389,
+      "sha256": "c84bc277c2ba6b3ab3387a7aa68a69536a46035ed249b24639b0db1e0cc6d485"
     },
     {
       "path": "blueprints/CURRENT_STATE.md",
-      "bytes": 21864,
-      "sha256": "b022ca9d28a15376a3a46af403e0b0a0061a9553fc4672e0e18c5b844cb2dcea"
+      "bytes": 26445,
+      "sha256": "27cc4e22260e8203f043542dbfebb5a9c792cc7f0f61d84716d0dd2e7cac20df"
     },
     {
       "path": "blueprints/FLUTTER_REFERENCE_BASELINE.md",
-      "bytes": 8195,
-      "sha256": "959ac8ae2526c219c6a2796cf316d5ba8c4940aa66d7b9dcc5b344ee1e273694"
+      "bytes": 9907,
+      "sha256": "d99881116741e42be372a512b4f306636a5dccdc87d069214266917fbce66ab8"
     },
     {
       "path": "blueprints/NATIVE_ANDROID_MIGRATION_BLUEPRINT.md",
-      "bytes": 18502,
-      "sha256": "f1e3d6d68708ccdeec5e02d32ae7bdf6c171478a61e5710e8b266b658361d8bb"
+      "bytes": 19203,
+      "sha256": "2a78f5d9b6eaf7567c8759207f234faa6d45486a9cac17e41b96d35aba8135ae"
     },
     {
       "path": "blueprints/PHASE_2_RESEARCH_MAP.md",
-      "bytes": 12970,
-      "sha256": "c8e1f40bc8baa7ea7db9c32a226ee2a11ceb2e5165867bee91f0adbc8101382c"
+      "bytes": 14355,
+      "sha256": "7a3d9233aa2c8f49115b1577304a86c36762e233d912041e7ed84adf741c0731"
     },
     {
       "path": "blueprints/PLATFORM_STUDY_FLUTTER_VS_NATIVE.md",
-      "bytes": 7382,
-      "sha256": "a93a8175deb33ac53d7e659c38546e4f1fdafa5df39833986d597f651114b21f"
+      "bytes": 7894,
+      "sha256": "d35ef2cd6fd1291a89ad206bc6a43e8f0f9011cc407fc3ded8fbac4b8f57e55a"
     },
     {
       "path": "blueprints/ROADMAP.md",
-      "bytes": 6388,
-      "sha256": "1da1bc747a4a6e6dba3e1aa6e64961d821161721d2f1e34e5c1a40eff335b39a"
+      "bytes": 7959,
+      "sha256": "09a34ae7ca2b174a8c4d687f4c84904169f5bc79c03b2c4bdd50d05d30e49ecb"
     },
     {
       "path": "blueprints/VISION_ENGINE_MASTER_BLUEPRINT.md",
-      "bytes": 6551,
-      "sha256": "b7a768bc157c635c87ac589ed1e320fb9adef6ac3f7b0e7aba710a0fdfadfed8"
+      "bytes": 7931,
+      "sha256": "6c4e313ec9a95d3bb451f58556771c0b1a81370d69c25bfcc0129722e99ab2bf"
     },
     {
       "path": "blueprints/VISION_ENGINE_SAFETY_REMEDIATION_PLAN.md",
@@ -504,8 +504,8 @@
     },
     {
       "path": "blueprints/blueprint-sections/BP-02-metadata-viewer.md",
-      "bytes": 1554,
-      "sha256": "8c58be488feadf7074372156aa7811a659c35c8325d587ed024217b2ba48904f"
+      "bytes": 2266,
+      "sha256": "abd09b7ca11d856eca1878c7b417d7b4680b410bbe373e44bc59615fbf621b82"
     },
     {
       "path": "blueprints/blueprint-sections/BP-03-simple-manipulation.md",
@@ -514,13 +514,13 @@
     },
     {
       "path": "blueprints/blueprint-sections/BP-04-advanced-deferred.md",
-      "bytes": 1997,
-      "sha256": "4ed619f4520ed607d8ef7aa5bb3515f3b724f6c5206900d8252c8d7539fdea8c"
+      "bytes": 2264,
+      "sha256": "a7f0e6690ab3c42204803381ca39909e9fedb3d431e63941de7eea69ad1a981f"
     },
     {
       "path": "blueprints/blueprint-sections/BP-05-android-shell-permissions.md",
-      "bytes": 2092,
-      "sha256": "773e596c5353648a80e1f0e86bf33446e49cc56d950e39b13b3e528fac20f1de"
+      "bytes": 3873,
+      "sha256": "39c573a5a078ba6dc53cb7f03c6696a98147d0ba0722012fdf9a1ea592b10ba3"
     },
     {
       "path": "blueprints/decisions/ADR-001-engine-adapters-split.md",
@@ -529,8 +529,8 @@
     },
     {
       "path": "blueprints/decisions/ADR-002-dependency-ceiling.md",
-      "bytes": 997,
-      "sha256": "42d0f5a3e23b5f996a855ad710dbdc2ccc4f7f4b611747192f86cd067103ccac"
+      "bytes": 1929,
+      "sha256": "46a3c323585a51cbeb75f1ae276463190e131454cbfed2afa0d8c0509d0f74ca"
     },
     {
       "path": "blueprints/decisions/ADR-003-android-extraction-path.md",
@@ -544,28 +544,28 @@
     },
     {
       "path": "blueprints/decisions/ADR-005-native-android-platform.md",
-      "bytes": 3862,
-      "sha256": "be133997b981eca67e696043a587d18f832b756526e8359a3981b6d27cb9e88f"
+      "bytes": 4973,
+      "sha256": "b9dfe6a9565415a796c9eae6213c3749d752b5297852bbeabb624383f9a89989"
     },
     {
       "path": "blueprints/decisions/ADR-006-phase4-promotion.md",
-      "bytes": 1680,
-      "sha256": "a17090e2bdef5a9636917d69f550d7fcaa911f9c3c9cb0328a351bf0674a05e2"
+      "bytes": 1997,
+      "sha256": "59bf7f88c5426249a169a5cee5050c6aab9cc64f8456e5ab37bf47f2cc21c1f1"
     },
     {
       "path": "blueprints/decisions/ADR-007-phase4-4a-eraser.md",
-      "bytes": 1193,
-      "sha256": "f0bffd46b746f1d0d6923c1d6170da8862c52b687a699821d907faf6d1d8965e"
+      "bytes": 1432,
+      "sha256": "ef1d2aa397408a0fa8e3b118d0d9d630c99806e89394cbe2b058a6164215a997"
     },
     {
       "path": "blueprints/decisions/ADR-008-phase4-4c-slideshow.md",
-      "bytes": 684,
-      "sha256": "3af1ee8aa8e2b6ca5e873a42bf1cb1290f2280a594dc344c9b0cc902ce677f56"
+      "bytes": 867,
+      "sha256": "39074518dd9a89980e129a32234e68f0d4efb529a41e4bebe3c8b1b5b1a64bab"
     },
     {
       "path": "blueprints/decisions/ADR-009-phase4-4c-v2.md",
-      "bytes": 1351,
-      "sha256": "2f89e62ae995a9f50f5a83b456f1082e4e34d9d5a9a299f8d26a0b074d221801"
+      "bytes": 1504,
+      "sha256": "031a4e67d2dfc80d3a50826c075186cc7399eeca29af1a6ada01c1eff6405591"
     },
     {
       "path": "blueprints/decisions/ADR-010-phase4-4a-ondevice.md",
@@ -579,13 +579,13 @@
     },
     {
       "path": "blueprints/standalone-v1/CHECKLIST.md",
-      "bytes": 7823,
-      "sha256": "1eb98b4efe1ca9cc3d868e45d3ae634ca3c5c0628d9b200d57e0328ec907d860"
+      "bytes": 8674,
+      "sha256": "6f1061cd05475386abb282c8f69e9f1cbbeec35503854cd7b777433866aa569d"
     },
     {
       "path": "blueprints/standalone-v1/README.md",
-      "bytes": 13875,
-      "sha256": "b4fb01081a744e5c600e5fdfd78699fd7466ad2ebab73e80503d9d0c7aac6e46"
+      "bytes": 14724,
+      "sha256": "ecf46d713dec35a3f52927b960ec1025faa051aca0a56f737c8b87dad6aaafd1"
     },
     {
       "path": "blueprints/standalone-v1/RECOMMENDATIONS.md",
@@ -594,43 +594,48 @@
     },
     {
       "path": "blueprints/standalone-v1/S1-MP6-DEVICE-RERUN.md",
-      "bytes": 22774,
-      "sha256": "80d116fe3db74ed545ddc2b16288b394bff7cc20437e2325325e06d15031fa70"
+      "bytes": 23654,
+      "sha256": "c37877c8ec8f28218b9b2985ee2eb4b7a5819e3da12cf7c884f452de8c02a14c"
     },
     {
       "path": "blueprints/standalone-v1/S2-NATIVE-RENAME-PORT.md",
-      "bytes": 31051,
-      "sha256": "6b97237c576acc7deb06fbeaaa0f39fb741f4413ab4cddf226d4ececb29db913"
+      "bytes": 34286,
+      "sha256": "1028ca673d1c5d5e20e1682223fe43518859b7b029c7a1a178e2c7af3596b77d"
     },
     {
       "path": "blueprints/standalone-v1/S3-SAF-PICKER-GRANTS.md",
-      "bytes": 31430,
-      "sha256": "c9084ec3ec395e30c38808f0e0a312ecb31d0053e2be8525903d83acf49615fb"
+      "bytes": 31640,
+      "sha256": "0de01cf357ccb3cdb4136fc7b61143c2027bf6a5da8a98e4661af64f382feaf4"
     },
     {
       "path": "blueprints/standalone-v1/S4-RENAMER-SCREEN.md",
-      "bytes": 36346,
-      "sha256": "54c61ba7a88a4790d74e38a1e4cd6624f2418df7c419f6125915f1522854f0c0"
+      "bytes": 36618,
+      "sha256": "d0677c674e06850929135b8842a0bdc3c27e7a3d563a30187beaa91caf2f7a9a"
     },
     {
       "path": "blueprints/standalone-v1/S5-DEVICE-RUNBOOK.md",
-      "bytes": 7480,
-      "sha256": "7f211670d6c9e4180b7389446e567827f4f85f11ca75a87135f93aea645624b2"
+      "bytes": 7760,
+      "sha256": "e54a0b1dc060fab27142d7f90f022b26f4e025c5cfa7fb43be06a1d1eebee068"
     },
     {
       "path": "blueprints/standalone-v1/S5-MP7-VIEWER.md",
-      "bytes": 50215,
-      "sha256": "b6eee95b2b12469430f6dabeb832552b5e9a44769fa95273ded859426bf9d2fb"
+      "bytes": 51962,
+      "sha256": "c5f50a17931746a3ae34e0ab210c54c81b00da4bf9fb85e9dd24da9b2368c658"
     },
     {
       "path": "blueprints/standalone-v1/S6-MP8-MP9-PARITY-RETIREMENT.md",
-      "bytes": 22167,
-      "sha256": "ae871e39fc075c734a8c33dce39c47b7d6a3b8c015d5254d90974133ffcf04de"
+      "bytes": 27583,
+      "sha256": "a49ac31bc0569e491a20e255d980ee698841c939fa415bb95167bec0faccd86c"
+    },
+    {
+      "path": "dcim/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
       "path": "docs/android-metadata-matrix.md",
-      "bytes": 2355,
-      "sha256": "7959c7ff52b25c374ba674bb2ccf545d28169ff39a9211b33bf9cd175691de0b"
+      "bytes": 2456,
+      "sha256": "bfaa1ac3d0c67d320f0122085d05c0673bc416d58c3d8d255dbe117d0c5026f9"
     },
     {
       "path": "docs/device-probe-moto-g.md",
@@ -639,43 +644,43 @@
     },
     {
       "path": "docs/device-validation-2b.md",
-      "bytes": 1725,
-      "sha256": "2fa743262e0fec7bc80404f7920de743daee0a9fe12123bb5146f1c7523339d9"
+      "bytes": 1947,
+      "sha256": "0b1d0330cc351963b6b5ac0d596548fd3270cc3e68bc0365614ee808443b7d61"
     },
     {
       "path": "docs/device-validation-2c.md",
-      "bytes": 1638,
-      "sha256": "b1aa5ffaa6a6cc54c045ee30b1e0fd30e7c57f0ef3273ee579e7f31feccfebed"
+      "bytes": 1951,
+      "sha256": "c8ff62b923d3d6f255d8987d593a49ff1705ebddc6a449cd833343165a09ab3d"
     },
     {
       "path": "docs/device-validation-mp4.md",
-      "bytes": 1467,
-      "sha256": "48316f3d7512da1c973cda0692169d9c0424daf224b6776d6ba209cd9c4a4df7"
+      "bytes": 1671,
+      "sha256": "3911041fa2e0faca6c3ea8176116f3d3c37b1d6351cd6530afe5b85650956648"
     },
     {
       "path": "docs/device-validation-mp5.md",
-      "bytes": 1534,
-      "sha256": "f096277faef5d8aaa6711cf7669cca969decb51d760f105d1c6f1095a4c77ded"
+      "bytes": 1504,
+      "sha256": "bed8a3073c1f8441f4b7202e0676e1ff5fff2ddcdd02c003d2b1e004937be529"
     },
     {
       "path": "docs/device-validation-mp6.md",
-      "bytes": 1947,
-      "sha256": "55943776b5841e9fef38aa1887f5e579a8121fd9b13744c7f3222a9f725ff20b"
+      "bytes": 2421,
+      "sha256": "dde145eaa0c2232d4461838db9b375ddbc1b13d212f503501922268fe5a2bdc2"
     },
     {
       "path": "docs/extraction-boundary.md",
-      "bytes": 5620,
-      "sha256": "27d199cebe75d5f7c9041aead9a2dbe92a39407e9f09e94eb08124c859848bd6"
+      "bytes": 6051,
+      "sha256": "2c5b22fa61146c6a38cf310f66ffe9f6ebf0e82ba8b20f8d29901b73cd0924ab"
     },
     {
       "path": "docs/parity-mp8.md",
-      "bytes": 9767,
-      "sha256": "8d1088fb0fffa784b3c260f848e6efae5c4b06fba47373c002d186f3162c0007"
+      "bytes": 11375,
+      "sha256": "7bd6acc2cbb029f53181deae7135c6c3389b82db09f1e412b7c1e5730c5e6941"
     },
     {
       "path": "muse.md",
-      "bytes": 30228,
-      "sha256": "7413d876b94c4e6b664c247ae93d3d5d9e83855999201d2ced398580b74b2066"
+      "bytes": 30816,
+      "sha256": "0c62877a77c4b96bb82ab72e0c5efdb9ce42aa7415b5b9c2c1bcd77452190500"
     },
     {
       "path": "native/.gitignore",
@@ -1644,7 +1649,7 @@
     }
   ],
   "counts": {
-    "files": 328,
-    "bytes": 1684486
+    "files": 329,
+    "bytes": 1729588
   }
 }

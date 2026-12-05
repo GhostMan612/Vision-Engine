@@ -92,9 +92,9 @@
       (main `e5f25db`): the manifest was refreshed at `e5f25db`
       yet the gate still exits 1 — 101 files differ, all
       CRLF-explained; the `flutter-final-v2` tag named in the
-      manifest was never created. Repair is PR #12 (line-ending
-      normalization) + Glenn's re-freeze-vs-retire decision
-      (open) — see `blueprints/decisions/ADR-005-native-android-platform.md`.
+      manifest was never created. Gate mechanics repaired by merged
+      PR #12 (2026-12-04, `9aeb036`) + Glenn's re-freeze-vs-retire
+      decision (open) — see `blueprints/decisions/ADR-005-native-android-platform.md`.
 - [ ] Manifest contains no INTERNET (grep gate); no new permission
       without a diff-gate review (REC-06).
 - [ ] Dependency audit: no network/analytics/crash SDK; any new dep

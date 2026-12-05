@@ -17,8 +17,9 @@
 > the parity report's "verify_reference=0" claim is not reproducible
 > at main `e5f25db` (the gate exits 1, 101 files differ, all
 > CRLF-explained; audit 2026-12-04). MP8's certification therefore
-> cannot ground an MP9 decision until PR #12 + Glenn's freeze
-> decision. MP9 is an OPEN DECISION for Glenn.
+> cannot ground an MP9 decision until Glenn's freeze
+> decision (gate mechanics repaired by merged PR #12, 2026-12-04).
+> MP9 is an OPEN DECISION for Glenn.
 >
 > Fact discipline (per
 > `blueprints/NATIVE_ANDROID_MIGRATION_BLUEPRINT.md` §0): FACT =
@@ -113,7 +114,8 @@ is a deletion slice with a rollback plan, not a celebration.
    CRLF-explained; adversarial audit 2026-12-04). MP8 proceeded with
    the discrepancy recorded; the reference-integrity gate (§8 item 6)
    therefore did not pass, and MP8's certification cannot ground an
-   MP9 decision until PR #12 + Glenn's freeze decision.
+   MP9 decision until Glenn's freeze decision (gate mechanics repaired
+   by merged PR #12, 2026-12-04).
 2. Record the exact native head commit and the exact reference tag
    (`flutter-final` / `aae04f9`) in the parity report. Both SHAs are part
    of the evidence, not ambient context.
@@ -296,7 +298,8 @@ MP9 entirely; there is no "retire most of it now" variant.
       **NOT met as recorded** — `docs/parity-mp8.md` claims
       "verify_reference=0", but the gate exits 1 at main `e5f25db`
       (101 files differ, all CRLF-explained; audit 2026-12-04).
-      Repair is PR #12 + Glenn's freeze decision.
+      Gate mechanics repaired by merged PR #12 (2026-12-04,
+      `9aeb036`); Glenn's freeze decision still open.
 - [x] All 9 golden JSON files replay byte-identical on the native stack. (MP8 2026-11-24.)
 - [x] `parity_probe.py` green against the native rename package (6/6 +
       byte proof), under post-PR #1 canonical semantics. (MP8 2026-11-24.)
@@ -437,4 +440,5 @@ MP9 entirely; there is no "retire most of it now" variant.
   unreconciled against the active Flutter Phase 3/4/5 work on main —
   do not decide it in a docs PR. MP9 cannot be grounded on MP8's
   certification until the reference-integrity gate is repaired
-  (PR #12 + Glenn's re-freeze-vs-retire decision).
+  (gate mechanics fixed by merged PR #12, 2026-12-04; Glenn's
+  re-freeze-vs-retire decision still open).
