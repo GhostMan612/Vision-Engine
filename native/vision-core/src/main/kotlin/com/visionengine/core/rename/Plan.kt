@@ -34,6 +34,13 @@ private fun parentOf(entry: RenameEntry): String =
  *    - (3) destination already seen from an earlier candidate ->
  *      `"<name> -> <stripped> (duplicate target in batch)"`.
  * 4. Planned ops sorted by old name, tie-break by source path.
+ * 5. Demotion pass: check (1) exempts ALL candidate sources, so a
+ *    candidate whose destination is a SKIPPED candidate's source
+ *    would plan a rename that can never execute (the source file is
+ *    still on disk). Such ops are demoted to `(target exists)`
+ *    collisions, cascading to a fixpoint: demoting an op leaves its
+ *    own source on disk, which may be another planned op's
+ *    destination.
  *
  * Symlinks: NOT handled here. `buildPlan` takes entries and cannot
  * detect symlinks; the enumerator (S3/S4) owns skipping them and
@@ -103,6 +110,25 @@ fun buildPlan(
         }
         seenDestinations.add(dst)
         report.planned.add(RenameOp(srcPath = candidate.entry.path, dstPath = dst))
+    }
+    val skippedSources = candidates.map { it.entry.path }.toSet()
+        .subtract(report.planned.map { it.srcPath }.toSet())
+        .toMutableSet()
+    var demoted = true
+    while (demoted) {
+        demoted = false
+        val iterator = report.planned.iterator()
+        while (iterator.hasNext()) {
+            val op = iterator.next()
+            if (op.dstPath in skippedSources) {
+                iterator.remove()
+                report.skippedCollision.add(
+                    "${op.oldName} -> ${op.newName} (target exists)",
+                )
+                skippedSources.add(op.srcPath)
+                demoted = true
+            }
+        }
     }
     report.planned.sortWith(
         compareBy<RenameOp> { it.oldName }.thenBy { it.srcPath },
