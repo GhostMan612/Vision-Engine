@@ -75,4 +75,40 @@ void main() {
       dir.deleteSync(recursive: true);
     }
   });
+
+  test('undoRows refuses rows outside the adapter directory', () {
+    final Directory dir = Directory.systemTemp.createTempSync('ve-undo-jail-');
+    final Directory outside =
+        Directory.systemTemp.createTempSync('ve-undo-outside-');
+    try {
+      File('${dir.path}${Platform.pathSeparator}a.jpg')
+          .writeAsBytesSync(<int>[1]);
+      final File escaped =
+          File('${outside.path}${Platform.pathSeparator}b.jpg')
+            ..writeAsBytesSync(<int>[2]);
+      final String csv =
+          'original_name,new_name,original_path,new_path,content_uri,status\n'
+          'IMG_a.jpg,a.jpg,${dir.path}${Platform.pathSeparator}IMG_a.jpg,${dir.path}${Platform.pathSeparator}a.jpg,,renamed\n'
+          'IMG_b.jpg,b.jpg,${outside.path}${Platform.pathSeparator}IMG_b.jpg,${outside.path}${Platform.pathSeparator}b.jpg,,renamed\n';
+      final LocalRenameAdapter adapter = LocalRenameAdapter(dir);
+      final UndoResult result = adapter.undoRows(parseManifestCsv(csv));
+      expect(result.restored, 1);
+      expect(
+        result.errors.any((String e) => e.contains('outside undo directory')),
+        isTrue,
+      );
+      expect(
+        File('${dir.path}${Platform.pathSeparator}IMG_a.jpg').existsSync(),
+        isTrue,
+      );
+      expect(escaped.existsSync(), isTrue);
+      expect(
+        File('${outside.path}${Platform.pathSeparator}IMG_b.jpg').existsSync(),
+        isFalse,
+      );
+    } finally {
+      dir.deleteSync(recursive: true);
+      outside.deleteSync(recursive: true);
+    }
+  });
 }
