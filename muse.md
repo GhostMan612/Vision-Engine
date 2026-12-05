@@ -1,3 +1,14 @@
+# Incident log — 2026-09-15 laptop pub-cache failure (RESOLVED)
+
+> This file is a pasted Flutter run log, not a doc. On 2026-09-15 the
+> laptop pub cache was missing `file_picker` / `permission_handler`
+> (and the `file_picker_platform_interface` it depends on), so
+> `flutter run` failed at `assembleDebug` with "Error when reading"
+> for every hosted package. Resolved the same day by re-running
+> `flutter pub get` on the laptop (cache repopulated); the app has
+> built and run on the B160V since. Kept here as the incident record.
+> Do not treat the errors below as current state.
+
 C:\android\flutter\bin\flutter.bat run --machine --track-widget-creation --device-id=7040016025040287 --start-paused --dart-define=flutter.inspector.structuredErrors=true --devtools-server-address=http://127.0.0.1:9100 lib\main.dart
 Launching lib\main.dart on B160V in debug mode...
 Running Gradle task 'assembleDebug'...

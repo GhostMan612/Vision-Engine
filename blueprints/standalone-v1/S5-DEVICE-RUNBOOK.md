@@ -1,10 +1,12 @@
 # S5 — MP7 Viewer device test runbook + evidence checklist
 
-> Device evidence for draft PR #10 (`feat/mp7-native-viewer`, base
-> main `9c3a2aa`). G2 stays OPEN until the instrumented Viewer
-> suite AND the real-shot read-only smoke both pass and the
-> operator pastes the evidence below. Nothing here may be claimed
-> from a host run or an emulator.
+> Device evidence for the merged S5/MP7 Viewer (PR #10, merged
+> 19 Nov 2026, head `03a2366` — squash-merge head, on main via
+> `f14082a`). This runbook now targets main `e5f25db` or later.
+> G2's only remaining item is the real-shot read-only smoke
+> below: the instrumented Viewer suite is 4/4 GREEN in MP8
+> (`docs/parity-mp8.md`, 2026-11-24, B160V). Nothing here may be
+> claimed from a host run or an emulator.
 
 ## Hardware
 
@@ -14,10 +16,11 @@
   S4 Stage A, and the S4B/S4C runs. The S5 spec names the Moto G;
   the B160V is the recorded hardware substitution — do not claim
   Moto G coverage.
-- Laptop repo: build from a detached worktree at the reviewed PR
-  head (same pattern as the S4 device builds and the S1 run), never
-  from the diverged original checkout (`C:\vision engine`, local
-  main `59b21eec`). Per-terminal, before any Gradle command:
+- Laptop repo: build from a detached worktree at main (`e5f25db`
+  or later; same pattern as the S4 device builds and the S1 run).
+  Confirm the worktree head with `git rev-parse HEAD` before
+  building — do not assume the checkout is on main or at a known
+  head. Per-terminal, before any Gradle command:
   `$env:JAVA_HOME = "C:\android\Android Studio\jbr"` and
   `$env:ANDROID_HOME = "C:\android\sdk"`, then run `.\gradlew.bat`
   from the worktree's `native/` directory.
@@ -39,7 +42,7 @@
 
 ## Step 1 — Build + install
 
-1. In the detached worktree at the PR head:
+1. In the detached worktree at main (`e5f25db` or later):
    `git rev-parse HEAD` — paste the exact head SHA.
 2. `.\gradlew.bat :vision-app:assembleDebug`
    (`BUILD SUCCESSFUL` required).
@@ -138,7 +141,7 @@ evidence is invalid until S1 is green again.
 
 ## Evidence checklist (paste back, all of it)
 
-- [ ] PR head SHA built + installed (exact 40-char SHA).
+- [ ] Main head SHA built + installed (exact 40-char SHA).
 - [ ] Gradle `BUILD SUCCESSFUL` for `:vision-app:assembleDebug`.
 - [ ] `UriPipelineDeviceTest` 4/4 PASS (per-test names + counts).
 - [ ] S1 MP6 suite re-run: 13/13 PASS (6/6 + 6/6 + 1/1).
@@ -155,8 +158,9 @@ evidence is invalid until S1 is green again.
 
 ## G2 stays open until
 
-- The instrumented Viewer suite (Step 2) is green on the B160V,
-  AND
+- The instrumented Viewer suite (Step 2) is green on the B160V —
+  DONE: `UriPipelineDeviceTest` 4/4 PASS in MP8
+  (`docs/parity-mp8.md`, 2026-11-24), AND
 - The real-shot read-only smoke (Step 3) is pasted with
   identical before/after hashes.
 

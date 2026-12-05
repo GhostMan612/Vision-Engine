@@ -31,6 +31,12 @@ Committing `.env`, API keys, keystores, real camera files, real EXIF
 GPS, or personal photos/videos is no longer banned (operator decision).
 Handling them remains documented (`RULES.md §2.2` Genesis headers etc.)
 where it helps, but there is no hard deny now.
+**Note 2026-12-04:** the `.gitignore` `dcim/*` entry (with the
+`!dcim/.gitkeep` exception) is an accident guard, not a ban — it stops
+real media being committed by mistake; a deliberate, operator-approved
+commit is still allowed under FULL ALLOW. The `dcim/` tray itself is
+kept by the tracked `dcim/.gitkeep` (restored 2026-12-04; the tray was
+documented in `AGENTS.md` but the directory did not exist).
 
 ### 1.4 Git discipline (relaxed)
 Stage by explicit path where practical (explicit paths remain the default

@@ -1,5 +1,17 @@
 # NATIVE_ANDROID_MIGRATION_BLUEPRINT.md — Flutter → pure native Kotlin
 
+> **SUPERSEDED / IMPLEMENTED (2026-12-04, main `e5f25db`):** MP0–MP8
+> are done (MP6 device 13/13 on B160V 2026-11-17; MP7 Viewer merged
+> 2026-11-19, PR #10; MP8 parity 17/17 on B160V 2026-11-24,
+> `docs/parity-mp8.md`). MP9 is open (Glenn's decision). The body
+> below is the 2026-09-15 blueprint, preserved as the record of what
+> was planned; where it says "no implementation started" it means
+> "at the time of writing."
+> Tag correction: the MP0 freeze tag is `flutter-final` (`aae04f9`);
+> this document's `flutter-reference-final` never existed (see
+> ADR-005, corrected 2026-12-04). The MP9 archive-tag name is still
+> open (S6 §9 Q1 — `flutter-final` is taken by the MP0 freeze tag).
+>
 > Status: BLUEPRINT for operator review. Authorizes NOTHING to build.
 > GQ8 = NO (Android-only, forever). Flutter `main` is the frozen
 > reference; Kotlin is the target; the Viewer will be native.

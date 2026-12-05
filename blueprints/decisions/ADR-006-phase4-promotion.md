@@ -1,5 +1,11 @@
 # ADR-006 — Phase 4 promotion, 2026-11-24
 
+> Status: SUPERSEDED — 4A and 4C were promoted by dedicated ADRs
+> after this session (ADR-007 cloud eraser + ADR-010 on-device
+> eraser, ADR-008 GIF + ADR-009 MP4, all 2026-11-24–27). The
+> "Deferred (pending dedicated ADRs)" decision below is the
+> 2026-11-24 record; it no longer describes the current state.
+
 ## Context
 BP-04 (`blueprints/blueprint-sections/BP-04-advanced-deferred.md`) is
 SPEC ONLY by design; no code until G4 review + operator promotion with

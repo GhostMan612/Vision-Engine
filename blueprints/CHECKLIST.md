@@ -22,7 +22,8 @@
   `NATIVE_ANDROID_MIGRATION_BLUEPRINT.md` + ADR-005 written, research
   only — no implementation, no 2D
 - [x] MP0 reference freeze (2026-09-15): `flutter-final` tag + baseline
-  doc + 137-file digest manifest + verifier green; reference frozen
+  doc + 137-file digest manifest (at the freeze; 327 files at main
+  `e5f25db` — see the 2026-12-04 note in `CURRENT_STATE.md`) + verifier green; reference frozen
 - [x] MP1 native foundation (2026-09-15): core 2/2, android lib compiles,
   app APK assembles, app unit 2/2 (Robolectric Compose launch); zero
   permissions; no Viewer, no MP2
@@ -56,7 +57,7 @@
 - [x] Extraction layer 2B (2026-09-15): Kotlin `MetadataBridge` + `vision_engine/metadata` channel + Dart `MetadataAdapter` (status/provenance decode, MIME table, ISO-6709); 18/18 adapter host tests; synthetic fixtures + device integration test authored (human run pending); exifinterface 1.4.1 pinned (ADR-003)
 - [x] 2B triage (2026-09-15): 4 device failures classified (fixture SOF, orient-0, status rule, duration assert) — host green (26/26 app), device rerun pending
 - [x] 2B device validation CLOSED 2026-09-15: Moto G 5/5 PASS (human-pasted), single-lane build clean
-- [ ] 2C pipeline (authorized 2026-09-15): media_library + lister + thumbs + orchestrator + device suite (in progress)
+- [x] 2C pipeline (authorized 2026-09-15): media_library + lister + thumbs + orchestrator + device suite — CLOSED 2026-09-15: Flutter pipeline device suite 6/6 PASS on Moto G (see `CURRENT_STATE.md`, "2C DEVICE CLOSED").
 
 ## Standalone v1 (2026-11-15–17, main `18c45c6`)
 
@@ -86,23 +87,24 @@
       `18c45c6`):** exclusive manifest, alias guard,
       dependency-aware undo, 12 adapted safety tests; pytest 30
       passed (18 + 12), CI pass.
-- [~] **S5 — MP7 Viewer (draft PR #10, branch
-      `feat/mp7-native-viewer`, base main `9c3a2aa`,
-      2026-11-17):** URI-gap fix + grid → detail + field tables
+- [x] **S5 — MP7 Viewer (PR #10, merged 2026-11-19, head
+      `03a2366` — squash-merge head, on main via `f14082a`):** URI-gap fix + grid → detail + field tables
       + instrumented URI tests built; vision-core JUnitCore OK
-      (99) on this VM, pytest 30 passed. Host Gradle gate +
-      device evidence PENDING; G2 stays OPEN. See
-      `blueprints/standalone-v1/S5-DEVICE-RUNBOOK.md`.
-- [ ] Viewer UI (grid → detail, orientation-correct, unknown-as-—, provenance chips)
-- [ ] Moto G smoke (operator-supplied shots, never committed)
+      (104) on this VM, pytest 30 passed. Host Gradle gate GREEN
+      on the merge head; instrumented Viewer suite 4/4 GREEN in
+      MP8 (`docs/parity-mp8.md`, 2026-11-24, B160V). G2's only
+      remaining item is the real-shot smoke (Glenn-side, B160V).
+      See `blueprints/standalone-v1/S5-DEVICE-RUNBOOK.md`.
+- [x] Viewer UI (grid → detail, orientation-correct, unknown-as-—, provenance chips) — met by MP7 (PR #10, merged 2026-11-19) + MP8 instrumented 4/4 green.
+- [ ] Real-shot smoke (operator-supplied shots on the B160V, never committed) — G2's only remaining item; the "Moto G smoke" wording is superseded by the B160V hardware substitution.
 
 ## Phase 3 — Simple manipulation [x]
 - [x] Date-shift / GPS-strip / orientation-fix (write→read-back each)
 - [x] Crop / resize / compress (copy-default, replace opt-in)
 - [x] Rename templates v1 on rename_core pipeline
 
-## Phase 4 — Advanced (spec only)
-- [ ] BP-04 reviewed; no code until G1–G3 pass + promotion ADR
+## Phase 4 — Advanced [x] (implemented 2026-11-24–27, ADR-006..011)
+- [x] BP-04 reviewed; 4A (cloud ADR-007 + on-device ADR-010), 4B (honest resize, shipped in Phase 3), 4C (GIF ADR-008 + MP4 ADR-009/011) all promoted and implemented. General-object RMBG / real upscale stay deferred (see CHECKPOINTS.md G4).
 
 ## Phase 5 — Shell hardening
 - [x] App shell: `com.visionengine`, minSdk 26, compileSdk 37 (pinned, device-proven), 64-bit ABIs, media permissions, label

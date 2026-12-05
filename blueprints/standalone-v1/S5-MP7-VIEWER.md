@@ -1,10 +1,14 @@
-# S5 — MP7 Viewer: Compose grid → detail (IMPLEMENTED — draft PR #10)
+# S5 — MP7 Viewer: Compose grid → detail (IMPLEMENTED — PR #10, merged 19 Nov 2026)
 
-> Status: IMPLEMENTED as draft PR #10 (branch
-> `feat/mp7-native-viewer`, base main `9c3a2aa`), 2026-11-17.
-> Host Gradle gate + device evidence PENDING — the PR is a draft,
-> not merged, and G2 stays OPEN until the instrumented Viewer
-> tests + the real-shot read-only smoke pass (see §8 and
+> Status: IMPLEMENTED as PR #10 (branch
+> `feat/mp7-native-viewer`, base main `9c3a2aa`), decided
+> 2026-11-17 (Glenn's brief); implemented in PR #10, merged
+> 19 Nov 2026 (head `03a2366` — squash-merge head, on main via
+> `f14082a`; NOT a merge commit). Host Gradle gate GREEN on the
+> merge head; instrumented Viewer suite 4/4 GREEN in MP8
+> (`docs/parity-mp8.md`, 2026-11-24, B160V). S5 exit is split:
+> instrumented 4/4 GREEN (MP8 report) vs real-shot read-only
+> smoke still OPEN (Glenn-side, B160V — see §8 and
 > `S5-DEVICE-RUNBOOK.md`). The spec text below is preserved;
 > deviations and decided questions are recorded in the
 > implementation record (§11).
@@ -35,6 +39,9 @@ plumbing with no UI.
   (G2 contract).
 - FACT: `vision-app` today is a placeholder shell — two `Text` lines,
   zero permissions, no screens.
+  **Superseded 2026-11-17 (PR #5 + PR #6):** the shell gained the
+  folder list + Renamer screen (S3/S4), and the Viewer tab in PR #10.
+  Kept as the at-draft-time grounding; see §11.
 - REPO EVIDENCE: `native/vision-app/src/main/kotlin/com/visionengine/app/AppRoot.kt`
   (40 lines; `AppRoot` renders `state.appName` and "Native foundation
   ready" / "Starting").
@@ -76,7 +83,7 @@ plumbing with no UI.
 | `native/vision-android/src/main/kotlin/com/visionengine/android/meta/VideoReader.kt` (131 lines) | Retriever reads: duration, dims, rotation, creation time, location, codec. |
 | `native/vision-android/src/main/kotlin/com/visionengine/android/thumbs/PhotoThumbs.kt` (157 lines) | Sampled decode, target width 256 (line 68), 64 MB source cap (line 69), JPEG-85 encode (line 116), explicit rotation. |
 | `native/vision-android/src/main/kotlin/com/visionengine/android/thumbs/VideoFrames.kt` (144 lines) | First frame, `maxSide = 512` (lines 42, 64), JPEG-85 (line 115). |
-| `native/vision-android/src/main/kotlin/com/visionengine/android/pipeline/MediaPipeline.kt` (233 lines) | `loadPage` (line 57) — sequential `for` loop over the page (line 64); thumbnail + extraction over MP4/MP5 layers. |
+| `native/vision-android/src/main/kotlin/com/visionengine/android/pipeline/MediaPipeline.kt` (356 lines, at main `7aed380`) | `loadPage` (line 61) — sequential `for` loop over the page (line 69); thumbnail + extraction over MP4/MP5 layers. |
 
 ### 3.3 Reference baseline (do not modify)
 
@@ -313,7 +320,7 @@ may be claimed from a host run or an emulator.
 - **Q1 — GPS "Strip…" button form:** disabled-with-label vs. a
   placeholder screen stating Phase 3 is not implemented? (RECOMMENDATION
   in §4 Step 3 is disabled-with-label; Glenn's call.)
-  **Decided 2026-11-17 (Glenn's brief, implemented in PR #10):**
+  **Decided 2026-11-17 (Glenn's brief; implemented in PR #10, merged 19 Nov 2026):**
   disabled button with the label "Strip GPS — Phase 3"; no routing
   target, no write path.
 - **Q2 — K5 HEIF/DNG fallback:** when a file's EXIF coverage differs
@@ -321,7 +328,7 @@ may be claimed from a host run or an emulator.
   v1 fallback — honest `—`, a second native probe, or a documented
   per-format quarantine note? (K5 is open in CURRENT_STATE.md; the Viewer
   must not invent an answer.)
-  **Decided 2026-11-17 (Glenn's brief, implemented in PR #10):**
+  **Decided 2026-11-17 (Glenn's brief; implemented in PR #10, merged 19 Nov 2026):**
   honest `—`, no invented fallback — the spec's own R-V4 position.
   A second probe or quarantine note is a later decision, not this slice.
 - **Q3 — Coil revisit trigger:** migration blueprint §8 says revisit Coil
@@ -329,20 +336,20 @@ may be claimed from a host run or an emulator.
   want that revisit now (with its key/contract trade-offs: default keys
   omit mtime, disk cache overlaps ours), or does the hand-rolled loader
   stay for v1?
-  **Decided 2026-11-17 (Glenn's brief, implemented in PR #10):**
+  **Decided 2026-11-17 (Glenn's brief; implemented in PR #10, merged 19 Nov 2026):**
   Coil NOT adopted; the hand-rolled loader stays for v1. The revisit
   stays open as a later decision.
 - **Q4 — Detail full-resolution image:** should the detail screen decode
   a larger image than the cached 256px thumb, or is the 256px thumb the
   detail image for v1? (A larger decode changes memory bounds — R-V1 —
   and must not be decided inside this slice's implementation.)
-  **Decided 2026-11-17 (Glenn's brief, implemented in PR #10):**
+  **Decided 2026-11-17 (Glenn's brief; implemented in PR #10, merged 19 Nov 2026):**
   the cached 256px thumb is the detail image for v1; no larger decode.
 - **Q5 — Page size for the grid:** the pipeline pages records; what page
   size does the Viewer request? (Manual paging is the default per ADR-005
   non-decisions; Paging 3 is a separate question for MP1 kickoff, not
   this slice.)
-  **Decided 2026-11-17 (implemented in PR #10):** page size 50
+  **Decided 2026-11-17 (Glenn's brief; implemented in PR #10, merged 19 Nov 2026):** page size 50
   (`ViewerViewModel.PAGE_SIZE`), recorded in the PR body. No
   pre-existing page-size constant existed anywhere in the pipeline;
   device tests use 10. Paging 3 stays a separate question.
@@ -353,10 +360,14 @@ may be claimed from a host run or an emulator.
   **Still OPEN** — the still frame is the v1 video detail; no preview
   or scrub in this slice.
 
-## 11. Implementation record (PR #10, draft 2026-11-17)
+## 11. Implementation record (PR #10, merged 2026-11-19)
 
-Branch `feat/mp7-native-viewer`, base main `9c3a2aa`. Draft PR,
-not merged. Host Gradle gate + device evidence PENDING.
+Branch `feat/mp7-native-viewer`, base main `9c3a2aa`. Merged
+2026-11-19 by Glenn (head `03a2366` — squash-merge head, on main
+via `f14082a`; NOT a merge commit). Host Gradle gate GREEN on the
+merge head; instrumented Viewer suite 4/4 GREEN in MP8
+(`docs/parity-mp8.md`, 2026-11-24, B160V). Real-shot read-only
+smoke still OPEN (Glenn-side, B160V).
 
 ### The URI gap, closed
 
@@ -431,7 +442,14 @@ is wiring only:
   seam as `renamerViewModel`). This is the S5 extension the S4
   spec anticipated ("S5 extends it"); no S3/S4 logic changed.
 
-### Tests (41 new; 1 renamed)
+### Tests (53 new; 1 renamed)
+
+Counting (verified at merge `03a2366` and at head): 11 + 15 + 20
++ 6 + 1 new `AppRootTest` = 53 host-gate tests as counted in the
+PR #10 host gate. The 2 `CorruptImageStrictLegacyGraphicsTest`
+diagnostic tests bring the host-gate total to 55; the 4
+instrumented device tests below are separate device evidence
+(4/4 green in MP8), not part of the 53.
 
 - `DetailFieldsTest.kt` (vision-core, JVM) — 11 tests: 11/10
   fields in spec order, corrected dims (24×16 raw → 16×24),
@@ -440,7 +458,7 @@ is wiring only:
   "Raw 24×16 · orientation tag 6", video
   "Raw 1920×1080 · rotation tag 90", null when the tag is
   absent).
-- `UriPipelineTest.kt` (vision-android, Robolectric) — 10 tests
+- `UriPipelineTest.kt` (vision-android, Robolectric) — 15 tests
   with a fake ContentProvider serving staged fixtures:
   URI photo probe (orientation 6, 16×24), URI photo thumb
   decode + cache hit, URI video probe, URI video thumb
@@ -449,7 +467,13 @@ is wiring only:
   over-cap thumb stays unavailable, file-path regression,
   `loadPage` invokes the per-record callback in source order,
   a second `loadPage` on the same pipeline instance hits the
-  first page's thumbnail cache (a fresh instance does not).
+  first page's thumbnail cache (a fresh instance does not),
+  plus 5 host-gate diagnostic cases:
+  `openFileDescriptorReachesFakeProvider`,
+  `exifInterfaceFdConstructorFailsUnderRobolectric`,
+  `exifInterfaceFromProviderDescriptorStreamReadsFixture`,
+  `providerReturnsExactBadJpgBytes`,
+  `decodeThumbnailDecodesGoodFixtureDirectly`.
   Descriptors are asserted closed (`fileDescriptor.valid ==
   false`) on every success and failure path.
 - `ViewerViewModelTest.kt` (vision-app, Robolectric) — 20 tests
@@ -534,7 +558,7 @@ is wiring only:
 
 ### Host-gate-only (not run here)
 
-- All Robolectric + Compose tests above (UriPipelineTest 10,
+- All Robolectric + Compose tests above (UriPipelineTest 15,
   ViewerViewModelTest 20, ViewerScreenTest 6, AppRootTest 1
   new + 1 existing, PipelineTest 7 incl. the renamed test),
   the vision-android unit suite, and `lintDebug`.
@@ -873,10 +897,10 @@ is wiring only:
 
 ### Decided questions (see §10)
 
-- Q1: disabled "Strip GPS — Phase 3" button (2026-11-17).
-- Q2: K5 HEIF/DNG → honest "—", no fallback (2026-11-17).
-- Q3: Coil NOT adopted (2026-11-17).
+- Q1: disabled "Strip GPS — Phase 3" button (decided 2026-11-17, Glenn's brief; implemented in PR #10, merged 19 Nov 2026).
+- Q2: K5 HEIF/DNG → honest "—", no fallback (decided 2026-11-17, Glenn's brief; implemented in PR #10, merged 19 Nov 2026).
+- Q3: Coil NOT adopted (decided 2026-11-17, Glenn's brief; implemented in PR #10, merged 19 Nov 2026).
 - Q4: detail reuses the cached 256px thumb, no larger decode
-  (2026-11-17).
-- Q5: page size 50 (2026-11-17).
+  (decided 2026-11-17, Glenn's brief; implemented in PR #10, merged 19 Nov 2026).
+- Q5: page size 50 (decided 2026-11-17, Glenn's brief; implemented in PR #10, merged 19 Nov 2026).
 - Q6: still OPEN — video beyond a still frame is a later slice.

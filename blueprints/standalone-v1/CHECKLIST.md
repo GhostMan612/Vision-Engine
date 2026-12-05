@@ -56,23 +56,29 @@
       `ViewerPipeline` seam, `DetailFields.kt`, `ViewerViewModel`
       (page size 50, generation-guarded cancellation),
       `ViewerScreen` (third tab, Strip GPS disabled as Phase 3).
-      29 new tests (6 core JVM + 8 URI pipeline + 10 ViewModel +
-      6 screen) + instrumented `UriPipelineDeviceTest` (4 tests);
-      vision-core JUnitCore OK (99) on this VM. Host Gradle gate
-      + device evidence PENDING — draft PR #10, not merged; G2
-      stays OPEN until the instrumented Viewer tests + real-shot
-      read-only smoke pass (runbook:
+      53 new host-gate tests (11 core JVM + 15 URI pipeline +
+      20 ViewModel + 6 screen + 1 new AppRoot; + 2 CorruptImage
+      diagnostic tests) + instrumented `UriPipelineDeviceTest`
+      (4 tests); vision-core JUnitCore OK (104) on this VM.
+      PR #10 merged 2026-11-19 (head `03a2366` — squash-merge
+      head, on main via `f14082a`); host gate green;
+      instrumented 4/4 GREEN in MP8 (`docs/parity-mp8.md`,
+      2026-11-24, B160V). G2's only remaining item is the
+      real-shot read-only smoke (Glenn-side, B160V; runbook:
       `S5-DEVICE-RUNBOOK.md`). Q1/Q2/Q3/Q4/Q5 decided
-      2026-11-17 (see S5 §10); Q6 still open.
-- [ ] **S6 — MP8 parity + MP9 retirement**
-      (`S6-MP8-MP9-PARITY-RETIREMENT.md` §7). MP8: 9 goldens
-      byte-identical, parity probe green against the native rename
-      package, FNV keys identical, both stacks green on the same
-      Moto G, discrepancy table empty or dispositioned, parity report
-      written. MP9: every §5 Step 1 criterion checked with evidence,
-      archive-tag name decided (D12), removal exactly one commit,
-      native suites green post-removal, Glenn's explicit approval
-      recorded.
+      2026-11-17 (Glenn's brief); implemented in PR #10, merged
+      19 Nov 2026 (see S5 §10); Q6 still open.
+- [~] **S6 — MP8 parity + MP9 retirement**
+      (`S6-MP8-MP9-PARITY-RETIREMENT.md` §7). MP8 DONE
+      2026-11-24: 9 goldens byte-identical, parity probe green
+      against the native rename package, FNV keys identical,
+      native instrumented suites 17/17 green on the B160V +
+      Flutter 2C 1/1 green, discrepancy table empty, parity
+      report written (`docs/parity-mp8.md`). MP9: every §5 Step 1
+      criterion checked with evidence, archive-tag name decided
+      (D12), removal exactly one commit, native suites green
+      post-removal, Glenn's explicit approval recorded —
+      MP9 is an OPEN DECISION for Glenn (not started).
 
 ## Cross-slice gates (checked at every implementation PR, not once)
 
@@ -82,7 +88,13 @@
       the script fails on clean main `9c3a2aa` (28 files, same
       list as on the S5 branch) — pre-existing, caused by PRs
       #1–#9 moving pinned files, not by any S5 change. No
-      Flutter file was touched by PR #10.
+      Flutter file was touched by PR #10. NOTE 2026-12-04
+      (main `e5f25db`): the manifest was refreshed at `e5f25db`
+      yet the gate still exits 1 — 101 files differ, all
+      CRLF-explained; the `flutter-final-v2` tag named in the
+      manifest was never created. Repair is PR #12 (line-ending
+      normalization) + Glenn's re-freeze-vs-retire decision
+      (open) — see `blueprints/decisions/ADR-005-native-android-platform.md`.
 - [ ] Manifest contains no INTERNET (grep gate); no new permission
       without a diff-gate review (REC-06).
 - [ ] Dependency audit: no network/analytics/crash SDK; any new dep
@@ -128,7 +140,8 @@ reference (2026-11-17).
 - [x] D10 saved folders / picker / health-check / expiry (S3 Q3–Q6)
       — decided (PR #5)
 - [~] D11 viewer details (S5 Q1–Q6) — Q1/Q2/Q3/Q4/Q5 decided
-      2026-11-17 (PR #10): Strip button disabled "Phase 3", K5
+      2026-11-17 (Glenn's brief); implemented in PR #10, merged
+      19 Nov 2026: Strip button disabled "Phase 3", K5
       honest `—`, Coil NOT adopted, detail reuses the cached
       256px thumb, page size 50. Q6 (video beyond a still frame)
       still OPEN.

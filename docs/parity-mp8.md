@@ -2,13 +2,34 @@
 
 > MP8 legs — device legs on the BLU B160V (see Device legs). Report
 > location per S6 §10 Q3 (recommendation: `docs/parity-mp8.md`).
+>
+> **Snapshot note (2026-12-04):** this report is a snapshot at
+> `9b76fcb` ("docs(s6): MP8 parity report — host + device legs
+> (B160V suites) + airplane-mode smoke"). Its Inputs lines below
+> are the as-recorded MP8 figures, with corrections appended
+> inline — do not cite them as current state. In particular:
+> the "Native head `4055119`" is NOT a valid object (the head SHA
+> as recorded cannot be resolved); the `flutter-final-v2` tag named
+> in the manifest was never created; and the "verify_reference
+> exit 0" claim is NOT reproducible at main `e5f25db` (the gate
+> exits 1, 101 files differ, all CRLF-explained — adversarial
+> audit 2026-12-04). Repair is PR #12 + Glenn's re-freeze-vs-retire
+> decision (open).
 
 ## Inputs (SHAs + tag)
 
 - Native head: `main` @ `4055119` — "docs(s6): MP8 parity report - host + device legs (B160V suites) + airplane-mode smoke"
+  **[Correction 2026-12-04: `4055119` is not a valid object.]**
 - Reference tag: `flutter-final-v2` → `f14082a` (re-freeze at current main; `flutter-final` → `aae04f9` untouched per the MP9 freeze rule)
+  **[Correction 2026-12-04: the `flutter-final-v2` tag was never
+  created; `f14082a` is the PR #10 squash-merge commit on main.]**
 - Reference manifest: `blueprints/FLUTTER_REFERENCE_MANIFEST.json` — tag = `flutter-final-v2`, 281 files, 1,325,401 bytes
+  **[As recorded at MP8. At main `e5f25db` the manifest lists 327
+  files, 1,712,037 bytes.]**
 - Reference integrity: `tools/verify_reference.py` → exit 0 ("reference INTACT: 281 files verified") — recorded at MP8 Step 1 (MP8 §4 Step 1).
+  **[Correction 2026-12-04: NOT reproducible — the gate exits 1 at
+  main `e5f25db` (101 files differ, all CRLF-explained). See the
+  snapshot note above.]**
 
 ## Fixture set
 
@@ -25,6 +46,8 @@
 ### Frozen Flutter reference — `packages/rename_core` + `packages/metadata_core`
 
 - rename_core: `cd packages/rename_core && dart pub get && dart test` → **"All tests passed!" — exit 0** (22/22 — golden replay of the 6 rename goldens through the Dart port: leading_only, case_gate, empty_skip, collision_trio, sort_determinism, recursive).
+  **[Snapshot figure: 22/22 was the count at MP8; 29 executed cases
+  at main `7aed380` (24 `test(` call sites, golden loop × 6 files).]**
 - metadata_core: `cd packages/metadata_core && dart pub get && dart test` → **"All tests passed!" — exit 0** (3 metadata goldens — photo_exif, video_meta, orientation_vectors + contract tests).
 
 ## Rename parity (MP8 §4 Step 2)
@@ -87,6 +110,10 @@ Device: BLU **B160V** — model `B160V`, manufacturer `BLU`, Android 14 (SDK 34)
 ## MP8 §4 Step 4 — real-shot smoke (G2) — not exercised (operator-supplied, never committed)
 
 - Comparison to record when shots are available: native-Viewer vs. the reference's Probe output for the same files (the Flutter stack has no Viewer UI — only the Probe tab touches real folders).
+  **[Correction 2026-12-04:** the "only the Probe tab touches real
+  folders" premise is stale — the Phase 5 DCIM tab (shipped
+  2026-11-27) also picks and renames in real folders. The Viewer
+  comparison itself is unchanged.**]**
 - Paste back: corrected dims, `—` handling, provenance chips, thumb correctness.
 
 ## Discrepancy table

@@ -99,7 +99,15 @@ now contradict evidence + directive. PROPOSED RESOLUTION: reword to
 "user-picked shared folder → raw rename (D2-validated primary);
 MediaStore path deferred unless future evidence demands it" — queued for
 the next authorized task, NOT edited in this research pass.
+**CLOSED 2026-12-04 (docs-reconciliation PR):** `ARCHITECTURE.md`
+§2/§5 now say SAF-pick + raw rename primary, MediaStore a deferred
+alternative; the master blueprint's frozen line is covered by the
+2026-12-04 supersession banner (frozen body preserved verbatim).
 D2. BP-02 "MediaStore thumbs" vs raw-path primary — see C1.
+**CLOSED 2026-12-04:** as-built thumbs are decoded in-process on
+both stacks (native MP5 via Skia/BitmapFactory; Flutter via the
+`image` package bounds in `ThumbStore`) — MediaStore thumbs are not
+used. BP-02 is annotated native-only per ADR-003.
 D3. Terminology collision (minor): `rename_camera_prefixes.py:207,368`
 calls plan "Phase 1" and execute "Phase 2". Those are the SCRIPT's
 two-step operation and are UNRELATED to project Phases 0–5. Noted to
@@ -208,10 +216,26 @@ Estimated: one session slice. Gate: package-level analyze/test only.
 ## G. Unresolved questions for operator review
 
 GQ1. C1 thumbnail source (`image`-bounds vs MediaStore thumbs)?
+**Closed 2026-12-04 — as-built answer:** in-process decode on both
+stacks (native MP5: Skia/BitmapFactory; Flutter: `image`-package
+bounds in `ThumbStore`). MediaStore thumbs are not used.
 GQ2. C2 viewer folder source (SAF-pick reuse vs MediaStore query)?
+**Closed 2026-12-04 — as-built answer:** SAF-pick reuse — the native
+Viewer loads from the user-picked folder via `MediaPipeline`
+(MP7, PR #10).
 GQ3. Resolve D1 architecture-line reword in the same authorization (recommended)
     or a separate docs task?
+**Resolved by this PR (2026-12-04):** the reword landed in the
+docs-reconciliation PR (`ARCHITECTURE.md` §2/§5 + the master
+blueprint's supersession banner).
 GQ4. Viewer tab visible immediately at Phase 2 close, or behind a Settings
     toggle until Phase 3 lands?
+**Closed 2026-12-04 — as-built answer:** visible immediately — the
+Viewer is the third tab in the native app (MP7, PR #10, merged
+2026-11-19).
 GQ5. Confirm G2's "one HEIF + one MP4 + one EXIF-less PNG" device minimum,
     or name the exact device set.
+**Amended 2026-12-04:** the device is the BLU B160V (serial
+`7040016025040287`) — hardware substitution for the Moto G. The
+minimum itself is still OPEN pending the real-shot smoke
+(Glenn-side), G2's only remaining item.

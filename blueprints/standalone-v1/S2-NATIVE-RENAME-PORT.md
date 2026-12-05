@@ -1,8 +1,10 @@
 # S2 — Native rename port to `vision-core` (spec)
 
-> Status: SPEC for operator review. Authorizes NOTHING to build.
-> Spec-only: this file describes the port; no `.kt` file is written by
-> this slice. Implementation is a later PR, feature by feature.
+> Status: [x] IMPLEMENTED — PR #4, merged 2026-11-16 (`4ef05e7`,
+> "Merge pull request #4 from GhostMan612/feat/s2-native-rename-port").
+> §11 below is the implementation record. §1/§3/§4 below are the
+> draft-time plan as written against main `d103ef6` (2026-11-14);
+> where the as-built differs, the §11 record governs.
 
 Labels used throughout: **FACT** (verified in repo/docs), **REPO
 EVIDENCE** (file:line or gate result), **RECOMMENDATION** (judgment),
@@ -63,12 +65,17 @@ golden fixtures byte-identical.
 
 ### 3.1 Canonical source: Python (post-PR #1 — target these semantics)
 
+> At draft time (main `d103ef6`, 2026-11-14). Line numbers below are
+> the draft-time cites; current figures at main `7aed380` are given
+> in brackets where they changed.
+
 - **FACT:** `rename_camera_prefixes.py` is CANONICAL — "port
   faithfully, don't drift."
 - **REPO EVIDENCE:** `AGENTS.md` ("`rename_camera_prefixes.py`
   (387 L, archival-grade)"), `RULES.md` house law (canonical), and
   the PR #1 merge (`5f78388`, 2026-11-15) which changed the file.
-  The file is now **467 lines** (verified by `wc -l`).
+  The file is now **467 lines** (verified by `wc -l`) [516 lines at
+  main `7aed380` after PR #11, 2026-12-04].
 - **FACT:** PR #1 changed four behaviors. The Kotlin port must target
   the **current** (post-PR #1) semantics, not the pre-PR #1 ones:
   1. **Chain renames resolve** instead of half-failing with exit 0:
@@ -88,17 +95,19 @@ golden fixtures byte-identical.
   4. **Unified exit codes:** 2 on any collision/skip/error in dry-run
      AND execute alike; 0 only when `renamed == to_rename`.
 - **REPO EVIDENCE:** `rename_camera_prefixes.py` — `_execution_order`
-  (~line 219), `write_manifest` (~line 275), `undo_from_manifest`
-  (~line 304), `build_plan` symlink check (~line 148), `main()` exit
-  logic (~line 417); `tests/test_rename.py` (18 tests) pins each one:
+  (~line 219), `write_manifest` (~line 275 [272 at main `7aed380`]),
+  `undo_from_manifest` (~line 304 [300 at main `7aed380`]),
+  `build_plan` symlink check (~line 148 [168 at main `7aed380`]),
+  `main()` exit logic (~line 417); `tests/test_rename.py` (18 tests
+  [32 at main `7aed380` after PR #11]) pins each one:
   `test_plan_chain_lists_both`, `test_execute_chain_renames_both`,
   `test_plan_skips_symlink_to_file`, `test_dry_run_manifest_says_planned`,
   `test_execute_manifest_says_renamed_and_undo_restores`,
   `test_undo_of_dry_run_manifest_restores_nothing`,
   `test_dry_run_with_collision_returns_2`.
-- **FACT:** `rename_min.py` (80 lines, post-PR #1) is the minimal
-  twin with the same two-pass plan. It is reference only; the Kotlin
-  port targets the full script, not the twin.
+- **FACT:** `rename_min.py` (80 lines, post-PR #1) [94 lines at main
+  `7aed380`] is the minimal twin with the same two-pass plan. It is
+  reference only; the Kotlin port targets the full script, not the twin.
 
 ### 3.2 The Dart port (the other half of the contract)
 
@@ -190,8 +199,8 @@ golden fixtures byte-identical.
 
 | File | Role in this slice |
 |---|---|
-| `rename_camera_prefixes.py` (467 lines) | CANONICAL contract. Read, do not modify. |
-| `tests/test_rename.py` (18 tests) | PR #1 semantics, pinned. Read, do not modify. |
+| `rename_camera_prefixes.py` (467 lines at draft time; 516 at main `7aed380`) | CANONICAL contract. Read, do not modify. |
+| `tests/test_rename.py` (18 tests at draft time; 32 at main `7aed380`) | PR #1 semantics, pinned. Read, do not modify. |
 | `packages/rename_core/lib/src/prefix.dart` | Dart `stripLeadingPrefix`. Read, do not modify. |
 | `packages/rename_core/lib/src/plan.dart` | Dart `buildPlan`. Read, do not modify. |
 | `packages/rename_core/lib/src/model.dart` | Dart models. Read, do not modify. |
@@ -481,24 +490,72 @@ skips symlinks without an enumerator is testing a fiction.
    shapes (Python 5, Dart/Kotlin 6), and any future Python `--undo`
    of a Kotlin manifest must handle the extra column (or explicitly
    refuse it). Flag if that consequence is unacceptable.
+   **Outcome (PR #4, merged 2026-11-16):** 6-column form
+   implemented — `Manifest.kt` writes `content_uri` as the 6th
+   column; the 5-column Python manifest still reads (missing
+   `content_uri` defaults to `""`). Formal confirmation of the
+   6-column standard by Glenn remains open.
 2. **Return shape:** Keep the nullable-`String?` + `""`-sentinel
    shape for `stripLeadingPrefix` (mechanical port, §6.1), or use
    a sealed result type (`NoMatch` / `EmptyResult` / `Stripped`) that
    is more idiomatic Kotlin but diverges from both Python and Dart?
+   **Outcome (PR #4):** nullable-`String?` + `""`-sentinel kept
+   (`Prefix.kt` — the caller skips `""` as `skippedEmptyResult`).
 3. **`parity_probe.py` and Kotlin:** The probe proves Python↔Dart
    only. Should it be extended to also run the Kotlin golden runner
    (making parity three-way), or stay untouched with Kotlin parity
    proven transitively through the shared golden fixtures?
+   **Outcome (PR #4):** probe NOT extended (still Python↔Dart
+   only at main `7aed380`); Kotlin parity is proven through the
+   shared golden fixtures (`RenameGoldenTest`, 1 test looping the
+   6 golden files) + `GoldenReplayTest`. Three-way probe still OPEN.
 4. **Package layout:** Flat files beside the existing core files
    (`RenamePlan.kt`, … — matches current flat layout) or a
    `core/rename/` subpackage (cleaner, but the first subpackage in
    `vision-core`)? No existing precedent either way in this module.
+   **Outcome (PR #4):** `vision-core/rename/` subpackage chosen
+   (`Prefix.kt`, `Plan.kt`, `Manifest.kt`, `RenameModels.kt`,
+   `ExecutionOrder.kt`).
 5. **Astral-plane filenames (§9.1):** Is pinning UTF-16 vs
    code-point sort order for emoji/astral filenames worth a test
    and a documented rule, or is it over-engineering for camera
    filenames (which are ASCII `IMG_…`/`VID_…` in practice)?
+   **Outcome (PR #4):** pinned by test —
+   `PlanTest.astralPlaneFilenamesPinUtf16SortOrder` pins the
+   Kotlin (UTF-16) behavior.
 6. **Chain-ordering home (§6.3):** The spec recommends porting
    `_execution_order` as pure logic in this slice. Alternative: leave
    it entirely to S4 (execution). Is the in-slice pure port the
    right call, or should this slice be strictly plan/manifest/undo
    with no ordering function at all?
+   **Outcome (PR #4):** in-slice pure port —
+   `ExecutionOrder.kt` in `vision-core/rename/` (5 tests).
+
+## 11. Implementation record (PR #4, merged 2026-11-16, `4ef05e7`)
+
+- **PR:** "feat(native): rename port + parity goldens (#4)",
+  branch `feat/s2-native-rename-port`, merged 2026-11-16 by Glenn
+  (merge commit `4ef05e7a0d08dfa8a3253ff2fbac623f0f5699aa`).
+- **What landed:** `vision-core/rename/` subpackage —
+  `Prefix.kt` (`stripLeadingPrefix`, nullable + `""` sentinel),
+  `Plan.kt` (`buildPlan`), `Manifest.kt` (6-column CSV codec with
+  `content_uri`; 5-column Python manifests still read),
+  `RenameModels.kt`, `ExecutionOrder.kt` (pure port of Python
+  `_execution_order`).
+- **Tests — 38, all in `vision-core/src/test/.../rename/`:**
+  `StripTest` 7, `PlanTest` 12 (incl.
+  `astralPlaneFilenamesPinUtf16SortOrder`), `ManifestTest` 13,
+  `ExecutionOrderTest` 5, `RenameGoldenTest` 1 (loops the 6 golden
+  files byte-identical to the Dart golden runner). vision-core
+  total at the merge: 104 (also 104 at main `7aed380`).
+- **§10 outcomes:** Q1 6-column implemented (formal confirmation
+  by Glenn still open); Q2 nullable+`""` sentinel kept; Q3 probe
+  NOT extended — Kotlin parity via shared golden fixtures (three-way
+  probe still open); Q4 `rename/` subpackage; Q5 astral-plane
+  pinned by test; Q6 in-slice pure `ExecutionOrder.kt`.
+- **Note 2026-12-04:** PR #11 (merged, `7aed380`) changed the
+  Python canonical after this port (dangling-symlink destinations
+  are collisions; recursive staying files tracked by full path).
+  The Kotlin port's symlink/collision semantics predate PR #11 —
+  whether the port needs a follow-up is an open item, not decided
+  here.

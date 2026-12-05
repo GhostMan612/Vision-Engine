@@ -1,5 +1,15 @@
 # Vision Engine — SHA-guarded safety overlay (2026-10-13)
 
+> **Historical — 2026-10-13.** This overlay README describes the
+> October 2026 remediation ZIP. Packages A–C of the plan were resolved
+> by PRs #1 and #2; the remaining Python safety residuals were closed
+> by the PR that added the historical header to
+> `blueprints/VISION_ENGINE_SAFETY_REMEDIATION_PLAN.md`. Packages D–E
+> and the licensing decision were **not** adopted — Package D
+> (documentation incl. `LICENSE` + `docs/LICENSE_DECISION.md`) and
+> the license decision remain OPEN, Glenn's call. Do not read this
+> document as current status — see `blueprints/CURRENT_STATE.md`.
+
 This ZIP contains a **ready-to-apply remediation**, with source edit recipes and regression tests. It **does not** automatically overwrite existing application files when extracted. That safeguard prevents replacing newer work in your local repository. Applying the changes requires one command after extraction.
 
 ## Apply on the local Vision Engine repository

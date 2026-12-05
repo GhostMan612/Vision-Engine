@@ -233,6 +233,9 @@ canonical script has had since the beginning.
 
 ## 5. Step-by-step work
 
+> As-planned (draft time, main `d103ef6`). Where the as-built
+> differs, the §11 implementation record governs.
+
 1. **Screen + navigation.** Add a Renamer destination to `AppRoot`
    (RECOMMENDATION: bottom navigation or a simple two-tab shell —
    Renamer now, Viewer in S5; keep the navigation shape minimal and
@@ -400,9 +403,10 @@ canonical script has had since the beginning.
 
 ## 7. Gates
 
-- Host: `./gradlew :vision-app:testDebugUnitTest
+- Host: `cd native && ./gradlew :vision-app:testDebugUnitTest
   :vision-android:testDebugUnitTest :vision-core:test` — all green;
   S2's golden replay stays green (S4 does not weaken S2's tests).
+  (No `gradlew` at the repo root — the wrapper lives in `native/`.)
 - Host: Compose UI tests for the screen states (empty, grant-lost,
   preview with collisions, post-run report, undo) built from the
   golden fixtures — the fixtures are the same files the Dart
@@ -609,7 +613,8 @@ previewed, a `renameDocument` refusal, an unverifiable op).
   (`renameDocument`, re-query display name, destination-exists
   query), `RenamerViewModel.kt` (preview / execute / manifest /
   undo / export), `RenamerScreen.kt`, two-tab `AppRoot.kt`.
-  Tests: `RenameExecutionTest.kt` (16 + collision test),
+  Tests: `RenameExecutionTest.kt` (16 + collision test at the PR #6
+  merge; 25 tests at main `7aed380` — later PRs added cases),
   `RenamerViewModelTest.kt`, `RenamerScreenTest.kt`,
   `FakeRenameBackend.kt`, `SafTestFixtures.kt`. Host gate BUILD
   SUCCESSFUL in 1m 40s on the laptop (four tasks green); two

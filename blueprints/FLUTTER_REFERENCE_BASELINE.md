@@ -26,18 +26,26 @@ Annotated tag `flutter-final` → the MP0 commit. Verify with
 - AGP 9.1.0 + Kotlin Gradle Plugin 2.4.0
   (`app/android/settings.gradle.kts:22-23`); Gradle wrapper 9.3.1
   (`gradle-wrapper.properties`); JVM target 17, source/target 17
-  (`app/build.gradle.kts`).
+  (`app/android/app/build.gradle.kts`).
 - compileSdk 37 (pinned, permission_handler_android requires it),
   minSdk 26, targetSdk = Flutter-pinned 36, 64-bit ABIs only
-  (`app/build.gradle.kts`).
+  (`app/android/app/build.gradle.kts`).
 - exifinterface 1.4.1 (only native dep, ADR-003).
 
 ## 4. Dependency state
 - App hosted deps (from `app/pubspec.yaml`, locked in `app/pubspec.lock`
-  — the reproducible record): cupertino_icons, path_provider,
-  shared_preferences, permission_handler 13, file_picker 12;
+  — the reproducible record): cupertino_icons ^1.0.8, path_provider
+  ^2.1.6, shared_preferences ^2.5.5, permission_handler ^13.0.2,
+  file_picker ^12.3.0, file_picker_platform_interface 3.4.0,
+  image ^4.0.0, tflite_flutter 0.12.1, ffmpeg_kit_flutter_new ^5.0.0;
   dev: flutter_test, integration_test, flutter_lints 6. Path deps:
   rename_core, metadata_core, media_library (in-repo, no registry).
+  **Correction 2026-12-04:** the freeze-time list above named only
+  cupertino_icons, path_provider, shared_preferences,
+  permission_handler 13, file_picker 12. The later deps
+  (file_picker_platform_interface, image, tflite_flutter,
+  ffmpeg_kit_flutter_new) arrived with Phase 3/4 (ADR-009/010/011)
+  — the reference was not frozen in practice (see ADR-005).
 - Pure packages: `test` + `lints` dev only. Internal package locks are
   intentionally untracked (`.gitignore`: `packages/*/pubspec.lock`);
   the app lock IS tracked and hashed in the manifest.
@@ -47,7 +55,11 @@ Annotated tag `flutter-final` → the MP0 commit. Verify with
 `packages/{rename_core,metadata_core,media_library}` (pure Dart, no
 Flutter/Android imports) → `app/lib/adapters` (rename, metadata+channel
 decode, storage probe) + `app/lib/library` (SAF-shape lister, ThumbStore,
-pipeline) → 3 tabs (Rename/Probe/Settings; no Viewer). Kotlin:
+pipeline) → 7 tabs (Rename, DCIM, Erase, Manip, Slideshow, Probe,
+Settings — corrected 2026-12-04; the frozen shape at the freeze was
+3 tabs, Rename/Probe/Settings with no Viewer; the extra tabs arrived
+with Phase 3/4/5, so the reference was not frozen in practice).
+Kotlin:
 `MetadataBridge` (Exif/retriever/frame) + `MainActivity` channel wiring
 for `vision_engine/metadata` (probePhoto/probeVideo/getVideoFrame).
 SAF-picked folder + raw rename is the validated primary (D2); MediaStore
@@ -108,8 +120,10 @@ allowed now (FULL ALLOW, 2026-11-24).
   `ve_thumb.jpg` 194B (grayscale + SOS scan, SOF 24x16, orientation 6).
 - Golden JSON: rename_core 6 files, metadata_core 3 files (replayed by
   the Kotlin port per migration blueprint §10).
-- Python truth scripts: `rename_camera_prefixes.py` (387 L),
-  `rename_min.py` (43 L); `tools/parity_probe.py` (6/6 + byte proof).
+- Python truth scripts: `rename_camera_prefixes.py` (387 L at the
+  freeze; 516 L at main `7aed380`), `rename_min.py` (43 L at the
+  freeze; 94 L at main `7aed380`); `tools/parity_probe.py` (6/6 +
+  byte proof).
 
 ## 10. Security/privacy baseline
 Permissions: READ_MEDIA_IMAGES/VIDEO + READ_EXTERNAL_STORAGE capped at
@@ -117,6 +131,12 @@ Permissions: READ_MEDIA_IMAGES/VIDEO + READ_EXTERNAL_STORAGE capped at
 `app/lib/adapters/`, no INTERNET in manifest, no analytics deps in
 locks). Dynamic posture: airplane-mode-capable (offline-first),
 untouched-bytes proofs in probe + pipeline tests, self-cleaning probes.
+**INTERNET gap — OPEN DECISION for Glenn (2026-12-04):** §6 records
+INTERNET as permitted under FULL ALLOW, but the manifest still has no
+INTERNET permission (verified at main `7aed380`), and ADR-007's cloud
+eraser fallback cannot make a network call without it. Adding
+INTERNET (or keeping the cloud fallback unusable) is Glenn's call —
+it is the same decision #4 as the DCIM leg / ADR-012 question.
 
 ## 11. Known limitations (verified, carried into migration)
 HEIC-on-old-OS degrades to unknown; trak-less video yields duration-0 +
@@ -127,10 +147,17 @@ single lane at freeze); `await x!` needs parens (K18).
 
 ## 12. Known unresolved items (NOT resolved by this freeze)
 - 2C device rerun outstanding (import fix pushed, awaiting human run).
+  **Closed 2026-09-15:** Flutter pipeline device suite 6/6 PASS on
+  Moto G (agent-run); re-run 1/1 green on B160V in MP8, 2026-11-24.
 - G2 open (needs native-or-Flutter Viewer + real-shot smoke per the
-  platform verdict — native per ADR-005).
+  platform verdict — native per ADR-005). **Update 2026-12-04:**
+  Viewer built natively as MP7 (PR #10, merged 2026-11-19);
+  instrumented 4/4 green in MP8; only the real-shot smoke remains
+  (Glenn-side, B160V).
 - MP0–MP9 migration sequence authorized as blueprint only; MP1 NOT
-  started.
+  started. **Update 2026-12-04:** MP1–MP8 are DONE (MP6 device
+  13/13 on B160V 2026-11-17; MP7 merged 2026-11-19; MP8 17/17 on
+  B160V 2026-11-24). MP9 is an OPEN DECISION for Glenn.
 
 ## 13. Rules governing future reference changes + log pointer
 - The reference is FROZEN. Native work must not modify these files

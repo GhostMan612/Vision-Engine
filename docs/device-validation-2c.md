@@ -7,10 +7,15 @@
 
 ## Run (ONE command, from `C:\vision engine\app`)
 ```powershell
-C:\android\flutter\bin\flutter.bat test integration_test
+C:\android\flutter\bin\flutter.bat test integration_test -d 7040016025040287
 ```
-This runs BOTH device suites: the 2B extraction suite (5 tests) and the
-2C pipeline suite (1 test): stage fixtures → discover (sorted, bounded,
+This runs the device suites on the BLU B160V (hardware substitution
+for the Moto G): the 2B extraction suite (5 tests) and the
+2C pipeline suite (1 test) — 6 tests as written. **Note 2026-12-04:**
+at main `7aed380` the same command runs 9 integration tests
+(extraction 5 + pipeline 1 + mp4 1 + erase 1 + dcim 1 — the MP4,
+erase, and DCIM suites were added after this runbook was written):
+stage fixtures → discover (sorted, bounded,
 classified, nested excluded) → load page (records with sort positions) →
 probe via the real bridge → fetch photo/PNG/video/text thumbnails →
 verify cache hit → verify source bytes+hashes unchanged → delete the

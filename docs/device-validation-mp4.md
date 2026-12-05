@@ -3,17 +3,23 @@
 > Human-run. FULL ALLOW (2026-11-24). App-private temp + bundled synthetic fixtures.
 > Never points at DCIM, never renames, never writes user media.
 
-## Run (ONE command, from `C:\vision engine\native`, Moto G attached)
+## Run (ONE command, from `native/`, BLU B160V attached — serial `7040016025040287`)
 ```powershell
 $env:JAVA_HOME = "C:\android\Android Studio\jbr"
 $env:ANDROID_HOME = "C:\android\sdk"
-& "C:\Users\612co\.gradle\wrapper\dists\gradle-9.3.1-all\9ot9r568e8zfvvd4mn8rbu1j0\gradle-9.3.1\bin\gradle.bat" :vision-android:connectedDebugAndroidTest --console=plain
+$env:ANDROID_SERIAL = "7040016025040287"
+cd native
+.\gradlew.bat :vision-android:connectedDebugAndroidTest --console=plain
 ```
 (Or run the `ExtractorDeviceTest` configuration from Android Studio
-with the Moto G selected.) This installs the test APK, stages the four
-synthetic fixtures into app-private temp, and asserts exact EXIF values
+with the B160V selected.) This installs the test APK, stages the three
+synthetic fixtures into app-private temp (+ a zero-byte `empty.jpg`),
+and asserts exact EXIF values
 (incl. decimal exposure + GPS), unknown-field behavior, missing/corrupt
 grace, minimal-container shape, and byte-identical sources afterwards.
+**Correction 2026-12-04:** the runbook said "four synthetic fixtures";
+`ExtractorDeviceTest.stage()` stages three fixtures (`ve_exif.jpg`
+324B, `ve_plain.png` 454B, `ve_minimal.mp4` 150B) plus `empty.jpg`.
 
 ## Paste back into chat
 1. The full terminal output (or at minimum `BUILD SUCCESSFUL` / the

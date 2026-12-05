@@ -5,6 +5,21 @@
 > Sibling slices: S1 MP6 device re-run, S2 native rename port, S3 SAF
 > picker + persisted grants, S4 Renamer screen, S5 MP7 Viewer.
 >
+> **MP8 DONE 2026-11-24 — see §11 below and `docs/parity-mp8.md`:**
+> 9 goldens byte-identical, parity probe green, FNV keys identical,
+> native instrumented suites 17/17 green on the BLU B160V + Flutter
+> 2C 1/1 green, discrepancy table empty, airplane-mode flow done.
+> **Device substitution:** every "Moto G" / "same Moto G" gate in
+> this spec was run on the BLU B160V (serial `7040016025040287`,
+> Android 14) instead — read "same device (B160V substitution)"
+> wherever this spec says "same Moto G". **Reference-integrity
+> caveat:** Step 1's exit-0 precondition was NOT met as recorded —
+> the parity report's "verify_reference=0" claim is not reproducible
+> at main `e5f25db` (the gate exits 1, 101 files differ, all
+> CRLF-explained; audit 2026-12-04). MP8's certification therefore
+> cannot ground an MP9 decision until PR #12 + Glenn's freeze
+> decision. MP9 is an OPEN DECISION for Glenn.
+>
 > Fact discipline (per
 > `blueprints/NATIVE_ANDROID_MIGRATION_BLUEPRINT.md` §0): FACT =
 > verified in repo/docs; REPO EVIDENCE = file:line or gate result;
@@ -57,7 +72,7 @@ is a deletion slice with a rollback plan, not a celebration.
 | `blueprints/FLUTTER_REFERENCE_BASELINE.md` | Frozen reference definition: tag, toolchain, contracts, test baseline (103/103 host green), device baseline, fixture inventory, freeze rules (§13). |
 | `blueprints/FLUTTER_REFERENCE_MANIFEST.json` + `tools/verify_reference.py` (52 lines) | SHA-256 per reference file; exit 0 = intact, 1 = mismatch/missing. |
 | `blueprints/ROADMAP.md` Phase 2 | G2 gate text; MP0–MP6 status lines. |
-| `blueprints/CHECKPOINTS.md` §G2 | G2 checklist (fixture renders, no invented values, analyzer zero, Moto G smoke). |
+| `blueprints/CHECKPOINTS.md` §G2 | G2 checklist (fixture renders, no invented values, analyzer zero, real-shot smoke on the B160V). |
 | `blueprints/decisions/ADR-005-native-android-platform.md` | MP8/MP9 skeleton + "Non-decisions" (Q5: keep Flutter `app/` building during migration — recommend yes). |
 | `tools/parity_probe.py` | Python↔Dart parity probe (6/6 + byte proof at freeze); rename semantics are stack-independent, so it stays valid for the Kotlin port's rename package (migration blueprint §10). |
 | `docs/device-validation-2b.md`, `docs/device-validation-2c.md`, `docs/device-validation-mp4.md`, `docs/device-validation-mp5.md`, `docs/device-validation-mp6.md` | Device runbooks and the evidence format MP8 reuses (paste-back terminal output + "no DCIM touched" confirmation). |
@@ -79,6 +94,11 @@ is a deletion slice with a rollback plan, not a celebration.
   agent-run on Moto G); MP6 device run blocked (Moto G not on adb —
   S1 re-runs it). REPO EVIDENCE: `blueprints/CURRENT_STATE.md`
   (MP4/MP5/MP6 entries) and `docs/device-validation-mp6.md`.
+  **Update 2026-12-04:** MP6 device run DONE 2026-11-17 (13/13 PASS
+  on BLU B160V — hardware substitution for the Moto G); MP8 done
+  2026-11-24 (native instrumented 17/17 + Flutter 2C 1/1 on the
+  B160V, `docs/parity-mp8.md`). All "same Moto G" gates in this
+  spec now read "same device (B160V substitution)".
 
 ## 4. Step-by-step work — MP8 parity validation
 
@@ -87,6 +107,13 @@ is a deletion slice with a rollback plan, not a celebration.
 1. Run `tools/verify_reference.py` and record exit 0 before any parity
    run. If it exits 1, stop: the reference is not intact and no parity
    claim can be made.
+   **MP8 as-run (2026-11-24):** this precondition was NOT met as
+   recorded — `docs/parity-mp8.md` claims "verify_reference=0", but
+   the gate exits 1 at main `e5f25db` (101 files differ, all
+   CRLF-explained; adversarial audit 2026-12-04). MP8 proceeded with
+   the discrepancy recorded; the reference-integrity gate (§8 item 6)
+   therefore did not pass, and MP8's certification cannot ground an
+   MP9 decision until PR #12 + Glenn's freeze decision.
 2. Record the exact native head commit and the exact reference tag
    (`flutter-final` / `aae04f9`) in the parity report. Both SHAs are part
    of the evidence, not ambient context.
@@ -120,13 +147,16 @@ is a deletion slice with a rollback plan, not a celebration.
    blueprint §5); a key mismatch is a parity failure even if the thumbs
    look the same.
 
-### Step 3 — Side-by-side device runs (Moto G)
+### Step 3 — Side-by-side device runs (same device — B160V substitution)
 
 1. Run the reference Flutter device suites and the native instrumented
    suites on the SAME device, in the same session where possible:
    extraction (MP4: 6 tests), thumbs (MP5: 6 tests), pipeline (MP6:
    `PipelineDeviceTest` — stage → discover → records → thumbs → hashes
    unchanged → cleanup), plus the Flutter 2C `pipeline_device_test`.
+   **MP8 as-run:** all on the BLU B160V (`7040016025040287`) —
+   native instrumented 17/17 green (Extractor 6/6, Thumbs 6/6,
+   Pipeline 1/1, UriPipeline 4/4) + Flutter 2C 1/1 green.
 2. For each suite, record: suite name, test count, pass/fail per test,
    device model/Android version, and the "no folder picker appeared, no
    DCIM touched" confirmation (the MP6 runbook's paste-back format,
@@ -151,6 +181,13 @@ is a deletion slice with a rollback plan, not a celebration.
    output for the same files, not two Viewers. State the actual
    comparison performed; do not claim a Flutter Viewer comparison that
    cannot exist).
+   **Correction 2026-12-04:** the "only the Probe tab touches real
+   folders" premise is stale — the Phase 5 DCIM tab (shipped
+   2026-11-27, `DcimScreen` + `DcimRenameService`) also picks and
+   renames in real folders. The Viewer comparison itself is
+   unchanged (native Viewer vs. reference Probe output). MP8 as-run:
+   the real-shot smoke was NOT exercised (operator-supplied shots,
+   never committed) — it remains G2's only open item, Glenn-side.
 2. Operator pastes observed results for both: corrected dims, `—`
    handling, provenance chips, thumb correctness. Shots are
    user-supplied, never committed.
@@ -163,6 +200,8 @@ is a deletion slice with a rollback plan, not a celebration.
    report is MP8's output): inputs (SHAs + tag), golden replay table,
    FNV key table, device run tables, discrepancy table (empty or not),
    G2 checklist status, and the sign-off line.
+   **Answered 2026-11-24:** Q3's recommendation was taken — the
+   report is `docs/parity-mp8.md`.
 2. MP8 exits only when: all goldens replay byte-identical, all device
    suites green on the same device, the discrepancy table is empty or
    every entry has a disposition, and G2 is closable. (ADR-005 MP8 exit:
@@ -176,7 +215,7 @@ Verify each item with its evidence pointer. One unchecked item blocks
 MP9 entirely; there is no "retire most of it now" variant.
 
 - [ ] Native domain + SAF + metadata + thumbnail + pipeline tests green
-      (host suites + device suites on the Moto G).
+      (host suites + device suites on the same device — B160V substitution).
 - [ ] Viewer parity established (S5 done, MP8 §4 Step 4 green).
 - [ ] Device validation passes (MP8 device runs, §4).
 - [ ] Security/privacy gates pass: manifest contains no INTERNET (grep
@@ -254,23 +293,30 @@ MP9 entirely; there is no "retire most of it now" variant.
 ### MP8
 
 - [ ] `tools/verify_reference.py` exit 0 recorded before the runs.
-- [ ] All 9 golden JSON files replay byte-identical on the native stack.
-- [ ] `parity_probe.py` green against the native rename package (6/6 +
-      byte proof), under post-PR #1 canonical semantics.
-- [ ] FNV thumb keys identical across stacks for the same fixtures
-      (same canonical string).
-- [ ] Reference + native device suites green on the same Moto G in the
-      same session (MP4 6/6, MP5 6/6, MP6 pipeline, Flutter 2C pipeline).
-- [ ] Field-by-field extraction comparison recorded (11 photo + 10
+      **NOT met as recorded** — `docs/parity-mp8.md` claims
+      "verify_reference=0", but the gate exits 1 at main `e5f25db`
+      (101 files differ, all CRLF-explained; audit 2026-12-04).
+      Repair is PR #12 + Glenn's freeze decision.
+- [x] All 9 golden JSON files replay byte-identical on the native stack. (MP8 2026-11-24.)
+- [x] `parity_probe.py` green against the native rename package (6/6 +
+      byte proof), under post-PR #1 canonical semantics. (MP8 2026-11-24.)
+- [x] FNV thumb keys identical across stacks for the same fixtures
+      (same canonical string). (MP8 2026-11-24.)
+- [x] Reference + native device suites green on the same device (B160V substitution) in the
+      same session (MP4 6/6, MP5 6/6, MP6 pipeline, Flutter 2C pipeline). (MP8 2026-11-24: native 17/17 + Flutter 2C 1/1.)
+- [x] Field-by-field extraction comparison recorded (11 photo + 10
       video fields per staged fixture, including the untouched-bytes
-      proof).
+      proof). (MP8 2026-11-24.)
 - [ ] Real-shot smoke recorded for the native Viewer (and the reference
       Probe output for the same files, where comparable) — user-supplied
-      shots, never committed.
-- [ ] Airplane-mode run green.
-- [ ] Discrepancy table written; empty, or every entry dispositioned.
+      shots, never committed. **Still OPEN** (Glenn-side, B160V).
+- [x] Airplane-mode run green. (MP8 2026-11-24: stale-APK diagnosis + reinstall; app installs + opens.)
+- [x] Discrepancy table written; empty, or every entry dispositioned. (MP8 2026-11-24: empty.)
 - [ ] Parity report written with both SHAs, the tag, and the sign-off
-      line; G2 checklist closable.
+      line; G2 checklist closable. (Report IS written:
+      `docs/parity-mp8.md` — but G2 is NOT closable: the real-shot
+      smoke is still open, and the report's head SHA `4055119` is
+      not a valid object. See the §11 record.)
 
 ### MP9
 
@@ -295,7 +341,7 @@ MP9 entirely; there is no "retire most of it now" variant.
 
 1. MP8 host gates: golden replay + parity probe + FNV comparison, all
    byte-identical. Any mismatch fails MP8.
-2. MP8 device gates: all listed suites green on the same Moto G; the
+2. MP8 device gates: all listed suites green on the same device (B160V substitution); the
    "no DCIM touched" confirmation present for every device run.
 3. G2 gate (`blueprints/CHECKPOINTS.md` §G2) closes on MP8 evidence.
 4. MP9 gate: §5 Step 1 checklist complete AND Glenn's explicit approval.
@@ -346,9 +392,11 @@ MP9 entirely; there is no "retire most of it now" variant.
   — `docs/` (alongside the device-validation runbooks), `blueprints/`,
   or the PR body only? (RECOMMENDATION: `docs/parity-mp8.md`, so the
   evidence survives the PR; Glenn's call.)
+  **Answered 2026-11-24:** the recommendation was taken — the report
+  is `docs/parity-mp8.md`.
 - **Q4 — Second OEM device:** migration blueprint §16 Q4 asks whether a
-  second OEM device is wanted for R-01/R-02 breadth (Moto G remains the
-  gate). MP8's "same device" rule answers the parity question, but
+  second OEM device is wanted for R-01/R-02 breadth (B160V remains the
+  gate — hardware substitution for the Moto G, 2026-11-17). MP8's "same device" rule answers the parity question, but
   breadth across OEMs is still an open question for the suite as a whole.
 - **Q5 — Keep Flutter `app/` building during migration:** ADR-005
   non-decisions recommend yes (cheap, de-risks MP9). Confirm, or accept
@@ -360,3 +408,33 @@ MP9 entirely; there is no "retire most of it now" variant.
   accepted form of the MP8 real-shot comparison (§4 Step 4), or does
   Glenn want a different comparison (e.g. field-table dump comparison
   only, no UI comparison at all)?
+
+## 11. MP8 implementation record (2026-11-24, `docs/parity-mp8.md`)
+
+- **What ran:** 9 goldens byte-identical (rename_core 6 + metadata_core
+  3, both stacks); parity probe green (6/6 + byte proof); FNV keys
+  identical (negative-form keys render identically on both stacks);
+  native instrumented suites 17/17 green on the BLU B160V
+  (Extractor 6/6, Thumbs 6/6, Pipeline 1/1, UriPipeline 4/4) +
+  Flutter 2C 1/1 green; discrepancy table empty; airplane-mode flow
+  done (stale-APK diagnosis — `ClassNotFoundException:
+  com.visionengine.MainActivity` — fixed by rebuilding + reinstalling
+  the current native app; app installs + opens with airplane mode on).
+- **What did NOT run:** the real-shot smoke (operator-supplied shots,
+  never committed) — still OPEN, Glenn-side, B160V. G2 is therefore
+  NOT closable on MP8 evidence alone.
+- **Snapshot caveats (2026-12-04, audit):** the report is a snapshot
+  at `9b76fcb` ("docs(s6): MP8 parity report..."); its "Native head:
+  `4055119`" is NOT a valid object — the head SHA as recorded cannot
+  be resolved. Its "verify_reference=0" claim is not reproducible at
+  main `e5f25db` (the gate exits 1, 101 files differ, all
+  CRLF-explained). Its Inputs line "281 files / 1,325,401 bytes" is
+  the manifest as recorded at MP8 (main `e5f25db` now lists 327 files
+  / 1,712,037 bytes). The rename_core "22/22" figure is the snapshot
+  count (29 executed cases at main `7aed380` — see
+  `docs/parity-mp8.md` for the corrected note).
+- **MP9:** OPEN DECISION for Glenn. MP9's "delete `app/`" stands
+  unreconciled against the active Flutter Phase 3/4/5 work on main —
+  do not decide it in a docs PR. MP9 cannot be grounded on MP8's
+  certification until the reference-integrity gate is repaired
+  (PR #12 + Glenn's re-freeze-vs-retire decision).

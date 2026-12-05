@@ -76,7 +76,8 @@ extension table for MIME; until then the table is the deterministic rule.
 ## Known limitations (verified, not assumed)
 
 - HEIC read depends on OS codec coverage; pre-API-28 behavior degrades to
-  unknown fields (Moto G is modern — G2 device covers the contract).
+  unknown fields (BLU B160V is modern, Android 14 — G2 device covers the
+  contract; hardware substitution for the Moto G, 2026-11-17).
 - ExifInterface WRITES JPEG/PNG/WebP — now allowed where tasked (FULL ALLOW, 2026-11-24); record the change (Tagger/Workbench law applies).
   but constrains Phase 3 HEIF/DNG edits (their problem, flagged early).
 - Trak-less/odd containers: duration reports platform `0` (mvhd duration
@@ -90,6 +91,12 @@ extension table for MIME; until then the table is the deterministic rule.
   exactly (IEEE-deterministic, no approximation, no reconstruction).
 - Android 14+ partial media access is G5/future scope; Phase 2 reads only
   already-granted paths.
+  **G5/DCIM note 2026-12-04:** the DCIM leg as built is the Flutter
+  `DcimScreen` + `DcimRenameService` (folder pick, dry-run, streamed
+  FNV-1a before/after byte proof, CSV manifest, undo; integration
+  test 9/9 PASS on B160V 2026-11-27). The real-DCIM gap stands:
+  stage (c) live DCIM was never run; stage (b) copied-DCIM
+  requirement is UNVERIFIED (S4 §8).
 
 ## 2C additions (pipeline + thumbnails, read-only)
 
