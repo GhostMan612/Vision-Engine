@@ -30,6 +30,26 @@ class UndoResult {
   final List<String> errors;
 }
 
+String _canonicalPath(String path) {
+  try {
+    return File(path).resolveSymbolicLinksSync();
+  } on FileSystemException {
+    final String parent = File(path).parent.path;
+    try {
+      final String resolvedParent =
+          Directory(parent).resolveSymbolicLinksSync();
+      return '$resolvedParent${Platform.pathSeparator}${basenameOf(path)}';
+    } on FileSystemException {
+      return File(path).absolute.path;
+    }
+  }
+}
+
+bool _isWithinDirectory(String root, String path) {
+  return path == root ||
+      path.startsWith('$root${Platform.pathSeparator}');
+}
+
 class LocalRenameAdapter {
   const LocalRenameAdapter(this.directory);
 
@@ -105,9 +125,16 @@ class LocalRenameAdapter {
     int restored = 0;
     int skipped = 0;
     final List<String> errors = <String>[];
+    final String root = _canonicalPath(directory.path);
     for (final ManifestRow row in undoOrder(rows)) {
       final File src = File(row.newPath);
       final File dst = File(row.originalPath);
+      if (!_isWithinDirectory(root, _canonicalPath(row.newPath)) ||
+          !_isWithinDirectory(root, _canonicalPath(row.originalPath))) {
+        skipped += 1;
+        errors.add('SKIP (outside undo directory): ${row.newName}');
+        continue;
+      }
       if (!src.existsSync()) {
         skipped += 1;
         errors.add('SKIP (not found): ${row.newName}');
