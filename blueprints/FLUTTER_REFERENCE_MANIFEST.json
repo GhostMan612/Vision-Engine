@@ -674,8 +674,13 @@
     },
     {
       "path": "docs/handbooks/README.md",
-      "bytes": 4158,
-      "sha256": "37cc8d5e40f57e156b03a506d58a02ad150b2de0a682208f0d77b37b06361319"
+      "bytes": 1844,
+      "sha256": "7da911b1111cc0641be08340eb6d1f6456c8f866d0a887ffa9807daa979c00b5"
+    },
+    {
+      "path": "docs/handbooks/android_sensors_gnss_camerax_complete_masterbook_15_xcdv.pdf",
+      "bytes": 1875327,
+      "sha256": "4711c75e1822df23608d3cd736d47ca1bbfefc8668d03bc36161ef4e65e355fe"
     },
     {
       "path": "docs/handbooks/kotlin_android_complete_10_pack_masterbook_6_b7lf.pdf",
@@ -1674,7 +1679,7 @@
     }
   ],
   "counts": {
-    "files": 334,
-    "bytes": 8792915
+    "files": 335,
+    "bytes": 10665928
   }
 }
