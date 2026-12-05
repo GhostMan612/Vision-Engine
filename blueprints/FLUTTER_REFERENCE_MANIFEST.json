@@ -674,8 +674,13 @@
     },
     {
       "path": "docs/handbooks/README.md",
-      "bytes": 1570,
-      "sha256": "a76df7a5619127b2856bb9adced19a395c58b97c1e5ba272f05eca8d5f889251"
+      "bytes": 2210,
+      "sha256": "c5b3739e7b653b0008e8f5f0b3ee228aed78be67f17d5d680a74bcd9b9340320"
+    },
+    {
+      "path": "docs/handbooks/ffmpeg_master_handbook_4_ai7q.pdf",
+      "bytes": 752481,
+      "sha256": "c24ebc50e7269972535a9e9d6de0c19bf4f29ad0e023424913dde2b9ed026993"
     },
     {
       "path": "docs/handbooks/kotlin_android_architecture_room_hilt_work_pack2_19_app4.pdf",
@@ -1684,7 +1689,7 @@
     }
   ],
   "counts": {
-    "files": 336,
-    "bytes": 5398951
+    "files": 337,
+    "bytes": 6152072
   }
 }
