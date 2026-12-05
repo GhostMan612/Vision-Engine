@@ -674,8 +674,8 @@
     },
     {
       "path": "docs/handbooks/README.md",
-      "bytes": 2909,
-      "sha256": "c13e9b459ad447b92e95f8a516a0ffbdefe807a397eabd5bdf9d9eb706f15898"
+      "bytes": 3691,
+      "sha256": "07ad48bf11d9560e16cb747611ca4c25caeb1f8821f82fef69a6a56b7dfeb1f2"
     },
     {
       "path": "docs/handbooks/kotlin_android_architecture_room_hilt_work_pack2_19_app4.pdf",
@@ -711,6 +711,11 @@
       "path": "docs/handbooks/media_ffmpeg_ytdlp_complete_masterbook_9_87ry.pdf",
       "bytes": 1773253,
       "sha256": "2cb72ee02cc18dc3c21e5884e73fb36f4ddcf9fd2e3f5c7ff09cc85c2a03d834"
+    },
+    {
+      "path": "docs/handbooks/performance_profiling_complete_masterbook_7_mxry.pdf",
+      "bytes": 1680953,
+      "sha256": "39ebf69f2c21b2a71ed55594c130726f13c687c14ce2af2aa5c3903a191e5d7d"
     },
     {
       "path": "docs/parity-mp8.md",
@@ -1689,7 +1694,7 @@
     }
   ],
   "counts": {
-    "files": 337,
-    "bytes": 7173543
+    "files": 338,
+    "bytes": 8855278
   }
 }
