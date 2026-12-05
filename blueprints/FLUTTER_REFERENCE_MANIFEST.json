@@ -674,8 +674,8 @@
     },
     {
       "path": "docs/handbooks/README.md",
-      "bytes": 799,
-      "sha256": "5343743ce3106241a7126f2d3a63517261bc8920cecaa7988529dcb3b33c02b6"
+      "bytes": 1570,
+      "sha256": "a76df7a5619127b2856bb9adced19a395c58b97c1e5ba272f05eca8d5f889251"
     },
     {
       "path": "docs/handbooks/kotlin_android_architecture_room_hilt_work_pack2_19_app4.pdf",
@@ -701,6 +701,11 @@
       "path": "docs/handbooks/kotlin_android_visual_gallery_prompt_builder_pack4_18_e19h.pdf",
       "bytes": 272133,
       "sha256": "c7e8daacca6423c162601513070798b962383df91068f72553b9e57eb8bef3fd"
+    },
+    {
+      "path": "docs/handbooks/mcp_servers_agent_orchestration_complete_masterbook_8_vmad.pdf",
+      "bytes": 1666437,
+      "sha256": "9896ccc3c336a18dc79ac65000512ecd466201d27df3580edf8ae38e5178b666"
     },
     {
       "path": "docs/parity-mp8.md",
@@ -1679,7 +1684,7 @@
     }
   ],
   "counts": {
-    "files": 335,
-    "bytes": 3731743
+    "files": 336,
+    "bytes": 5398951
   }
 }
