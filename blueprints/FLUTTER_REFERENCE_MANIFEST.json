@@ -1638,6 +1638,11 @@
       "sha256": "410f94bf7e3e354be4512b8e68c7452b8db27a1939d86ae4ca165bdb142a2608"
     },
     {
+      "path": "tests/test_benchmarks.py",
+      "bytes": 2590,
+      "sha256": "082c5537bfc44957584475d63b315cb3743547c03ee882fa0104d54e59f0bc04"
+    },
+    {
       "path": "tests/test_reference_gate.py",
       "bytes": 1670,
       "sha256": "819ed83598af382208c5cc757f65a11b6f40db988f3d4e5e09416f94e0ba3c55"
@@ -1684,7 +1689,7 @@
     }
   ],
   "counts": {
-    "files": 336,
-    "bytes": 12546596
+    "files": 337,
+    "bytes": 12549186
   }
 }
