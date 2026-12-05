@@ -13,9 +13,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -78,19 +78,21 @@ fun RenamerScreen(
     LaunchedEffect(folders) {
         renamerViewModel.onFoldersChanged(folders)
     }
-    Column(
+    LazyColumn(
         modifier = Modifier.fillMaxSize()
-            .verticalScroll(rememberScrollState())
             .padding(16.dp),
     ) {
         if (folders.isEmpty()) {
-            Text(
-                text = "No folders yet — pick a folder in the " +
-                    "Folders tab.",
-            )
-            return@Column
+            item {
+                Text(
+                    text = "No folders yet — pick a folder in the " +
+                        "Folders tab.",
+                )
+            }
+            return@LazyColumn
         }
-        Text(text = "Folder")
+        item { Text(text = "Folder") }
+        item {
         for (folder in folders) {
             val selected =
                 selectedGrant?.uri == folder.entry.uri
@@ -121,11 +123,15 @@ fun RenamerScreen(
                 }
             }
         }
+        }
         val grant = selectedGrant
         if (grant != null) {
+            item {
             Spacer(modifier = Modifier.height(16.dp))
             Text(text = "Selected: " + grant.displayName)
+            }
             if (grantLost) {
+                item {
                 Text(
                     text = "Vision lost access to " +
                         grant.displayName +
@@ -134,9 +140,11 @@ fun RenamerScreen(
                 Button(onClick = { onRepick(grant.uri) }) {
                     Text(text = "Re-pick")
                 }
+                }
             }
             val counts = discovery
             if (counts != null) {
+                item {
                 Text(
                     text = "Scanned=" + counts.scanned +
                         " photos=" + counts.photos +
@@ -148,7 +156,9 @@ fun RenamerScreen(
                 for (warning in counts.warnings) {
                     Text(text = warning)
                 }
+                }
             }
+            item {
             Button(
                 onClick = {
                     scope.launch { renamerViewModel.preview() }
@@ -157,9 +167,11 @@ fun RenamerScreen(
             ) {
                 Text(text = "Preview")
             }
+            }
             val report = plan
             val countsNow = planCounts
             if (report != null && countsNow != null) {
+                item {
                 Text(
                     text = "to-rename=" + countsNow.toRename +
                         " clean=" + countsNow.clean +
@@ -176,10 +188,11 @@ fun RenamerScreen(
                         color = MaterialTheme.colorScheme.error,
                     )
                 }
-                for (op in report.planned) {
+                }
+                items(report.planned, key = { it.oldName }) { op ->
                     Text(text = op.oldName + " -> " + op.newName)
                 }
-                for (skipped in skippedRows) {
+                items(skippedRows, key = { it.name }) { skipped ->
                     Text(
                         text = "SKIP " + skipped.name + ": " +
                             skipped.reason,
@@ -187,6 +200,7 @@ fun RenamerScreen(
                     )
                 }
             }
+            item {
             Button(
                 onClick = {
                     scope.launch { renamerViewModel.execute(resolver) }
@@ -199,10 +213,12 @@ fun RenamerScreen(
                         (countsNow?.toRename ?: 0) + " renames",
                 )
             }
+            }
             if (executing) {
-                Text(text = "Executing…")
+                item { Text(text = "Executing…") }
             }
             if (reportText.isNotEmpty()) {
+                item {
                 Spacer(modifier = Modifier.height(16.dp))
                 SelectionContainer {
                     Text(text = reportText)
@@ -212,9 +228,11 @@ fun RenamerScreen(
                 }) {
                     Text(text = "Copy report")
                 }
+                }
             }
             val manifest = manifestFile
             if (manifest != null) {
+                item {
                 Text(text = "Manifest: " + manifest.absolutePath)
                 Text(
                     text = "Clearing app data loses undo history.",
@@ -224,7 +242,9 @@ fun RenamerScreen(
                 }) {
                     Text(text = "Export manifest")
                 }
+                }
             }
+            item {
             Button(
                 onClick = {
                     scope.launch { renamerViewModel.undo(resolver) }
@@ -233,22 +253,27 @@ fun RenamerScreen(
             ) {
                 Text(text = "Undo")
             }
+            }
             val undo = undoResult
             if (undo != null) {
+                item {
                 Text(
                     text = "Undo restored=" + undo.restoredCount +
                         " skipped=" + undo.skippedCount +
                         " errors=" + undo.errorCount,
                 )
+                }
             }
             val failure = error
             if (failure != null) {
+                item {
                 Text(
                     text = failure,
                     color = MaterialTheme.colorScheme.error,
                 )
                 Button(onClick = { renamerViewModel.dismissError() }) {
                     Text(text = "Dismiss")
+                }
                 }
             }
         }
