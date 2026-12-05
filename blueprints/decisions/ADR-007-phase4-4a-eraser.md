@@ -1,5 +1,10 @@
 # ADR-007 — Phase 4 slice 4A (eraser, cloud-fallback), 2026-11-24
 
+> Status: SUPERSEDED in part by ADR-010 (on-device TFLite engine
+> shipped 2026-11-27) — the "TFLite RMBG on-device — deferred
+> further; no dep added" line below is superseded. The
+> cloud-fallback decision in this ADR still stands.
+
 ## Context
 BP-04 `S4A` lists as candidate "on-device TFLite RMBG/U2-Net" and its
 own spec'd fallback: "explicit-consent cloud API (keys in device prefs

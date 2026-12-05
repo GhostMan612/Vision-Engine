@@ -23,6 +23,10 @@
   user-supplied music; device suite `app/integration_test/mp4_device_test.dart`.
 - Candidate: `ffmpeg_kit_flutter` concat (`-framerate`, `scale,format=yuv420p`, `acrossfade`/`amix` for audio) — Flutter owns muxing (tagger Muxing law: explicit `-map`, `probeStreams` verify).
 - Needs ADR: APK size (+~40MB/ABI, 150MB Play warning), GPL flag, Moto G encode-time gate, music-license note (user-supplied audio only), Music-vault destination + MediaStore export.
+  **Update 2026-12-04:** MediaStore export and the encode-time gate
+  are DEFERRED — MP4 ships without them (ADR-009/011; the encode-time
+  gate was never run — no encode-time evidence on the B160V exists).
+  Music-license note stands (user-supplied audio only).
 - Shares tagger Pipeline batch-loop guards (`_isBatchRunning` reset on every throw) and Workbench queue pattern.
 
 ## Promotion bar (G4)

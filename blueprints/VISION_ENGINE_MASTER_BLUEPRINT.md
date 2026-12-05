@@ -1,6 +1,31 @@
 # VISION_ENGINE_MASTER_BLUEPRINT.md — v1.0 (FROZEN 2026-09-14)
 
 > Frozen product spec. No substantive edits without explicit architect directive (Atlas frozen-blueprint law). Deltas go to `ROADMAP.md` + `decisions/`.
+>
+> **Supersession banner (2026-12-04, main `e5f25db`) — read this
+> before following the frozen body:** the following frozen claims
+> no longer describe the product; the body below is preserved
+> verbatim as the 2026-09-14 record.
+> - §6 "AI bg-eraser … Spec only" / "Slideshow/video-maker …
+>   Spec only" — both SHIPPED in Phase 4 (ADR-007/008/009/010,
+>   2026-11-24–27). Only general-object RMBG / real upscale stay
+>   deferred (see `CHECKPOINTS.md` G4).
+> - §7 "`minSdk 26 / compileSdk 36`" — code pins **37**
+>   (`app/android/app/build.gradle.kts:13`, device-proven).
+> - §7 "Rename path: SAF … + MediaStore `DISPLAY_NAME` update;
+>   raw `File.rename` only for app-private cache" — contradicted
+>   by D2 evidence: SAF-pick + raw rename in the user-picked
+>   folder is the validated primary (`blueprints/ARCHITECTURE.md`
+>   §2); MediaStore is a deferred alternative.
+> - §2 "Android only (Moto G is truth…)" — device truth is now
+>   the BLU B160V (serial `7040016025040287`, Android 14);
+>   the Moto G runs are 2026-09-15 history.
+> - §4 "Photos: EXIF via `exif` + native `ExifInterface`
+>   fallback" — the Dart `exif` package was never adopted
+>   (ADR-003: single native extraction path); native
+>   ExifInterface is the implementation.
+> Pointers: `blueprints/ROADMAP.md` (Phase 3/4/5) +
+> `blueprints/decisions/ADR-006`–`ADR-011`.
 
 ## 1. Vision
 

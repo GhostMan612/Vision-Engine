@@ -2,7 +2,66 @@
 
 > Updated every session per RULES.md §4.2. Evidence > status.
 
-## Implementation record (2026-11-15–17, main `9c3a2aa`)
+## Implementation record (2026-12-04, main `b2f3503`, last verified 2026-12-04)
+
+- **PR #12 reference gate (merged 2026-12-04, head `9aeb036`):**
+  CRLF-insensitive hashing in both reference tools, manifest
+  regenerated (328 files, verify exits 0), CI wire via browser
+  route (Glenn signed in); main CI green on `9aeb036`.
+- **PR #13 Python robustness (merged 2026-12-04, head `b2f3503`):**
+  undo column validation + duplicate-row handling, prefix edge
+  cases (`ß` case-fold), parity-probe cases + golden corpus, dead
+  overlay tool deleted; suite 32 → 44 passed; main CI green on
+  `b2f3503`.
+- **Open drafts (need laptop gates, not Python CI):** PR #14 Dart
+  rename integrity (B3/B4/M7/M8/M9/M12), PR #15 Dart slideshow +
+  manip safety (B1/B2/M1/M10/M11), PR #16 native rename safety
+  (B1/R-M1/R-M2/R-M6/C-M4) — all CI-green on Python only;
+  Flutter/Gradle gates are Glenn-side. PR #17 Kotlin Android
+  handbooks (docs). PR #18 this docs reconciliation.
+- **Frozen reference — gate repaired, decision still open:** PR #12
+  merged, so `tools/verify_reference.py` now exits 0 at main
+  `b2f3503` (manifest 328 files, CRLF-insensitive). The
+  `flutter-final-v2` tag still does not exist; whether to re-freeze
+  honestly or retire the freeze is still Glenn's OPEN DECISION.
+  Until settled, MP8's certification cannot ground an MP9 decision.
+
+## Implementation record (2026-11-19–2026-12-04, main `e5f25db`, last verified 2026-12-04)
+
+- **PR #10 S5 MP7 Viewer (merged 2026-11-19 by Glenn, head
+  `03a2366` — squash-merge head, on main via `f14082a`; NOT a
+  merge commit):** SAF URI pipeline + Compose grid → detail
+  Viewer (third tab), 53 new host-gate tests (11 core JVM + 15
+  URI pipeline + 20 ViewModel + 6 screen + 1 AppRoot; + 2
+  CorruptImage diagnostic tests; 4 instrumented device tests),
+  vision-core JUnitCore OK (104). Host Gradle gate GREEN on the
+  merge head (CI run 44259871568).
+- **MP8 parity (2026-11-24, `docs/parity-mp8.md`):** native
+  instrumented suites 17/17 green on BLU B160V (Extractor 6/6,
+  Thumbs 6/6, Pipeline 1/1, UriPipeline 4/4) + Flutter 2C 1/1
+  green; airplane-mode flow done (stale-APK diagnosis +
+  reinstall). Real-shot smoke still OPEN (Glenn-side).
+- **PR #11 Python rename safety (merged, head `7aed380`):**
+  dangling-symlink destinations are collisions (lexists, both
+  scripts) + recursive staying files tracked by full path;
+  suite 30 → 32 passed; CI green.
+- **Adversarial deep-audit (2026-12-04, main `e5f25db`):**
+  verdict NOT RECONCILED — 8 BLOCKERs (Python F2 fixed by PR
+  #11; Flutter B1–B4; native B1; docs B1 frozen reference void,
+  B2 S5-as-draft), see
+  `vision-engine-adversarial-audit-2026-12-04.md` (operator's
+  copy). Fix PRs are built as drafts, one track at a time.
+- **Frozen reference — OPEN DECISION for Glenn:** the
+  `flutter-final-v2` tag named in the manifest was never
+  created; `tools/verify_reference.py` exits 1 at main
+  `e5f25db` (101 files differ, all CRLF-explained). Gate mechanics
+  repaired by merged PR #12 (2026-12-04, `9aeb036`); Glenn's
+  re-freeze-vs-retire decision still open. Until settled, MP8's
+  certification cannot ground an MP9 decision.
+- **G2's only remaining item:** the real-shot read-only smoke
+  (Glenn-side operator paste, B160V, never committed).
+
+## Implementation record (2026-11-15–17, main `9c3a2aa` — historical)
 
 - **S1 MP6 device re-run (2026-11-17):** 13/13 instrumented tests
   PASS on **BLU B160V, Android 14** (ADB serial
@@ -61,9 +120,9 @@
   (pending-map + vacated-set), 12 adapted safety tests, parity
   probe Dart-path fix + chain-execution assertion; pytest 30 passed
   (18 + 12), flake8 clean, CI pass.
-- **S5 MP7 Viewer (draft PR #10, branch
-  `feat/mp7-native-viewer`, base main `9c3a2aa`, 2026-11-17,
-  NOT merged):** the SAF URI gap is closed — `MediaPipeline`
+- **S5 MP7 Viewer (PR #10, merged 2026-11-19 by Glenn, head
+  `03a2366` — squash-merge head, on main via `f14082a`; NOT a
+  merge commit):** the SAF URI gap is closed — `MediaPipeline`
   now probes + thumbs URI-only sources via the existing
   `probePhotoUri` / `probeVideoUri` / `grabFrameDescriptor`
   paths (descriptors closed in `finally` on all paths; 64 MB
@@ -78,16 +137,21 @@
   (third tab, grid → detail, Strip GPS button disabled as
   Phase 3), instrumented `UriPipelineDeviceTest` (4 tests) +
   test provider (fixtures staged via the instrumentation
-  context's private dir). 41 new tests (11 core JVM + 10 URI
-  pipeline + 14 ViewModel + 6 screen, incl. 1 renamed
-  PipelineTest case); vision-core JUnitCore OK (104) on this
-  VM; pytest 30 passed. Independent audit requested changes
-  (P0 missing `ensureActive` import — the first standalone
-  check had missed it — plus P1 progressive publishing /
-  shared pipeline / bitmap bound / tab-hide cancellation and
-  P2 raw-tag badge); all addressed in the amended head, host
-  gate + device evidence still PENDING — see
-  `blueprints/standalone-v1/S5-DEVICE-RUNBOOK.md`. G2 stays OPEN.
+  context's private dir). 53 new host-gate tests (11 core JVM +
+  15 URI pipeline + 20 ViewModel + 6 screen + 1 new AppRoot;
+  + 2 CorruptImage diagnostic tests; 4 instrumented device
+  tests); 1 PipelineTest case renamed; vision-core JUnitCore
+  OK (104) on this VM; pytest 30 passed. Independent audit
+  requested changes (P0 missing `ensureActive` import — the
+  first standalone check had missed it — plus P1 progressive
+  publishing / shared pipeline / bitmap bound / tab-hide
+  cancellation and P2 raw-tag badge); all addressed in the
+  amended head. Host Gradle gate GREEN on the merge head;
+  instrumented Viewer suite 4/4 GREEN in MP8
+  (`docs/parity-mp8.md`, 2026-11-24, B160V). G2's only
+  remaining item is the real-shot read-only smoke
+  (Glenn-side, B160V) — see
+  `blueprints/standalone-v1/S5-DEVICE-RUNBOOK.md`.
 - **Remaining limitations (2026-11-17):** no Moto G coverage for
   the S1 run; S3 revoke/re-pick unverified; S4 stage (b)
   copied-DCIM requirement unverified; S4 stage (c) live DCIM
@@ -96,16 +160,22 @@
   no native Gradle CI — only `python-app.yml`; S1 terminal
   transcripts, ADB device listing, and XML audit were supplied in
   the operator conversation but have not yet been archived in
-  GitHub. S5: host gate + instrumented Viewer tests + real-shot
-  read-only smoke all pending; `tools/verify_reference.py`
-  fails on clean main `9c3a2aa` (28 files, same list as on the
-  S5 branch — pre-existing, caused by PRs #1–#9 moving pinned
-  files, not by the S5 branch); the video URI retriever
+  GitHub. S5: host gate GREEN + instrumented Viewer tests 4/4
+  GREEN (MP8); real-shot read-only smoke still pending;
+  `tools/verify_reference.py` fails on clean main `9c3a2aa`
+  (28 files, same list as on the S5 branch — pre-existing,
+  caused by PRs #1–#9 moving pinned files, not by the S5
+  branch); NOTE 2026-12-04 (main `e5f25db`): the manifest was
+  refreshed at `e5f25db` yet the gate still exits 1 — 101 files
+  differ, all CRLF-explained; gate mechanics repaired by merged
+  PR #12 (2026-12-04, `9aeb036`) + Glenn's freeze decision (open).
+  The video URI retriever
   defaults over a `FileDescriptor` source are host-gate-
   verified, not proven on this VM.
-- **Next:** S5 host gate + device evidence (PR #10, draft), then
-  S6 MP8/MP9 after the S5 merge, on Glenn's nod. LICENSE is a
-  separate owner decision (no LICENSE on main).
+- **Next:** G2 real-shot smoke (Glenn-side, B160V); S6 MP9
+  decision (Glenn's call — MP8 done 2026-11-24, see
+  `docs/parity-mp8.md`); adversarial-audit fix PRs as drafts.
+  LICENSE is a separate owner decision (no LICENSE on main).
 
 ## Historical snapshot (2026-09-14 scaffold; subsequent dated entries below)
 
@@ -152,7 +222,10 @@
   HISTORICAL ONLY: at that moment no native implementation had started;
   subsequent MP0–MP6 implementation below supersedes this line.
 - MP0 REFERENCE FREEZE 2026-09-15: tag `flutter-final` (see handoff);
-  `FLUTTER_REFERENCE_BASELINE.md` + manifest (137 files hashed) +
+  `FLUTTER_REFERENCE_BASELINE.md` + manifest (137 files hashed
+  at the freeze; the manifest at main `e5f25db` lists 327 files,
+  1,712,037 bytes — the reference was NOT frozen in practice, see
+  the 2026-12-04 record above) +
   `tools/verify_reference.py` (self-check green). Reference code frozen.
 - MP1 NATIVE FOUNDATION 2026-09-15: `native/` (vision-core + android +
   app) builds green on frozen toolchain (AGP 9.1.0, Gradle 9.3.1, JBR 25):
@@ -261,7 +334,8 @@
 - 4C: v1 GIF (ADR-008) + v2 MP4 via `ffmpeg_kit_flutter_new 5.0.0` (ADR-009/011)
   with optional user-supplied music.
 - Gates: `dart analyze` (rename_core) No issues found!; `flutter analyze` No issues
-  found!; `dart test` 29/29; `flutter test` 64/64 (3 erase + 3 slideshow + 2 DCIM);
+  found!; `dart test` 29/29; `flutter test` 64/64 (5 erase + 3 slideshow + 2 DCIM — erase
+  grew 3 → 5 after the 2026-11-24 session; total still 64/64 at main `e5f25db`);
   `flutter test integration_test -d 7040016025040287` 9/9 PASS (B160V); native
   Robolectric green. Evidence collected before the end-of-session cache purge.
 
@@ -287,7 +361,13 @@
   kotlin/com/visionengine/MainActivity.kt` + new Manip screen tab in
   `app/lib/main.dart`. Pixel ops via new `image` dep (4.13.1 in pubspec).
 - Gates this session: `dart test` rename_core 29/29; `flutter analyze`
-  "No issues found!"; `flutter test` 60/60 (incl. 3 erase + 3 slideshow tests); native
+  "No issues found!"; `flutter test` 60/60 (incl. 3 erase + 3 slideshow tests) —
+  end-of-session figure for 2026-11-24, before the 2 DCIM tests + 2 more erase
+  tests landed (current figure 64/64 at main `e5f25db`); native
   `:vision-android:testDebugUnitTest` BUILD SUCCESSFUL; `tools/parity_probe.py`
-  GREEN. `tools/verify_reference.py`: pre-existing BROKEN (22 files) from
-  S5/S6 evolution; the new Phase 3 files join the frozen-manifest mismatch.
+  GREEN. `tools/verify_reference.py`: pre-existing BROKEN (22 files, as of the
+  2026-11-24 session) from S5/S6 evolution; the new Phase 3 files join the
+  frozen-manifest mismatch. NOTE 2026-12-04 (main `e5f25db`): the manifest was
+  refreshed at `e5f25db` yet the gate still exits 1 — 101 files differ, all
+  CRLF-explained; gate mechanics repaired by merged PR #12 (2026-12-04,
+  `9aeb036`) + Glenn's freeze decision (open).

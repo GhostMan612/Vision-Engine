@@ -8,7 +8,7 @@ MP4 export leg (photos -> MP4) via `ffmpeg_kit_flutter`.
 ## Decision (2026-11-24)
 - v2: `SlideshowService.buildMp4` — writes picked photos as JPEGs to
   app-private temp, then runs an ffmpeg_kit_flutter session
-  (`-framerate <d> -i %04d.jpg -c:v libx264 -pix_fmt yuv420p <out>.mp4`)
+  (`-framerate <d> -i f%03d.jpg -c:v libx264 -pix_fmt yuv420p <out>.mp4`)
   and verifies via the returned session (`getReturnCode`).
 - Output default: `<first>_slideshow.mp4` beside the source.
 - License: GPL-3.0-or-later noted in pubspec `metadata` (Flutter may
@@ -19,4 +19,4 @@ MP4 export leg (photos -> MP4) via `ffmpeg_kit_flutter`.
 - APK grows by ABI: needs operator sign-off (fresh ADR) — accepted here per "proceed to complete all unimplemented code work".
 
 ## Consequences
-Flutter apps choosing vision_engine now carry ffmpeg_kit_flutter; MP3/music input still not accepted.
+Flutter apps choosing vision_engine now carry ffmpeg_kit_flutter; MP3/music input IS accepted (user-supplied audio only, ADR-009 extension 2026-11-27 — the earlier "MP3/music input still not accepted" line was wrong and is corrected here, 2026-12-04).

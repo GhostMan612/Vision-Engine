@@ -2,9 +2,10 @@
 
 > Status: SPEC + IMPLEMENTATION RECORD. Drafted 2026-11-15 against
 > main `d103ef6` (PR #1 Python fixes + PR #2 CI fixes merged).
-> Slices S1–S4 are implemented on main `9c3a2aa` (PRs #4–#9, merged
-> 2026-11-16–17); S5 is built as draft PR #10 (host gate + device
-> evidence pending), S6 after. The spec text below is
+> Slices S1–S5 are implemented on main `e5f25db` (PRs #4–#10, merged
+> 2026-11-16–19); S6 MP8 done 2026-11-24 (`docs/parity-mp8.md`,
+> 17/17 instrumented green on B160V), MP9 open (Glenn's decision).
+> The spec text below is
 > preserved; implemented slices are recorded in §1–§2 and §5, and
 > each slice file carries its own implementation record.
 >
@@ -43,9 +44,9 @@
 
 | Layer | State |
 |---|---|
-| Python canonical scripts | `rename_camera_prefixes.py` + `rename_min.py`; PR #1 (merged `5f78388`) fixed chain renames, honest manifests, symlink skip, exit codes; PR #8 (merged `18c45c6`) added exclusive manifest creation, manifest alias guard, dependency-aware undo; 30 tests green (18 + 12 safety). Python is stdlib-only, frozen as the canonical truth the Dart port is golden-tested against. There is NO Chaquopy / Python-in-Android in this repo. |
-| Flutter `app/` + `packages/` | Frozen at tag `flutter-final` (`aae04f9`). Rename UI works only in its own app-private `vision_demo/` folder; the Probe tab is the only real-folder touch (D2-validated SAF-pick + raw rename on Moto G). Metadata/thumbnail/pipeline code is real and tested but has no UI. |
-| Native Kotlin MP0–MP9 | Metadata + thumbnail pipeline library (55 core + 51 android JVM tests; MP4/MP5 device 6/6 each on B160V). MP6 device run DONE 2026-11-17 — 13/13 PASS on BLU B160V, Android 14 (hardware substitution for the Moto G; no Moto G coverage claimed). Native rename (PR #4), folder picker + grants (PR #5), and Renamer screen (PR #6 + PR #7 fix) are all merged on main `9c3a2aa`. Viewer (S5) built as PR #10 and merged 2026-11-24 (host gate + device evidence now allowed). |
+| Python canonical scripts | `rename_camera_prefixes.py` + `rename_min.py`; PR #1 (merged `5f78388`) fixed chain renames, honest manifests, symlink skip, exit codes; PR #8 (merged `18c45c6`) added exclusive manifest creation, manifest alias guard, dependency-aware undo; PR #11 (merged `7aed380`) fixed dangling-symlink destinations + recursive false collisions; 32 tests green (18 + 14 safety, at main `7aed380`). Python is stdlib-only, frozen as the canonical truth the Dart port is golden-tested against. There is NO Chaquopy / Python-in-Android in this repo. |
+| Flutter `app/` + `packages/` | Frozen at tag `flutter-final` (`aae04f9`) — **as recorded at the MP0 freeze; NOT frozen in practice** (see the note in `blueprints/decisions/ADR-005-native-android-platform.md`, 2026-12-04): Phase 3/4/5 shipped major Flutter work on main after the freeze (Manip/EXIF, erase, slideshow/DCIM). Whether to re-freeze honestly or retire the freeze is an OPEN DECISION for Glenn. Rename UI works only in its own app-private `vision_demo/` folder; the Probe tab is the only real-folder touch (D2-validated SAF-pick + raw rename on Moto G). Metadata/thumbnail/pipeline code is real and tested but has no UI. |
+| Native Kotlin MP0–MP9 | Metadata + thumbnail pipeline library (104 core + 85 android JVM tests, 71 vision-app unit; MP4/MP5 device 6/6 each on Moto G, agent-run 2026-09-15). MP6 device run DONE 2026-11-17 — 13/13 PASS on BLU B160V, Android 14 (hardware substitution for the Moto G; no Moto G coverage claimed). Native rename (PR #4), folder picker + grants (PR #5), and Renamer screen (PR #6 + PR #7 fix) are all merged on main `e5f25db`. Viewer (S5) built as PR #10 and merged 2026-11-19 (host gate + instrumented device evidence green in MP8; real-shot smoke still open). |
 | CI | PR #2 (merged `d103ef6`): `python-app.yml` runs `py_compile` + `pytest -q tests/` on Python 3.14; `python-publish.yml` deleted (no package to publish). No native Gradle CI exists — the only workflow is `python-app.yml`; host Gradle gates run on Glenn's laptop. |
 
 ## 2. The slices, in order (each is its own file here)
@@ -55,8 +56,8 @@
 | S1 | `S1-MP6-DEVICE-RERUN.md` | Re-run the authored MP6 instrumented device suite (13 tests) on Glenn's Moto G + laptop. Glenn-side; no code. **Done 2026-11-17: 13/13 PASS on BLU B160V (Moto G → B160V substitution); ACCEPTED for the tested BLU B160V scope.** | None (needs laptop + phone together) |
 | S2 | `S2-NATIVE-RENAME-PORT.md` | Port `stripLeadingPrefix` + `buildPlan` + manifest codec + reverse-order undo into pure-JVM `vision-core`, replaying the 6 Dart goldens byte-identical. Post-PR #1 Python semantics. **Done: PR #4, merged 2026-11-16 (`4ef05e7`).** | None (pure JVM, no device) |
 | S3 | `S3-SAF-PICKER-GRANTS.md` | System folder picker + persisted URI grants (DataStore), re-request flow, top-level-only enumeration via existing `SafDiscovery`. **Done: PR #5, merged 2026-11-16 (`2223beb`). Revoke-then-re-pick NOT verified — open item.** | — (S2 not required, but S4 needs both) |
-| S4 | `S4-RENAMER-SCREEN.md` | Compose Renamer screen on a real folder: preview → execute → honest manifest → undo, staged smoke (app files, then real-media files in `Pictures/VE_TEST_S4C`; the specified copied-DCIM run is now allowed (FULL ALLOW, 2026-11-24); live DCIM permitted where tasked). **Done: PR #6, merged 2026-11-17 (`5ea6c2c`), + PR #7 fix, merged 2026-11-17 (`b0d2b36`); S4B/S4C green on B160V. Stage (b) copied-DCIM requirement UNVERIFIED. Stage (c) live DCIM NOT run.** | S1, S2, S3 all green |
-| S5 | `S5-MP7-VIEWER.md` | MP7 Viewer: Compose grid → detail, corrected dims, `—` for unknown, provenance chips, GPS strip button disabled (Phase 3). Closes G2 with the real-shot smoke. **Built: draft PR #10 (branch `feat/mp7-native-viewer`, base main `9c3a2aa`), 2026-11-17; host gate + device evidence PENDING; G2 stays OPEN.** | S1 green (pipeline device-proved) |
+| S4 | `S4-RENAMER-SCREEN.md` | Compose Renamer screen on a real folder: preview → execute → honest manifest → undo, staged smoke (app files, then real-media files in `Pictures/VE_TEST_S4C`; the specified copied-DCIM run is now allowed (FULL ALLOW, 2026-11-24); stage (c) live DCIM NOT run — requires stages (a) and (b) green plus Glenn's explicit go-ahead, S4 §8). **Done: PR #6, merged 2026-11-17 (`5ea6c2c`), + PR #7 fix, merged 2026-11-17 (`b0d2b36`); S4B/S4C green on B160V. Stage (b) copied-DCIM requirement UNVERIFIED. Stage (c) live DCIM NOT run.** | S1, S2, S3 all green |
+| S5 | `S5-MP7-VIEWER.md` | MP7 Viewer: Compose grid → detail, corrected dims, `—` for unknown, provenance chips, GPS strip button disabled (Phase 3). Closes G2 with the real-shot smoke. **Done: PR #10, merged 2026-11-19 (head `03a2366`, squash-merge head via `f14082a`); host gate green; instrumented Viewer suite 4/4 GREEN in MP8 (`docs/parity-mp8.md`, 2026-11-24, B160V). G2's only remaining item is the real-shot smoke (Glenn-side, B160V).** | S1 green (pipeline device-proved) |
 | S6 | `S6-MP8-MP9-PARITY-RETIREMENT.md` | MP8 side-by-side reference-vs-native parity on hardware + G2 sign-off; MP9 Flutter retirement criteria + atomic removal, Glenn's call at the gate. **After S5.** | S1–S5 done |
 
 `RECOMMENDATIONS.md` consolidates the cross-slice recommendations
@@ -119,7 +120,7 @@ superseded by the entries below (2026-11-17).
 | D8 | MP6 run timing + stale Gradle path in the runbook + flake policy + state-update vehicle. | S1 Q1–Q5 | **Partially decided:** the run happened 2026-11-17 on BLU B160V; the state update landed as its own docs PR. Flake policy and the stale runbook Gradle path still OPEN. |
 | D9 | Native rename port details: sealed result type vs nullable+sentinel; `parity_probe.py` three-way; package layout; astral-plane sort pinning; chain-ordering home. | S2 Q2–Q6 | **Partially decided (PR #4):** package layout `vision-core/rename/`; astral-plane sort pinned by test; chain ordering in `ExecutionOrder.kt` (port of Python `_execution_order`); nullable + `""` sentinel. The `parity_probe.py` three-way (Dart regression) still OPEN — PR #8 added a chain-execution assertion but not the three-way comparison. |
 | D10 | Saved folders: one slot or a growable list? Picker initial location? Launch health-check cost? Lost-grant expiry? | S3 Q3–Q6 | **Decided (PR #5):** growable list; picker opens near Pictures via `EXTRA_INITIAL_URI` (silent fallback); lookup-only launch health check, live re-check on folder-open; lost-grant entry kept until forgotten/re-picked. |
-| D11 | Viewer: GPS "Strip…" button form; K5 HEIF/DNG fallback; Coil revisit; detail full-res decode; page size; video beyond a still frame. | S5 Q1–Q6 | **Q1/Q2/Q3/Q4/Q5 decided 2026-11-17 (PR #10):** disabled "Strip GPS — Phase 3" button; K5 honest `—`; Coil NOT adopted; detail reuses the cached 256px thumb; page size 50. **Q6 still OPEN.** |
+| D11 | Viewer: GPS "Strip…" button form; K5 HEIF/DNG fallback; Coil revisit; detail full-res decode; page size; video beyond a still frame. | S5 Q1–Q6 | **Q1/Q2/Q3/Q4/Q5 decided 2026-11-17 (Glenn's brief); implemented in PR #10, merged 19 Nov 2026:** disabled "Strip GPS — Phase 3" button; K5 honest `—`; Coil NOT adopted; detail reuses the cached 256px thumb; page size 50. **Q6 still OPEN.** |
 | D12 | MP9 archive-tag name (`flutter-final` is taken by the MP0 freeze tag); post-removal `verify_reference.py` story; parity report location; second OEM device; keep Flutter building during migration; Viewer comparison method. | S6 Q1–Q6 | **Open** — S6 not started. |
 
 ## 6. Known findings recorded by this spec (not fixes — fixes are later PRs)
@@ -162,7 +163,7 @@ superseded by the entries below (2026-11-17).
   `docs/device-validation-mp6.md`, `docs/device-probe-moto-g.md`,
   `docs/android-metadata-matrix.md`.
 - Code as of main `d103ef6`: `rename_camera_prefixes.py` (467
-  lines, post-PR #1), `packages/rename_core/`,
+  lines, post-PR #1 — 516 lines at main `7aed380` after PR #11), `packages/rename_core/`,
   `packages/metadata_core/`, `packages/media_library/`,
   `native/vision-core/`, `native/vision-android/`,
   `native/vision-app/`, `tools/parity_probe.py`,

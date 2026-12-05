@@ -5,17 +5,20 @@
 > user media. Estimated 10–15 minutes including first compile.
 
 ## Prereqs
-Moto G 2025 on USB (USB debugging accepted — same setup as the D2 run).
+BLU B160V on USB (USB debugging accepted — hardware substitution
+for the Moto G 2025, 2026-11-17; serial `7040016025040287`).
 
 ## Run (ONE command, from `C:\vision engine\app`)
 ```powershell
-flutter test integration_test
+flutter test integration_test -d 7040016025040287
 ```
 This compiles a test binary, installs the debug app, stages three
-synthetic fixtures (hand-built 305B EXIF JPEG, 454B EXIF-less PNG,
+synthetic fixtures (hand-built 324B EXIF JPEG, 454B EXIF-less PNG,
 150B trak-less MP4 — see `tools/make_fixtures.py`) into app-private temp,
 and exercises the real Kotlin bridge: full-EXIF assertions, unknown-field
 assertions, missing-file, corrupt-file, and minimal-container shape.
+**Correction 2026-12-04:** the fixture is 324B, not 305B (verified
+on disk at `native/vision-android/src/androidTest/assets/fixtures/ve_exif.jpg`).
 
 ## Paste back into chat
 1. The full terminal output (or at minimum the final `All tests passed!`

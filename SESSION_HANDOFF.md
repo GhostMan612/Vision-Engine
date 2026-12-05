@@ -14,13 +14,28 @@
 | 5 | `blueprints/VISION_ENGINE_MASTER_BLUEPRINT.md` | Frozen product spec (v1.0 target) | before novel features |
 | 6 | `blueprints/ARCHITECTURE.md` | Engine/adapters split, storage flow, metadata flow | structural changes |
 | 7 | `app/lib/features/manip/manip_screen.dart` (new) | EXIF ops UI + `*_edit` policy + re-read | structural changes |
-| 7 | `blueprints/blueprint-sections/BP-*.md` | Executable task slices per phase | task work |
+| 8 | `blueprints/blueprint-sections/BP-*.md` | Executable task slices per phase | task work |
 | — | `rename_camera_prefixes.py`, `rename_min.py` | **Executable truth** for rename semantics — prose never overrides | any rename-semantics question |
 
 Conflict law: RULES.md > other docs; executable files (`*.py`, `pubspec.yaml`, `build.gradle`) > prose.
 
-> ## Where we are (2026-11-27, ALL deferred code work implemented; device gate in flight)
+> ## Where we are (2026-12-04, main `e5f25db` — last verified 2026-12-04)
 
+- **S5 MP7 Viewer MERGED 2026-11-19 (PR #10, head `03a2366` —
+  squash-merge head, on main via `f14082a`; NOT a merge commit):**
+  host Gradle gate green; instrumented Viewer suite 4/4 GREEN in
+  MP8 (`docs/parity-mp8.md`, 2026-11-24, B160V). G2's only
+  remaining item is the real-shot read-only smoke (Glenn-side,
+  B160V).
+- **MP8 parity DONE 2026-11-24:** native instrumented suites
+  17/17 green on B160V + Flutter 2C 1/1 green; airplane-mode
+  flow done. MP9 is an OPEN DECISION for Glenn.
+- **PR #11 Python rename safety MERGED (head `7aed380`):**
+  dangling-symlink destinations are collisions + recursive
+  staying files tracked by full path; suite 30 → 32 passed.
+- **Adversarial deep-audit DONE 2026-12-04:** verdict NOT
+  RECONCILED — 8 BLOCKERs; fix PRs are built as drafts, one
+  track at a time (this PR is the docs-reconciliation track).
 - **Phase 4 complete (ADR-006..011):** 4A cloud (ADR-007) + on-device TFLite
   segmenter (ADR-010, 244 KB model, `MaskFn` seam, `_edit.png`, source-byte
   proof, engine toggle); 4B honest resize shipped in Phase 3; 4C GIF (ADR-008),
@@ -35,15 +50,21 @@ Conflict law: RULES.md > other docs; executable files (`*.py`, `pubspec.yaml`, `
   so the deterministic local mask fallback is used (ADR-010).
 - **Build blockers closed (ADR-011):** unresolvable ffmpeg artifact, retired v1
   embedding, Java/Kotlin JVM-target skew — Maven mirror + fork + JVM 17.
-- **`tools/verify_reference.py`:** baseline manifest to be refreshed from
-  `git ls-files` via new `tools/make_reference_manifest.py` before final commit.
+- **`tools/verify_reference.py`:** the baseline manifest WAS refreshed
+  at `e5f25db` (tag `flutter-final-v2` named in the manifest, 327 files),
+  yet the gate still exits 1 — 101 files differ, all CRLF-explained.
+  The `flutter-final-v2` tag itself was never created. Repair is PR #12
+  (line-ending normalization) + Glenn's re-freeze-vs-retire decision
+  (open).
 
 - **Phase 3 implemented** (2026-11-24): rename templates v1
   (`buildTemplates` in rename_core + additive `nameMapper` in `buildPlan`),
   native EXIF ops (`ExifOps.kt` in vision-android, Robolectric green),
   Flutter Manip screen + pixel ops + `vision_engine/exif_ops` channel
-  (analyze + 54 tests green).
- — DEVICE RUN BLOCKED, STOPPED)
+  (analyze + 54 tests green at the session; current figure 64/64 at
+  main `e5f25db`).
+
+## Historical — 2026-09-15 MP6 device-blocked note (superseded 2026-11-17)
 
 - **MP6 implemented:** `MediaPipeline` (sequential loadPage with sort
   positions + thumbnailFor over MP4/MP5 layers; URI-less degradation;
@@ -59,6 +80,10 @@ Conflict law: RULES.md > other docs; executable files (`*.py`, `pubspec.yaml`, `
   app assemble green, Flutter suites green (below). NO Viewer, NO MP7.
 - **Next:** device reappears → run device suite → MP7 authorization or
   redirect.
+- **Superseded 2026-11-17:** the MP6 device run is done — 13/13 PASS on
+  BLU B160V (hardware substitution for the Moto G); MP7 merged
+  2026-11-19 (PR #10); MP8 done 2026-11-24. The block above is kept
+  for the historical record only.
 
 ## Where we were (2026-09-15, MP5 device GREEN + 2C device CLOSED — STOPPED)
 
@@ -356,6 +381,13 @@ Conflict law: RULES.md > other docs; executable files (`*.py`, `pubspec.yaml`, `
   `FilePicker.getDirectoryPath`, no `.platform`), permission_handler +
   path_provider + shared_preferences via `flutter pub add`.
 
+## Historical — pre-November tail (2026-09-15, superseded)
+
+> The sections below ("What shipped this session" through "Open
+> decisions") are the 2026-09-15 tail, preserved verbatim except
+> for the dated corrections marked inline. They do not describe
+> the current state — see "Where we are" at the top of this file.
+
 ## What shipped this session (delta)
 
 - `packages/rename_core` v0.1.0: `stripLeadingPrefix` + `buildPlan`
@@ -380,7 +412,14 @@ Conflict law: RULES.md > other docs; executable files (`*.py`, `pubspec.yaml`, `
 
 1. **Operator:** authorize 2C (candidate scope above) or redirect. No code
    until authorized — change control holds.
+   **Correction 2026-12-04:** 2C was authorized and CLOSED 2026-09-15
+   (Flutter pipeline device suite 6/6 PASS on Moto G). This item is
+   done; the remaining open item is G2's real-shot smoke (Glenn-side,
+   B160V) — see "Where we are" above.
 2. D3/D4 stay deferred (no ffmpeg/tflite until G1–G3 + promotion ADR).
+   **Correction 2026-12-04:** D3/D4 SHIPPED — ffmpeg via ADR-009/011
+   (MP4 slideshow, 2026-11-24/27) and TFLite via ADR-010 (on-device
+   eraser, 2026-11-27). No longer deferred.
 3. Git discipline stands: explicit paths, gates-only messages, no force-push.
 
 ## Open decisions (deferred, do NOT implement yet)
@@ -389,7 +428,9 @@ Conflict law: RULES.md > other docs; executable files (`*.py`, `pubspec.yaml`, `
 - D2: CLOSED/PASS 2026-09-15 — raw rename via user-picked folder is the
   validated path; MediaStore adapter deferred (not justified by evidence).
 - D3: `ffmpeg_kit_flutter` inclusion — ONLY for BP-04 slideshow/concat; never for tag writes (tagger law). Needs ADR + size-budget sign-off (~40MB/ABI).
+  **Correction 2026-12-04:** SHIPPED via ADR-009/011 (`ffmpeg_kit_flutter_new 5.0.0`, MP4 slideshow, 2026-11-24/27).
 - D4: On-device bg-erase engine (TFLite U²-Net vs وا cloud) — deferred to BP-04; no dep until Phases 1–3 pass.
+  **Correction 2026-12-04:** SHIPPED via ADR-007 (cloud fallback) + ADR-010 (on-device TFLite segmenter, 2026-11-24/27).
 - D5: DONE 2026-09-15 — repo initialized, 81 files committed by explicit
   path (`fc4317f`), GitHub README merged (`28d7205`), pushed to
   `https://github.com/GhostMan612/Vision-Engine` (`main` tracks

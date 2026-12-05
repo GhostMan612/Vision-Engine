@@ -3,11 +3,13 @@
 > Human- or agent-run. FULL ALLOW (2026-11-24). App-private temp + bundled synthetic
 > fixtures. Never points at DCIM, never renames, never writes user media.
 
-## Run (ONE command, from `C:\vision engine\native`, Moto G attached)
+## Run (ONE command, from `native/`, BLU B160V attached — serial `7040016025040287`)
 ```powershell
 $env:JAVA_HOME = "C:\android\Android Studio\jbr"
 $env:ANDROID_HOME = "C:\android\sdk"
-& "C:\Users\612co\.gradle\wrapper\dists\gradle-9.3.1-all\9ot9r568e8zfvvd4mn8rbu1j0\gradle-9.3.1\bin\gradle.bat" :vision-android:connectedDebugAndroidTest --console=plain
+$env:ANDROID_SERIAL = "7040016025040287"
+cd native
+.\gradlew.bat :vision-android:connectedDebugAndroidTest --console=plain
 ```
 This runs BOTH instrumented suites: `ExtractorDeviceTest` (6 tests —
 exact EXIF incl. decimal exposure + GPS, PNG unknowns, missing/corrupt

@@ -3,6 +3,15 @@
 > Status: STUDY for operator review. Decides NOTHING by itself. The decision
 > it informs must precede 2D (Viewer UI) — building the Viewer in the wrong
 > stack then rewriting it is the maximum-waste path. Date: 2026-09-15.
+>
+> **Update 2026-12-04 (main `e5f25db`):** the decision this study
+> informed is made and executed — GQ8=NO was answered (Android-only
+> forever), 2C went green 2026-09-15 (6/6 on Moto G), the migration
+> was executed (MP0–MP8 done; MP7 Viewer merged 2026-11-19, PR #10),
+> and the Viewer (2D-native) is built and merged. The "only after
+> the 2C device gate goes green" / "do not authorize 2D until the
+> platform is locked" lines below are the 2026-09-15 record of the
+> then-open gates, not live blocks.
 
 ## 0. Verdict up front
 

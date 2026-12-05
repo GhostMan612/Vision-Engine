@@ -84,11 +84,18 @@ platform-truth leg before MP7 (Viewer) builds on it.
 
 ### 3.2 The runbook (already written — this spec does not rewrite it)
 
+> As-run note 2026-12-04: the run actually used the fresh worktree
+> `C:\Users\612co\vision-engine-main-20261117\native` (head
+> `18c45c6`) on the BLU B160V, not `C:\vision engine\native` on the
+> Moto G — see §13. The runbook text below is the as-planned record.
+
 - **REPO EVIDENCE:** `docs/device-validation-mp6.md` is the runbook.
   It is READ-ONLY, app-private temp + bundled synthetic fixtures,
   "Never points at DCIM, never renames, never writes user media."
 - **FACT:** The one command, run from `C:\vision engine\native` with
-  the Moto G attached (PowerShell, quoted verbatim from the runbook):
+  the Moto G attached (PowerShell, quoted verbatim from the runbook)
+  — as-planned; as-run 2026-11-17 on the BLU B160V from the fresh
+  worktree (see the note at the top of §3.2 and §13):
 
 ```powershell
 $env:JAVA_HOME = "C:\android\Android Studio\jbr"
@@ -139,6 +146,11 @@ Gradle file as part of this slice.
 
 ## 5. Step-by-step work (Glenn-side, laptop + Moto G)
 
+> As-planned (draft time). As-run 2026-11-17: BLU B160V hardware
+> substitution, fresh worktree
+> `C:\Users\612co\vision-engine-main-20261117\native` (head
+> `18c45c6`) — see §13. The steps below are the plan, not the run.
+
 ### 5.1 Preconditions
 
 - [ ] Moto G (2025) powered on, unlocked, USB debugging enabled
@@ -167,6 +179,9 @@ adb devices
       tells nothing.
 
 ### 5.3 The run
+
+> As-planned. As-run 2026-11-17: from
+> `C:\Users\612co\vision-engine-main-20261117\native` (see §13).
 
 - [ ] From `C:\vision engine\native`, run the one command in §3.2
       exactly (with the §3.2 path caveat applied if needed).
@@ -254,9 +269,10 @@ at the time)". Each step is cheap, reversible, and Glenn-side.
       explicitly documented B160V substitution, not a claim of
       Moto G testing.
 - [x] The §3.2 command ran to completion from
-      `C:\vision engine\native` (not cancelled). **2026-11-17:** run
+      `C:\Users\612co\vision-engine-main-20261117\native` (not cancelled). **2026-11-17:** run
       completed in 1m 32s per the operator report (exact command
-      line not pasted).
+      line not pasted). (Corrected 2026-12-04: the as-run location
+      was the fresh worktree at `18c45c6`, not `C:\vision engine\native` — see §13.)
 - [x] Terminal output shows `BUILD SUCCESSFUL` and all 13 tests ran:
       `ExtractorDeviceTest` 6, `ThumbsDeviceTest` 6,
       `PipelineDeviceTest` 1. **2026-11-17:** per the operator

@@ -184,6 +184,9 @@ folder's top level through the code that already exists for it.
 
 ## 5. Step-by-step work
 
+> As-planned (draft time, main `d103ef6`). Where the as-built
+> differs, the §11 implementation record governs.
+
 1. **Grant store (DataStore Preferences).** New file(s) in
    `vision-android` (RECOMMENDATION: android module owns it — it is
    the storage/SAF layer per migration blueprint §3; the app module
@@ -335,10 +338,11 @@ folder's top level through the code that already exists for it.
 
 ## 7. Gates
 
-- Host: `./gradlew :vision-android:testDebugUnitTest
+- Host: `cd native && ./gradlew :vision-android:testDebugUnitTest
   :vision-app:testDebugUnitTest` — all green, including the 17
   existing `DiscoveryTest` tests (no test deleted or weakened).
-- Host: Android Lint on `:vision-app` (`./gradlew :vision-app:lintDebug`)
+  (No `gradlew` at the repo root — the wrapper lives in `native/`.)
+- Host: Android Lint on `:vision-app` (`cd native && ./gradlew :vision-app:lintDebug`)
   — no new warnings introduced by this slice.
 - Host: manifest permission diff — `git diff` on
   `native/vision-app/src/main/AndroidManifest.xml` (and the

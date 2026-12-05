@@ -13,9 +13,10 @@
 - [x] Pure-rename byte-proof: SHA-256 identical before/after (probe + app flow test).
 
 ## G2 — Viewer honesty (Phase 2)
-- [ ] Synthetic EXIF + video fixtures render with correct orientation-corrected dims, `—` for missing, provenance chips accurate.
-- [ ] No invented values (grep: no silent mtime-as-EXIF substitution).
-- [ ] Analyzer zero + host tests green. Moto G smoke pasted by human (real shots, files never committed).
+- [x] Synthetic EXIF + video fixtures render with correct orientation-corrected dims, `—` for missing, provenance chips accurate. — met by MP7 (PR #10, merged 2026-11-19) + MP8 instrumented 4/4 green (`docs/parity-mp8.md`, 2026-11-24, B160V).
+- [x] No invented values (grep: no silent mtime-as-EXIF substitution). — met by MP7 (same evidence as above).
+- [x] Analyzer zero + host tests green. — met by MP7 (host Gradle gate GREEN on the merge head `03a2366`).
+- [ ] Real-shot smoke on the B160V pasted by the operator (real shots, files never committed) — G2's only remaining item. (The "Moto G smoke" wording this box used to carry is superseded by the B160V hardware substitution.)
 
 ## G3 — Lossless edits (Phase 3)
 - [x] Each op (date-shift, GPS-strip, orient-fix, crop, resize/compress) shows plan→preview→execute→re-read with mismatch warnings.
@@ -41,6 +42,17 @@
 >   pick, dry-run, FNV-1a byte proof, manifest, undo) with a device suite
 >   authored; pure-rename byte-proof green on both legs.
 
+## 2026-12-04 note (main `e5f25db`) — G2 status correction
+
+- The 2026-11-17 note below ("no instrumented Viewer device
+  evidence") is superseded: PR #10 merged 2026-11-19 (head
+  `03a2366`), host gate green, and the instrumented Viewer
+  suite is 4/4 GREEN in MP8 (`docs/parity-mp8.md`, 2026-11-24,
+  B160V). The G2 boxes above are ticked accordingly; the only
+  open G2 item is the real-shot smoke (Glenn-side, B160V).
+- MP8 done 2026-11-24 (native instrumented 17/17 + Flutter 2C
+  1/1 on the B160V); MP9 is an OPEN DECISION for Glenn.
+
 ## 2026-11-17 note (main `9c3a2aa`) — no checkpoint flips
 
 - S1's platform-truth leg is done: the MP6 device suite ran 13/13
@@ -50,7 +62,9 @@
 - G2 stays open: the Viewer (S5) is built as draft PR #10
   (`feat/mp7-native-viewer`, base main `9c3a2aa`) but the host
   Gradle gate has not run yet and there is no instrumented Viewer
-  device evidence or real-shot smoke yet. G2 flips only when the
+  device evidence or real-shot smoke yet. (At the time — merged
+  2026-11-19, host gate green, instrumented 4/4 green in MP8; see
+  the 2026-12-04 note above.) G2 flips only when the
   instrumented Viewer tests + the real-shot smoke pass (FULL ALLOW, 2026-11-24).
   (runbook: `blueprints/standalone-v1/S5-DEVICE-RUNBOOK.md`).
 - G5: DCIM round-trip proven on the host-Python leg and implemented in the
