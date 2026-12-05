@@ -674,33 +674,13 @@
     },
     {
       "path": "docs/handbooks/README.md",
-      "bytes": 3691,
-      "sha256": "07ad48bf11d9560e16cb747611ca4c25caeb1f8821f82fef69a6a56b7dfeb1f2"
+      "bytes": 4158,
+      "sha256": "37cc8d5e40f57e156b03a506d58a02ad150b2de0a682208f0d77b37b06361319"
     },
     {
-      "path": "docs/handbooks/kotlin_android_architecture_room_hilt_work_pack2_19_app4.pdf",
-      "bytes": 250393,
-      "sha256": "1526eda1ebc3ec3f112824670c3c34a2a2ce7c9ad3a830d6776f02bc2516d5b1"
-    },
-    {
-      "path": "docs/handbooks/kotlin_android_core_coroutines_flow_pack1_17_rlht.pdf",
-      "bytes": 316714,
-      "sha256": "003a791887262def01ceffe45737e67d45c535b4970a8294dd717606c06ccaf7"
-    },
-    {
-      "path": "docs/handbooks/kotlin_android_gradle_ndk_16kb_adb_pack3_14_1nsz.pdf",
-      "bytes": 262398,
-      "sha256": "916c97c5d49959f0ba2ffc47073211b7861dfb210c59f0833f76a45aff106f47"
-    },
-    {
-      "path": "docs/handbooks/kotlin_android_master_handbook_all_4_packs_15_rr9k.pdf",
-      "bytes": 899718,
-      "sha256": "07958e3d4db0e3b084b0642557e68bff08bbb79de179191a51b6246c19facf18"
-    },
-    {
-      "path": "docs/handbooks/kotlin_android_visual_gallery_prompt_builder_pack4_18_e19h.pdf",
-      "bytes": 272133,
-      "sha256": "c7e8daacca6423c162601513070798b962383df91068f72553b9e57eb8bef3fd"
+      "path": "docs/handbooks/kotlin_android_complete_10_pack_masterbook_6_b7lf.pdf",
+      "bytes": 1934456,
+      "sha256": "0bca9287deca611ec0c14f0fae121ab68347a91e770571cca6d07cae14c9476d"
     },
     {
       "path": "docs/handbooks/mcp_servers_agent_orchestration_complete_masterbook_8_vmad.pdf",
@@ -1694,7 +1674,7 @@
     }
   ],
   "counts": {
-    "files": 338,
-    "bytes": 8855278
+    "files": 334,
+    "bytes": 8788845
   }
 }
