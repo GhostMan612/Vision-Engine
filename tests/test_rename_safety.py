@@ -215,6 +215,40 @@ def test_recursive_symlinked_directory_is_never_descended(tmp_path: Path) -> Non
     assert not (outside / "escape.jpg").exists()
 
 
+def test_undo_from_manifest_refuses_rows_outside_the_target_directory(tmp_path: Path) -> None:
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    seed(outside, {"b.jpg": b"outside"})
+    target = tmp_path / "target"
+    target.mkdir()
+    seed(target, {"a.jpg": b"inside"})
+    manifest = tmp_path / "escape.csv"
+    with manifest.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=renamer.MANIFEST_FIELDNAMES)
+        writer.writeheader()
+        writer.writerow({
+            "original_name": "IMG_a.jpg",
+            "new_name": "a.jpg",
+            "original_path": str(target / "IMG_a.jpg"),
+            "new_path": str(target / "a.jpg"),
+            "status": "renamed",
+        })
+        writer.writerow({
+            "original_name": "IMG_b.jpg",
+            "new_name": "b.jpg",
+            "original_path": str(outside / "IMG_b.jpg"),
+            "new_path": str(outside / "b.jpg"),
+            "status": "renamed",
+        })
+    restored, errors = renamer.undo_from_manifest(manifest, LOGGER, dry_run=False, directory=target)
+    assert restored == 1
+    assert any("outside undo directory" in e for e in errors)
+    assert (target / "IMG_a.jpg").read_bytes() == b"inside"
+    assert not (target / "a.jpg").exists()
+    assert (outside / "b.jpg").read_bytes() == b"outside"
+    assert not (outside / "IMG_b.jpg").exists()
+
+
 def test_chain_undo_dryrun_reports_both_restorations(tmp_path: Path) -> None:
     seed(tmp_path, {"IMG_VID_a.jpg": b"first", "VID_a.jpg": b"second"})
     report = renamer.build_plan(tmp_path)
