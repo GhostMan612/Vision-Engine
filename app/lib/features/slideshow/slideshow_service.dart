@@ -86,6 +86,7 @@ class SlideshowService {
     try {
       final Directory temp =
           await Directory.systemTemp.createTemp('ve-slideshow-mp4-');
+      final String tmpPath = '$outPath.tmp';
       try {
         int frames = 0;
         for (int i = 0; i < paths.length; i++) {
@@ -111,23 +112,29 @@ class SlideshowService {
             '-framerate ${1000 ~/ durationMs} -i '
             '${temp.path}${Platform.pathSeparator}f%03d.jpg '
             '${musicPath != null && musicPath.isNotEmpty ? '-i $musicPath -shortest -c:a aac' : ''} '
-            '-c:v libx264 -pix_fmt yuv420p $outPath';
+            '-c:v libx264 -pix_fmt yuv420p $tmpPath';
         final session = await FFmpegKit.execute(command);
         final rc = await session.getReturnCode();
         final bool ok = rc != null && rc.isValueSuccess();
         final bool verified =
-            File(outPath).existsSync() && File(outPath).lengthSync() > 0;
+            File(tmpPath).existsSync() && File(tmpPath).lengthSync() > 0;
+        if (ok && verified) {
+          File(tmpPath).renameSync(outPath);
+        }
         return SlideshowReceipt(
-          changed: ok,
+          changed: ok && verified,
           verified: ok && verified,
           outPath: outPath,
           frames: frames,
-          warnings: ok
+          warnings: ok && verified
               ? const <String>[]
               : const <String>['ffmpeg session failed (see ffmpeg logs)'],
         );
       } finally {
         temp.delete(recursive: true).ignore();
+        if (File(tmpPath).existsSync()) {
+          File(tmpPath).deleteSync();
+        }
       }
     } catch (e) {
       return SlideshowReceipt(
