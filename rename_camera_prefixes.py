@@ -326,13 +326,18 @@ def write_manifest(report: RenameReport, manifest_path: Path, executed: bool = F
             })
 
 
-def undo_from_manifest(manifest_path: Path, logger: logging.Logger, dry_run: bool = True) -> Tuple[int, List[str]]:
+def undo_from_manifest(manifest_path: Path, logger: logging.Logger, dry_run: bool = True, directory: Optional[Path] = None) -> Tuple[int, List[str]]:
     """Restore original names from a manifest CSV. Returns (restored_count, errors).
 
     Rows restore in dependency order, not plain reverse manifest order: a
     row whose original name is still occupied by another pending row waits
     until that row vacates it. Plain reversal restores only 1 of 2 chain
     rows (the first hit reports the original as already existing).
+
+    When directory is given, a row is restored only if both its paths
+    resolve inside it — a manifest naming absolute paths outside the
+    undo target can never restore files there. When directory is None
+    (direct library callers), no containment check is applied.
     """
     restored = 0
     errors: List[str] = []
@@ -349,6 +354,10 @@ def undo_from_manifest(manifest_path: Path, logger: logging.Logger, dry_run: boo
             + " — refusing to undo from a malformed manifest"
         )
         return restored, errors
+    # Canonical path jail for undo: when a target directory is given,
+    # no row may restore a file outside it. A manifest is untrusted
+    # input — it may name absolute paths anywhere on disk.
+    root = directory.resolve() if directory is not None else None
     # Keyed by row index, not by new_path: two rows may legitimately share
     # a new_path (duplicate manifest rows), and keying by new_path silently
     # collapses them so one restore is lost.
@@ -373,6 +382,12 @@ def undo_from_manifest(manifest_path: Path, logger: logging.Logger, dry_run: boo
             try:
                 new_path = Path(row["new_path"])
                 orig_path = Path(row["original_path"])
+                if root is not None and (
+                    not new_path.resolve().is_relative_to(root)
+                    or not orig_path.resolve().is_relative_to(root)
+                ):
+                    errors.append(f"SKIP (outside undo directory): {row['new_name']}")
+                    continue
                 # Manifest stores absolute paths; fall back to names if paths moved.
                 src = new_path if new_path.exists() else Path(orig_path.parent) / row["new_name"]
                 if not src.exists():
@@ -469,7 +484,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             return 1
         dry = not args.execute
         logger.info(f"UNDO mode ({'DRY-RUN' if dry else 'EXECUTING'}) from: {manifest}")
-        restored, errors = undo_from_manifest(manifest, logger, dry_run=dry)
+        restored, errors = undo_from_manifest(manifest, logger, dry_run=dry, directory=target)
         logger.info(f"Undo summary: would-restore={restored}" if dry else f"Undo summary: restored={restored}")
         for e in errors:
             logger.warning(e)
