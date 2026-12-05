@@ -101,6 +101,7 @@ class RenameReport:
     skipped_is_dir: int = 0
     skipped_empty_result: int = 0
     skipped_symlink: int = 0
+    skipped_outside_jail: int = 0
     skipped_collision: List[str] = field(default_factory=list)
     renamed: int = 0
     renamed_ops: List[RenameOp] = field(default_factory=list)
@@ -169,6 +170,12 @@ def build_plan(
     else:
         entries = sorted(target_dir.iterdir(), key=lambda p: p.name)
 
+    # Canonical path jail (recursive only): a symlinked directory inside
+    # the target must never let an out-of-tree file into the plan. rglob
+    # does not descend into symlinked directories today, but that is a
+    # pathlib default, not a guarantee — enforce containment in code.
+    target_root = target_dir.resolve() if recursive else None
+
     # Track destinations to catch intra-batch collisions
     # (e.g., IMG_X.jpg and VID_X.jpg would both -> X.jpg — impossible here
     #  since timestamps differ, but we check anyway).
@@ -182,6 +189,11 @@ def build_plan(
     candidates: List[Tuple[Path, str]] = []
     for entry in entries:
         report.scanned += 1
+        if target_root is not None and not entry.resolve().is_relative_to(target_root):
+            # Entry (or a symlink component of its path) resolves outside
+            # the target directory — never plan it, whatever it is.
+            report.skipped_outside_jail += 1
+            continue
         if entry.is_symlink():
             # Symlink (to a file, a dir, or broken) — never renamed, even
             # when it points at a regular file. The docstring promises
@@ -476,6 +488,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         logger.warning(f"Skipped {report.skipped_empty_result} file(s) that would become empty names.")
     if report.skipped_symlink:
         logger.warning(f"Skipped {report.skipped_symlink} symlink(s) — symlinks are never renamed.")
+    if report.skipped_outside_jail:
+        logger.warning(f"Skipped {report.skipped_outside_jail} entr(ies) resolving outside the target directory.")
     for c in report.skipped_collision:
         logger.warning(f"COLLISION-SKIP: {c}")
 
@@ -510,7 +524,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 return 2
             logger.info(f"Manifest written: {args.manifest}")
         logger.info("DRY-RUN only — nothing was changed. Re-run with --execute to rename.")
-        blocked = bool(report.skipped_collision or report.skipped_empty_result or report.skipped_symlink)
+        blocked = bool(report.skipped_collision or report.skipped_empty_result or report.skipped_symlink or report.skipped_outside_jail)
         return 2 if blocked else 0
 
     if not report.planned:
@@ -521,7 +535,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 logger.error(f"ERROR: cannot create a new manifest without overwrite: {exc}")
                 return 2
             logger.info(f"Manifest written: {args.manifest}")
-        blocked = bool(report.skipped_collision or report.skipped_empty_result or report.skipped_symlink)
+        blocked = bool(report.skipped_collision or report.skipped_empty_result or report.skipped_symlink or report.skipped_outside_jail)
         if blocked:
             logger.info("Nothing to rename — every candidate was skipped.")
             return 2
