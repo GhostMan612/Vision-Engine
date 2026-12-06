@@ -16,3 +16,12 @@ Working notes (tuned to this repo): `~/workspace/research_notes/qa-master-handbo
 - REGRESSIONS in the book: the 24-hour flake-quarantine SLA ("fix flakes within 24 hours or quarantine") and the test-data-builders callout (`make_user(role="admin")`) were both DROPPED — carried as standing workspace rules, not in the book.
 - Unchanged: Pack 3 §4 still pins `actions/checkout@v4` / `actions/upload-artifact@v4` (SHA pins win per Glenn's decision); `--cov-fail-under=80` still printed as a hard gate (ratchet rule stands).
 - Delta track, not a full re-audit (one content change site; everything else byte-identical).
+
+## v1.2 (6 Dec 2026) — Patched (Full QA-M14/QA-M15)
+
+- Exactly ONE content change site: the Pack 9 p.1 QA-M15 callout revised — C2 FIXED. Storage path now printed (`docs/qa/device_results.json`), `timestamp_utc` + `suite_name` added, field list printed as a JSON object.
+- C4 partially restored: the 24h number is back for flakes only ("fix flakes within 24 hours or quarantine") — the standalone Quarantine Policy callout is NOT restored; D13 (keep the 24-hour quarantine SLA as a workspace rule) remains the authority for red builds generally.
+- C5 still dropped: the test-data-builders callout is not restored — D14 (test-data builders as standing practice) stands.
+- Still wrong: Pack 3 §4 still pins `actions/checkout@v4` / `actions/upload-artifact@v4` (C6); `--cov-fail-under=80` still printed as a hard gate (C7). C10 new: the book's title overstates the patch ("Full QA-M14/QA-M15" — QA-M14 is unchanged from the v1.1 callout).
+- New decisions D15–D17 (D15: adopt the v1.2 M15 field list verbatim; single accumulating file vs one-file-per-run; status enum recommended `pass | fail | flaky | quarantined`).
+- Delta track, not a full re-audit (one content change site; everything else byte-identical).
