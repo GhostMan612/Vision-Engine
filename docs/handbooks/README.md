@@ -73,3 +73,12 @@ Corrections: C2 — Pack 9's CI gate as printed violates Glenn's SHA-pin decisio
 Decisions for Glenn: D2 root LICENSE for Vision (MIT? GPL? LicenseRef-Proprietary?); D3 Pack 9 gate adoption order + SHA re-pinning (token-blocked, draft-from-here); D8 AboutLibraries 15.3.0 adoption order + toolchain bumps.
 
 Working notes (tuned to this repo): `~/workspace/research_notes/oss-licensing-compliance-sbom-master-handbook-notes.md` on Phoenix's side.
+
+### v1.1 (5 Dec 2026) — Patched
+
+- `oss_licensing_compliance_sbom_complete_masterbook_v1_1.pdf` — v1.1 Patched (12 pp A4). Exactly 4 change sites, all in Packs 6 and 9; Packs 1–5, 7, 8, 10 text-identical (all 22 decoder rows, 4 prompts, 10 Golden Rules unchanged). No new content beyond the corrections.
+- C1 FIXED: Pack 6 now correctly says JUCE/Tracktion are GPLv3, not AGPLv3 (table + callout: "GPLv3 (not AGPLv3—no SaaS network-use trigger)").
+- C2 PARTIALLY FIXED: Pack 9's CI workflow now has `on: [pull_request, push]` and all three actions as `@<40-char-commit-sha>` placeholders with "(never @v4/@v0/@master!)" warnings — but a placeholder is not a pin; real SHAs must be resolved, and `name:`, `permissions:`, step names are still missing. Still cannot be copied verbatim.
+- C5 PARTIALLY FIXED: Pack 9's hard-block tier now reads "Fails PR (exempt own GPL-3.0 on GPLv3-by-design repos)" — but only as a parenthetical, no worked allowlist/waiver-entry shape, and Pack 10's decoder row + Golden Rule 9 still read as unconditional "block GPL-*".
+- Still wrong: C3 (Trivy `severity: "HIGH,CRITICAL"` next to `scanners: "license"` retained verbatim), C17 (Pack 8 Free+Pro muddled wording), C18 ("CISA 2026" unsourced framing), C6/C19 (Pack 2 clean-room text unchanged — the Atlas #16 caution still needs attaching).
+- Decisions: D11 (lens must resolve real 40-char SHAs + add `permissions:`/`name:` before the Pack 9 gate lands; never paste the placeholders), D12 (Tagger carve-out mechanism must be designed and reconciled with Pack 10's unconditional rows). Delta track, not a full re-audit.
