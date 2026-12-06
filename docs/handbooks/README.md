@@ -61,3 +61,24 @@ Fit here: Pack 7 — the MCP-1/F2 fix shape (atomic .tmp + flush: true + rename(
 Corrections: the book invents identifiers that look Tagger-shaped but aren't in any repo — verify every identifier against the repo before pasting. Pack 4 §2 snippet is broken as printed (dev.log('...') string literal breaks across two lines — Dart syntax error, corrected in the notes). Stale flags: --trace-skia is legacy (Perfetto is the current path); --enable-impeller is a no-op (Impeller is default); flutter drive is the legacy route (modern: flutter test integration_test).
 
 Working notes (tuned to this repo): `~/workspace/research_notes/dart-flutter-master-handbook-notes.md` (357 → 1,134 lines) on Phoenix's side.
+
+## OSS Licensing, Compliance & SBOM Governance Complete 10-Pack Masterbook
+
+- `oss_licensing_compliance_sbom_complete_masterbook_0_zd9d.pdf` — OSS Licensing, Compliance & SBOM Governance Complete 10-Pack Masterbook, all 10 packs, 12 pp A4 (Pack 10 first, 3 pp, then Packs 1–9). Packs: 1 License Taxonomy; 2 Copyleft & Linking; 3 AI Model & Weight Terms; 4 Media, Fonts & Maps; 5 Android Attribution (AboutLibraries 15.3.0); 6 Polyglot Auditing; 7 SBOM Standards (CycloneDX 1.7, SPDX 3.0); 8 Dual-License & NOTICE; 9 CI License & SBOM Gates; 10 Gallery, Decoder & Index (4 blueprints, 22-row decoder, 4 agent prompts, 10 Golden Rules).
+
+Fit here: MEDIUM — Vision has NO root LICENSE file (no LICENSE, no NOTICE, zero SPDX headers, zero AboutLibraries) — Pack 1's rule ("no license = All Rights Reserved") applies to Glenn's own code here. Pack 5's native .so blind spot is live: ML Kit / CameraX AARs carry forced pins for bundled .so files that are 16 KB-aligned (android/app/build.gradle.kts:161–175) — those pins are the manual JSON entries Pack 5 wants under config/licenses.
+
+Corrections: C2 — Pack 9's CI gate as printed violates Glenn's SHA-pin decision (anchore/sbom-action@v0, trivy-action@master) AND is a fragment (starts at jobs:, no on:/name:/checkout) — do not copy verbatim; re-pin to SHAs per the Git book. C3 — scanners: "license" + severity HIGH,CRITICAL is suspect (license findings carry no severity). C4 — AboutLibraries 15.3.0 VERIFIED current (13 Oct 2026) but the book never states its floor: AGP 9 / Kotlin 2.4 / compileSdk 37. C13 — zero license/SBOM CI gates in ANY repo; Pack 9 is greenfield everywhere.
+
+Decisions for Glenn: D2 root LICENSE for Vision (MIT? GPL? LicenseRef-Proprietary?); D3 Pack 9 gate adoption order + SHA re-pinning (token-blocked, draft-from-here); D8 AboutLibraries 15.3.0 adoption order + toolchain bumps.
+
+Working notes (tuned to this repo): `~/workspace/research_notes/oss-licensing-compliance-sbom-master-handbook-notes.md` on Phoenix's side.
+
+### v1.1 (5 Dec 2026) — Patched
+
+- `oss_licensing_compliance_sbom_complete_masterbook_v1_1.pdf` — v1.1 Patched (12 pp A4). Exactly 4 change sites, all in Packs 6 and 9; Packs 1–5, 7, 8, 10 text-identical (all 22 decoder rows, 4 prompts, 10 Golden Rules unchanged). No new content beyond the corrections.
+- C1 FIXED: Pack 6 now correctly says JUCE/Tracktion are GPLv3, not AGPLv3 (table + callout: "GPLv3 (not AGPLv3—no SaaS network-use trigger)").
+- C2 PARTIALLY FIXED: Pack 9's CI workflow now has `on: [pull_request, push]` and all three actions as `@<40-char-commit-sha>` placeholders with "(never @v4/@v0/@master!)" warnings — but a placeholder is not a pin; real SHAs must be resolved, and `name:`, `permissions:`, step names are still missing. Still cannot be copied verbatim.
+- C5 PARTIALLY FIXED: Pack 9's hard-block tier now reads "Fails PR (exempt own GPL-3.0 on GPLv3-by-design repos)" — but only as a parenthetical, no worked allowlist/waiver-entry shape, and Pack 10's decoder row + Golden Rule 9 still read as unconditional "block GPL-*".
+- Still wrong: C3 (Trivy `severity: "HIGH,CRITICAL"` next to `scanners: "license"` retained verbatim), C17 (Pack 8 Free+Pro muddled wording), C18 ("CISA 2026" unsourced framing), C6/C19 (Pack 2 clean-room text unchanged — the Atlas #16 caution still needs attaching).
+- Decisions: D11 (lens must resolve real 40-char SHAs + add `permissions:`/`name:` before the Pack 9 gate lands; never paste the placeholders), D12 (Tagger carve-out mechanism must be designed and reconciled with Pack 10's unconditional rows). Delta track, not a full re-audit.
