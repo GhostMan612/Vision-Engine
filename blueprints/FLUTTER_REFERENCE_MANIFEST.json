@@ -674,8 +674,8 @@
     },
     {
       "path": "docs/handbooks/README.md",
-      "bytes": 9468,
-      "sha256": "8ed563d4d668c7699c98d7a5fe631fa6b909f792ed243cf3e14a6f2e24ba53da"
+      "bytes": 11367,
+      "sha256": "4ce8d316fc9026de813e769e5652266b45977479a3ab9c0d98c6a17fb58bdc2c"
     },
     {
       "path": "docs/handbooks/android_graphics_complete_masterbook_17_vmh9.pdf",
@@ -691,6 +691,11 @@
       "path": "docs/handbooks/dart_flutter_complete_masterbook_1_qje5.pdf",
       "bytes": 1948417,
       "sha256": "a092bde7a96b4a413d741c080e0070a12822ebe92d424f70e61bb8ae6b792dbc"
+    },
+    {
+      "path": "docs/handbooks/git_github_actions_complete_masterbook_5_xshs.pdf",
+      "bytes": 1604153,
+      "sha256": "c2b3fc12093c347887d4ec79f586e9fa79be17355abda1a74c48411414fd5618"
     },
     {
       "path": "docs/handbooks/kotlin_android_complete_10_pack_masterbook_6_b7lf.pdf",
@@ -1694,7 +1699,7 @@
     }
   ],
   "counts": {
-    "files": 338,
-    "bytes": 14499606
+    "files": 339,
+    "bytes": 16105658
   }
 }
