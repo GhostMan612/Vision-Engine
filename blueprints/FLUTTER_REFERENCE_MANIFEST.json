@@ -674,13 +674,18 @@
     },
     {
       "path": "docs/handbooks/README.md",
-      "bytes": 9468,
-      "sha256": "8ed563d4d668c7699c98d7a5fe631fa6b909f792ed243cf3e14a6f2e24ba53da"
+      "bytes": 11337,
+      "sha256": "267510d0a83ca29b9c062e627255c25e62bc4fe474089b6af672527a1eb16dd9"
     },
     {
       "path": "docs/handbooks/android_graphics_complete_masterbook_17_vmh9.pdf",
       "bytes": 1875047,
       "sha256": "6d622648571f4b84680e45c867c18267768f6c16391389c3a4a2b30f3cfd69f1"
+    },
+    {
+      "path": "docs/handbooks/android_security_hardening_complete_masterbook_3_lky8.pdf",
+      "bytes": 1598953,
+      "sha256": "ca01bb12290a5d33d290ad66e05c391baecac996b0a8ef00b256d35eaf9a5772"
     },
     {
       "path": "docs/handbooks/android_sensors_gnss_camerax_complete_masterbook_15_xcdv.pdf",
@@ -1694,7 +1699,7 @@
     }
   ],
   "counts": {
-    "files": 338,
-    "bytes": 14499606
+    "files": 339,
+    "bytes": 16100428
   }
 }

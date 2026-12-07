@@ -61,3 +61,13 @@ Fit here: Pack 7 — the MCP-1/F2 fix shape (atomic .tmp + flush: true + rename(
 Corrections: the book invents identifiers that look Tagger-shaped but aren't in any repo — verify every identifier against the repo before pasting. Pack 4 §2 snippet is broken as printed (dev.log('...') string literal breaks across two lines — Dart syntax error, corrected in the notes). Stale flags: --trace-skia is legacy (Perfetto is the current path); --enable-impeller is a no-op (Impeller is default); flutter drive is the legacy route (modern: flutter test integration_test).
 
 Working notes (tuned to this repo): `~/workspace/research_notes/dart-flutter-master-handbook-notes.md` (357 → 1,134 lines) on Phoenix's side.
+
+## Android Security Hardening Complete 10-Pack Masterbook
+
+- `android_security_hardening_complete_masterbook_3_lky8.pdf` — Android Security Hardening, all 10 packs, 21 pp (Secrets, Android Keystore & Cryptography; Network, TLS, Cleartext LAN & WebView Hardening; Manifest, IPC, Storage, R8 & Release Gates; Biometrics, CryptoObject & StrongBox; SQLCipher, Scoped Storage & Privacy; Deep Links, Intent Redirection, Tapjacking & Providers; NDK Memory Safety, JNI & ELF; OAuth2 PKCE, Passkeys & Sessions; Security Testing, R8 & SHA CI; Threat-Surface Gallery, Superset Decoder & Master Index). Pack 10 first in file order.
+
+Fit here: LIGHT — Packs 5, 6, 9, 10. Pack 5's EXIF GPS strip maps onto C-M12 (`stripGps` exists at native `ExifOps.kt:69` with zero production callers; the Flutter-shell copy is wired via MethodChannel). Zero share/export paths in the repo (no ACTION_SEND), so the strip is a user-invoked op, not an automatic export control. Zero passphrase/SQLCipher/SupportFactory hits (no Room, no secrets in the app as specced). Pack 6 tapjacking is new work, not a defect (zero `filterTouchesWhenObscured`/`FLAG_SECURE` hits). Pack 3's ZIP-slip guard has no ZIP call site. Pack 9's CI template is the QAD-3 fix shape.
+
+Corrections: Pack 5's `finally { passphraseBytes.fill(0) }` reproduces IndiOSINT's confirmed SEC-H3 bug — do NOT paste it onto a SupportFactory (Room opens connections lazily; SupportFactory retains the passphrase). Pack 9's CI template has the same two gaps as the Gradle book's Pack 9 (no `paths:`, no `concurrency:`). Pack 7's 16 KB flag matches the Gradle book exactly and is a citable 16 KB source. The PDF carries no Title/Author metadata — the title above is from the printed first page.
+
+Working notes (tuned to this repo): `~/workspace/research_notes/android-sec-master-handbook-notes.md` (1,932 lines) on Phoenix's side.
