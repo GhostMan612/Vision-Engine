@@ -13,6 +13,16 @@
       "sha256": "705870f9b666470173c2d51b91dfeb80291eadce0700e39f17941afa156cc4fe"
     },
     {
+      "path": ".opencode.json",
+      "bytes": 150,
+      "sha256": "6724a4b112a24b504ed5bab6c9fb01df5c2a49fd0b98561e385268c190e60b6c"
+    },
+    {
+      "path": ".opencode/agents/council-reviewer.md",
+      "bytes": 1132,
+      "sha256": "fe643684264aad437a5505905c6faf8eba9e99c1436789a7109dddd0697648e0"
+    },
+    {
       "path": ".opencode/agents/library-pipeline.md",
       "bytes": 1594,
       "sha256": "2e0872965c229bcc656e693ef7f65b93fbca630cf628b9fbcef00ef1724cd48d"
@@ -38,6 +48,11 @@
       "sha256": "6bfbcb3a76b2cf95da3e06d2fbf6a85f1f1186ca6ece695f562bb09e85da6bb7"
     },
     {
+      "path": ".opencode/commands/chain-check.md",
+      "bytes": 586,
+      "sha256": "1c3c474898bb2d1998c1a589f6934a3c8d2db1aef05bc22a359c7848264816da"
+    },
+    {
       "path": ".opencode/commands/probe.md",
       "bytes": 621,
       "sha256": "1f2ae6a112dbe55f14c4e4be46f1e782e8b7a514bf84ebd90ee2306255a60a01"
@@ -46,6 +61,36 @@
       "path": ".opencode/commands/verify.md",
       "bytes": 743,
       "sha256": "8b7e8a1142fc839a50c5712befa10424f7658537e11882917904d29fb26b28ce"
+    },
+    {
+      "path": ".opencode/skills/council-review/SKILL.md",
+      "bytes": 2341,
+      "sha256": "b8d15a01e935d4d0843bea8b44847213e823b8c6dceec8520e19e308478ef8e9"
+    },
+    {
+      "path": ".opencode/skills/decision-capture/SKILL.md",
+      "bytes": 2069,
+      "sha256": "5bb4dfa95f66512a59dcbe70b725fb1696a58d30a9fdad91bcf0f0c7b8d54c38"
+    },
+    {
+      "path": ".opencode/skills/grilling/SKILL.md",
+      "bytes": 1721,
+      "sha256": "b1493dd52b1623dc55a4d00cbc0eca08dd3e81c7e069d001b84c8b3e6ee9dec1"
+    },
+    {
+      "path": ".opencode/skills/plan-generation/SKILL.md",
+      "bytes": 1510,
+      "sha256": "4e4414cbf6a8346f042a98eb8ebac39b71ebffbff50fc0e68a14bcaf1d0d080f"
+    },
+    {
+      "path": ".opencode/skills/review/SKILL.md",
+      "bytes": 1696,
+      "sha256": "7661326691e8ee0aea987c0d419e2a54fcdbeee7530cbd443f8e1db614e84e94"
+    },
+    {
+      "path": ".opencode/skills/spec-generation/SKILL.md",
+      "bytes": 1627,
+      "sha256": "877d7ea0b52db660e43f4c9d323a6aa0a7cb4f21f5105de51274614189d6c612"
     },
     {
       "path": "AGENTS.md",
@@ -441,6 +486,186 @@
       "path": "app/test/widget_test.dart",
       "bytes": 1486,
       "sha256": "1a1342a90fe015b4983a661a69852297bf109f225dff5bb06b6b8dbf080f57ff"
+    },
+    {
+      "path": "artifact-chain/CHAIN.md",
+      "bytes": 7568,
+      "sha256": "62e297d3a666fdb8d3bffcfa33d554995d218acfe3920bc44d89abfc700a1bc3"
+    },
+    {
+      "path": "artifact-chain/CLAUDE.md",
+      "bytes": 3847,
+      "sha256": "e7723f014e39c5e970d2c5e2eb47c8d343c41ff4a746cbd1c0754dc2897624bd"
+    },
+    {
+      "path": "artifact-chain/PILOT.md",
+      "bytes": 10524,
+      "sha256": "afead65759b939dbca76633660cc2307921c45f1b9d5e32fc577d6737b15e03c"
+    },
+    {
+      "path": "artifact-chain/README.md",
+      "bytes": 4366,
+      "sha256": "05ee56b27d6f9116e55f680ddf7537c1a7d14e8b4509a788c1063d9d46737a47"
+    },
+    {
+      "path": "artifact-chain/RSI.md",
+      "bytes": 7534,
+      "sha256": "ccc32016e7b03ec8429759f4f1d9914c19d2a1cc8593beca1b3ef8f72aa9160b"
+    },
+    {
+      "path": "artifact-chain/decisions/DECISIONS.md",
+      "bytes": 7994,
+      "sha256": "9f2d5dd436dce82d19a41743a5b391b9809b15fc0ebce51b8cde3ecd0a264c27"
+    },
+    {
+      "path": "artifact-chain/decisions/README.md",
+      "bytes": 2279,
+      "sha256": "82e686a056136558e82587fbbd8cc58c35f145b8aa554e5838faba1632080453"
+    },
+    {
+      "path": "artifact-chain/decisions/decision-template.md",
+      "bytes": 359,
+      "sha256": "73a206f88fe047cb9b637a98ac9cd6c38983ed8191f8183395eae8b2692ea249"
+    },
+    {
+      "path": "artifact-chain/evals/chain-consistency-check.md",
+      "bytes": 3008,
+      "sha256": "a00e4d7a2fe2cd75c7b0bc7846953f7114b38380a9ba0c2a34010ffced4fd8f9"
+    },
+    {
+      "path": "artifact-chain/evals/check-chain.sh",
+      "bytes": 2852,
+      "sha256": "5307ee69911746310233c683835e05b81ca192d4f24d709023354ea245e43ce0"
+    },
+    {
+      "path": "artifact-chain/evals/fixtures/README.md",
+      "bytes": 961,
+      "sha256": "46937ed1e7912c978a37d955dcd265c6eb82c749ff0b70b28e6f34d7428567d5"
+    },
+    {
+      "path": "artifact-chain/evals/fixtures/broken/plan/hello-version.md",
+      "bytes": 1341,
+      "sha256": "6a1c7d96f4a12dffec2a91c756727d6bab0e3bb094bf6fa4ec417539ce3183b2"
+    },
+    {
+      "path": "artifact-chain/evals/fixtures/broken/spec/hello-version.md",
+      "bytes": 1546,
+      "sha256": "5c7633ea8494d775be22aa5a98055a9487ea223036446323cf89b656e0721af2"
+    },
+    {
+      "path": "artifact-chain/evals/fixtures/good/plan/hello-version.md",
+      "bytes": 1354,
+      "sha256": "6c5872bfae569619eb6108c5ca6d356671b306a48df94ad31a6e48fce571bc44"
+    },
+    {
+      "path": "artifact-chain/evals/fixtures/good/spec/hello-version.md",
+      "bytes": 1476,
+      "sha256": "7f60c9c9e25ca8f7099094e11de0c5b8269af703e34146fd4e20052392824eb0"
+    },
+    {
+      "path": "artifact-chain/evals/metrics/README.md",
+      "bytes": 793,
+      "sha256": "6f3603c4949597e2646f89ec765b193e12be055930b1fd60499e4373b299fb0e"
+    },
+    {
+      "path": "artifact-chain/evals/metrics/_template.md",
+      "bytes": 746,
+      "sha256": "0d3311b88bcf13e43f6f898b2fa843752f8b9cad008e0d4d4f474213a98188bb"
+    },
+    {
+      "path": "artifact-chain/evals/metrics/baseline.md",
+      "bytes": 1895,
+      "sha256": "d4538ea02a9ba2261519e2fc4d5e4bd1e0c7105d356aa72697c5a6cc4248876e"
+    },
+    {
+      "path": "artifact-chain/examples/hello-version/intent.md",
+      "bytes": 1213,
+      "sha256": "4e0f2b4c0c7723caed11f1a86d89cdf83b04fe5acad0e0477003ad54f8185a72"
+    },
+    {
+      "path": "artifact-chain/examples/hello-version/plan.md",
+      "bytes": 1354,
+      "sha256": "6c5872bfae569619eb6108c5ca6d356671b306a48df94ad31a6e48fce571bc44"
+    },
+    {
+      "path": "artifact-chain/examples/hello-version/spec.md",
+      "bytes": 1476,
+      "sha256": "7f60c9c9e25ca8f7099094e11de0c5b8269af703e34146fd4e20052392824eb0"
+    },
+    {
+      "path": "artifact-chain/hooks/README.md",
+      "bytes": 2529,
+      "sha256": "cadb7514476abd5ccd996e5cea05e2b2ec7c881a17abbd71f0c81065f9f505e9"
+    },
+    {
+      "path": "artifact-chain/hooks/hooks.json",
+      "bytes": 499,
+      "sha256": "16fec20a9922be5cf9328e954645af2fc170d59cc88c2ea185a01f47e1a6db5c"
+    },
+    {
+      "path": "artifact-chain/intent/README.md",
+      "bytes": 867,
+      "sha256": "e1f4dbfa468fb8c900dfc62c48f8ba824556124a6be9e2f88efdf1e9af2cd9ff"
+    },
+    {
+      "path": "artifact-chain/plan/README.md",
+      "bytes": 1028,
+      "sha256": "ec3caf2bef3403a372a42c9185fb09149cadff2346128b13ed548dbbc83314de"
+    },
+    {
+      "path": "artifact-chain/review/REVIEW.md",
+      "bytes": 4559,
+      "sha256": "43e87b234a07a655a417c0bf937cb5261758a6e79b026e29118cb5870fcb11f5"
+    },
+    {
+      "path": "artifact-chain/review/findings/README.md",
+      "bytes": 965,
+      "sha256": "28a864910c149b00d239343d4ed2b48c2158dd4ba8e7f26fb3ef8d1b0d3f0bbc"
+    },
+    {
+      "path": "artifact-chain/skills/decision-capture/SKILL.md",
+      "bytes": 2069,
+      "sha256": "5bb4dfa95f66512a59dcbe70b725fb1696a58d30a9fdad91bcf0f0c7b8d54c38"
+    },
+    {
+      "path": "artifact-chain/skills/grilling/SKILL.md",
+      "bytes": 1721,
+      "sha256": "b1493dd52b1623dc55a4d00cbc0eca08dd3e81c7e069d001b84c8b3e6ee9dec1"
+    },
+    {
+      "path": "artifact-chain/skills/plan-generation/SKILL.md",
+      "bytes": 1510,
+      "sha256": "4e4414cbf6a8346f042a98eb8ebac39b71ebffbff50fc0e68a14bcaf1d0d080f"
+    },
+    {
+      "path": "artifact-chain/skills/review/SKILL.md",
+      "bytes": 1696,
+      "sha256": "7661326691e8ee0aea987c0d419e2a54fcdbeee7530cbd443f8e1db614e84e94"
+    },
+    {
+      "path": "artifact-chain/skills/spec-generation/SKILL.md",
+      "bytes": 1627,
+      "sha256": "877d7ea0b52db660e43f4c9d323a6aa0a7cb4f21f5105de51274614189d6c612"
+    },
+    {
+      "path": "artifact-chain/spec/README.md",
+      "bytes": 891,
+      "sha256": "46f95482d00efe811fe92ac45f2a37f2c9d706cad41d3a29210ca2c6e1f91b8f"
+    },
+    {
+      "path": "artifact-chain/templates/intent-template.md",
+      "bytes": 1306,
+      "sha256": "3b1456668b9c59ad6911731d60907eb1f5ca4f44f0ac23e87291b20ea0e13147"
+    },
+    {
+      "path": "artifact-chain/templates/plan-template.md",
+      "bytes": 977,
+      "sha256": "7ff663a1bc8ef9a4da82bc85dfcce69aaafa4d4f339a85da11f567ad50f0988f"
+    },
+    {
+      "path": "artifact-chain/templates/spec-template.md",
+      "bytes": 1094,
+      "sha256": "1949f2bc2642f0e3b52a082eaa50806429f3450890677040006185674e3bd3c0"
     },
     {
       "path": "blueprints/ARCHITECTURE.md",
@@ -1663,6 +1888,26 @@
       "sha256": "9444cea94b7ce36dfb77ae59e560fc5de8c095e9d4f3727f34552b4179529915"
     },
     {
+      "path": "tools/chain-mcp/SPEC.md",
+      "bytes": 10427,
+      "sha256": "e38a9ef7a09d571b8ea99005f9e834354b9fdf4e916f7f9ce770963804b5f64b"
+    },
+    {
+      "path": "tools/chain-mcp/server.py",
+      "bytes": 24083,
+      "sha256": "a17657577e1cc216776ed4b0a352157dd02e8110bf0582133fc2e56d8f309fc8"
+    },
+    {
+      "path": "tools/chain-mcp/tests/smoke_test.py",
+      "bytes": 11195,
+      "sha256": "4d1116a0a9698e3fe10c4e46cfb4792917f0e21a3c2eb86f9ed4cf2f302535a2"
+    },
+    {
+      "path": "tools/chain-watcher.ps1",
+      "bytes": 5259,
+      "sha256": "722231a26608793320849f3876d1e98e8fe543b63dddc63fabb78391554fc7b7"
+    },
+    {
       "path": "tools/golden_cases.json",
       "bytes": 5077,
       "sha256": "9eef2ef48a1922c84cb552bd81bef0d11d9a71dde04fa66fc1c5f7bd29aa0cf2"
@@ -1694,7 +1939,7 @@
     }
   ],
   "counts": {
-    "files": 338,
-    "bytes": 14499606
+    "files": 387,
+    "bytes": 14651226
   }
 }
