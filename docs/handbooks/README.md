@@ -61,3 +61,13 @@ Fit here: Pack 7 — the MCP-1/F2 fix shape (atomic .tmp + flush: true + rename(
 Corrections: the book invents identifiers that look Tagger-shaped but aren't in any repo — verify every identifier against the repo before pasting. Pack 4 §2 snippet is broken as printed (dev.log('...') string literal breaks across two lines — Dart syntax error, corrected in the notes). Stale flags: --trace-skia is legacy (Perfetto is the current path); --enable-impeller is a no-op (Impeller is default); flutter drive is the legacy route (modern: flutter test integration_test).
 
 Working notes (tuned to this repo): `~/workspace/research_notes/dart-flutter-master-handbook-notes.md` (357 → 1,134 lines) on Phoenix's side.
+
+## Flutter Play Billing, RTDN Integrity & Play Asset Delivery Complete 10-Pack Masterbook (v1.1 Patched)
+
+- `flutter_play_billing_rtdn_integrity_pad_complete_masterbook_v1_1_13_xkd2.pdf` — Flutter Play Billing, RTDN Integrity & Play Asset Delivery, all 10 packs, 12 pp (Flutter IAP 3.3.1 Core; SKUs & Account Binding; Pending, Ack & Restore; Offline Entitlement Cache; Play RTDN & Pub/Sub; Grace, Hold & Refunds; Play Integrity 1.6.0; Play Asset Delivery 2.3.0; Testing & bundletool CI; Gallery, Decoder & Index). Pack 10 first in file order.
+
+Fit here: Vision has ZERO billing surface today — no billingclient, no in_app_purchase, no ProductDetails, no flavors or entitlements. This book is placed as the reference for the future monetization call (Flutter D1/C9 parked), not as a live build order. It closes the Matrix's only HIGH gap for Vision (#1, Flutter billing path): in_app_purchase 3.3.1, purchaseStream boot singleton, in_app_purchase_android cast, pending/ack/restore with the 72-hour guard, HMAC-signed offline entitlement cache, RTDN Pub/Sub, Integrity 1.6.0 server decode, PAD 2.3.0. The Play Billing & Store Release book (PR #36) is Kotlin-native throughout and has no Flutter billing path — this book is the Flutter half.
+
+Corrections: the v1.1 patch is Pack 8 only — it fixes `ggml-base.bin` → `ggml-base.en.bin` and replaces the "up to 1 GB" install-time cap with "512 MB/pack, 2 GB all-packs cap" (new C14). The book never states the Billing 8 floor (C2); flutter_secure_storage sits on deprecated EncryptedSharedPreferences (C10).
+
+Working notes (tuned to this repo): `~/workspace/research_notes/flutter-play-billing-rtdn-integrity-pad-master-handbook-notes.md` (546 lines) on Phoenix's side.
