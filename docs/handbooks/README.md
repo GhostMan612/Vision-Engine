@@ -61,3 +61,13 @@ Fit here: Pack 7 — the MCP-1/F2 fix shape (atomic .tmp + flush: true + rename(
 Corrections: the book invents identifiers that look Tagger-shaped but aren't in any repo — verify every identifier against the repo before pasting. Pack 4 §2 snippet is broken as printed (dev.log('...') string literal breaks across two lines — Dart syntax error, corrected in the notes). Stale flags: --trace-skia is legacy (Perfetto is the current path); --enable-impeller is a no-op (Impeller is default); flutter drive is the legacy route (modern: flutter test integration_test).
 
 Working notes (tuned to this repo): `~/workspace/research_notes/dart-flutter-master-handbook-notes.md` (357 → 1,134 lines) on Phoenix's side.
+
+## Jetpack Compose Master Handbook (Complete 10-Pack)
+
+- `00_Jetpack_Compose_Master_For_Dummies_Handbook_0_f9bk.pdf` — Jetpack Compose Master Handbook, all 10 packs, 63 pp (UI & Screen Architecture; Canvas HUDs, Maps & Audio/EQ; Motion, Gestures & AGSL Shaders; Architecture, StateFlow & Data; Testing, ADB QA & Release; Material 3 Theming & Adaptive; AI, Voice & Hardware Quick-Peek; Visual UI Wireframe Gallery; Full-Screen Archetypes Gallery; Master Index & Prompt-Builder). Pack 10 first in file order.
+
+Fit here: the native app IS Jetpack Compose — every screen uses `collectAsStateWithLifecycle()` (verified: zero plain `collectAsState()` hits). Pack 4 (Architecture, StateFlow & Data — UDF, side-effects matrix) and Pack 5 (Testing, ADB QA & Release — Compose UI tests, 16 KB alignment, R8) are the live fit. Packs 2/3 (Canvas HUDs, AGSL shaders) are discipline-only — the Graphics audit verified zero custom drawing anywhere in either shell. Pack 7's GGUF LLM / CameraX / BLE mesh diagrams are new-scope content, not Vision code (no GGUF/VLM, no CameraX, no BLE in this repo). Vision has NO splash screen (MainActivity has `enableEdgeToEdge()` only), so Pack 1's splash guidance does not apply.
+
+Corrections: the three same-byte copies in Drive (`_0_f9bk`, `_2_e3ji`, `_9_5mv9` — identical SHA-256 `39370a19…284c62`) are one file; the `_0_f9bk` copy is placed because the notes cite it. The PDF carries no Title/Author metadata — the title above is from the printed first page.
+
+Working notes (tuned to this repo): `~/workspace/knowledge/jetpack-compose-handbook-notes.md` (404 lines) on Phoenix's side.
