@@ -674,8 +674,13 @@
     },
     {
       "path": "docs/handbooks/README.md",
-      "bytes": 9468,
-      "sha256": "8ed563d4d668c7699c98d7a5fe631fa6b909f792ed243cf3e14a6f2e24ba53da"
+      "bytes": 10986,
+      "sha256": "37c0699288d11b52c032da0dee5ecd146e5b9d8267d20787ee2d896220ef43ef"
+    },
+    {
+      "path": "docs/handbooks/android_gradle_kts_ndk_16kb_complete_masterbook_13_4qnk.pdf",
+      "bytes": 1857423,
+      "sha256": "e119c4fb9bf8db223a80d3c478e1cabe5c24924ae4e834960e7e4945b111aab6"
     },
     {
       "path": "docs/handbooks/android_graphics_complete_masterbook_17_vmh9.pdf",
@@ -1694,7 +1699,7 @@
     }
   ],
   "counts": {
-    "files": 338,
-    "bytes": 14499606
+    "files": 339,
+    "bytes": 16358547
   }
 }
