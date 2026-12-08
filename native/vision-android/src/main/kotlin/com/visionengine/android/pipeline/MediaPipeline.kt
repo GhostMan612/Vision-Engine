@@ -10,6 +10,7 @@ import android.os.ParcelFileDescriptor
 import com.visionengine.android.meta.AndroidMetadataExtractor
 import com.visionengine.android.thumbs.PhotoThumbs
 import com.visionengine.android.thumbs.VideoFrames
+import com.visionengine.android.tracing.traceSection
 import com.visionengine.core.CachedThumb
 import com.visionengine.core.ExtractStatus
 import com.visionengine.core.MediaKind
@@ -64,14 +65,16 @@ class MediaPipeline(
         limit: Int,
         onRecord: ((MediaRecord) -> Unit)?,
     ): List<MediaRecord> {
-        val page = pageOf(sources, offset = offset, limit = limit)
-        val records = mutableListOf<MediaRecord>()
-        for (index in page.indices) {
-            val record = recordFor(page[index], offset + index)
-            onRecord?.invoke(record)
-            records.add(record)
+        return traceSection("MediaPipeline.loadPage") {
+            val page = pageOf(sources, offset = offset, limit = limit)
+            val records = mutableListOf<MediaRecord>()
+            for (index in page.indices) {
+                val record = recordFor(page[index], offset + index)
+                onRecord?.invoke(record)
+                records.add(record)
+            }
+            records
         }
-        return records
     }
 
     override fun thumbnailFor(record: MediaRecord): ThumbFetch {

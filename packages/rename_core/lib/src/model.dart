@@ -15,12 +15,14 @@ class RenameEntry {
     required this.name,
     this.isDir = false,
     this.isFile = true,
+    this.isSymlink = false,
   });
 
   final String path;
   final String name;
   final bool isDir;
   final bool isFile;
+  final bool isSymlink;
 }
 
 class RenameOp {
@@ -39,6 +41,7 @@ class RenameReport {
   int skippedNoPrefix = 0;
   int skippedIsDir = 0;
   int skippedEmptyResult = 0;
+  int skippedSymlink = 0;
   List<String> skippedCollision = <String>[];
 
   int get toRename => planned.length;
