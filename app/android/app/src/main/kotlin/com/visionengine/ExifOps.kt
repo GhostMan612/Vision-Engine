@@ -6,6 +6,7 @@ package com.visionengine
 
 import androidx.exifinterface.media.ExifInterface
 import java.io.IOException
+import java.text.ParseException
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -41,7 +42,8 @@ object ExifOps {
         ExifInterface.TAG_GPS_H_POSITIONING_ERROR,
     )
 
-    fun shiftDateTime(exif: ExifInterface, minutes: Long): ExifWriteResult {
+    fun shiftDateTime(path: String, minutes: Long): ExifWriteResult {
+        val exif = ExifInterface(path)
         val raw = exif.getAttribute(ExifInterface.TAG_DATETIME_ORIGINAL)
             ?: exif.getAttribute(ExifInterface.TAG_DATETIME_DIGITIZED)
         if (raw == null) {
@@ -63,22 +65,32 @@ object ExifOps {
             ExifInterface.TAG_DATETIME_DIGITIZED
         }
         exif.setAttribute(tag, shifted)
-        return writeAndVerify(exif, tag, shifted).copy(changed = true)
+        return writeAndVerify(exif, path, tag, shifted)
     }
 
-    fun stripGps(exif: ExifInterface): ExifWriteResult {
+    fun stripGps(path: String): ExifWriteResult {
+        val exif = ExifInterface(path)
         val latLongBefore = FloatArray(2)
         val hadGps = exif.getLatLong(latLongBefore)
         for (tag in gpsTags) {
             exif.setAttribute(tag, null)
         }
-        val result = writeAndVerify(exif, ExifInterface.TAG_GPS_LATITUDE, null)
+        val result = writeAndVerify(exif, path, ExifInterface.TAG_GPS_LATITUDE, null)
+        val fresh = try {
+            ExifInterface(path)
+        } catch (e: IOException) {
+            return result.copy(
+                changed = false,
+                verified = false,
+                warnings = result.warnings + "read-back failed: ${e.message}",
+            )
+        }
         val latLongAfter = FloatArray(2)
-        val gpsGone = !exif.getLatLong(latLongAfter) &&
-            !exif.hasAttribute(ExifInterface.TAG_GPS_LATITUDE) &&
-            !exif.hasAttribute(ExifInterface.TAG_GPS_LONGITUDE)
-        return result.copy(
-            changed = hadGps || result.changed,
+        val gpsGone = !fresh.getLatLong(latLongAfter) &&
+            !fresh.hasAttribute(ExifInterface.TAG_GPS_LATITUDE) &&
+            !fresh.hasAttribute(ExifInterface.TAG_GPS_LONGITUDE)
+        return ExifWriteResult(
+            changed = hadGps && result.verified && gpsGone,
             verified = result.verified && gpsGone,
             warnings = result.warnings + if (gpsGone) {
                 emptyList()
@@ -88,19 +100,26 @@ object ExifOps {
         )
     }
 
-    fun setOrientation(exif: ExifInterface, orientation: Int): ExifWriteResult {
+    fun setOrientation(path: String, orientation: Int): ExifWriteResult {
+        val exif = ExifInterface(path)
         exif.setAttribute(ExifInterface.TAG_ORIENTATION, orientation.toString())
-        return writeAndVerify(exif, ExifInterface.TAG_ORIENTATION, orientation.toString())
+        return writeAndVerify(exif, path, ExifInterface.TAG_ORIENTATION, orientation.toString())
     }
 
     private fun shiftTimestamp(raw: String, minutes: Long): String? {
-        val date = SimpleDateFormat(DATE_FORMAT, Locale.US).parse(raw) ?: return null
+        val format = SimpleDateFormat(DATE_FORMAT, Locale.US).apply { isLenient = false }
+        val date = try {
+            format.parse(raw)
+        } catch (e: ParseException) {
+            null
+        } ?: return null
         val shifted = date.time + minutes * MINUTES_PER_HOUR * 1000L
         return SimpleDateFormat(DATE_FORMAT, Locale.US).format(Date(shifted))
     }
 
     private fun writeAndVerify(
         exif: ExifInterface,
+        path: String,
         tag: String,
         expected: String?,
     ): ExifWriteResult {
@@ -108,19 +127,28 @@ object ExifOps {
             exif.saveAttributes()
         } catch (e: IOException) {
             return ExifWriteResult(
-                changed = expected != null,
+                changed = false,
                 verified = false,
                 warnings = listOf("save failed: ${e.message}"),
             )
         }
-        val actual = exif.getAttribute(tag)
+        val fresh = try {
+            ExifInterface(path)
+        } catch (e: IOException) {
+            return ExifWriteResult(
+                changed = false,
+                verified = false,
+                warnings = listOf("read-back failed: ${e.message}"),
+            )
+        }
+        val actual = fresh.getAttribute(tag)
         val verified = if (expected == null) actual == null else actual == expected
         val warnings = mutableListOf<String>()
         if (!verified) {
             warnings.add("read-back mismatch on $tag: expected=$expected actual=$actual")
         }
         return ExifWriteResult(
-            changed = expected != null,
+            changed = expected != null && verified,
             verified = verified,
             warnings = warnings,
         )
