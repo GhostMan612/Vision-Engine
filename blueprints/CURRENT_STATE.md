@@ -2,7 +2,7 @@
 
 > Updated every session per RULES.md §4.2. Evidence > status.
 
-## Implementation record (2026-12-08, main `c195a67`, last verified 2026-12-08)
+## Implementation record (2026-12-08, main `aa92532`, last verified 2026-12-08)
 
 - **All code draft PRs gated on this laptop + merged 2026-12-08:** #14 Dart
   rename integrity, #15 slideshow/manip safety (fixed undefined
@@ -24,8 +24,17 @@
   + `:vision-app:assembleDebug` BUILD SUCCESSFUL; pytest 44 passed /
   3 skipped; parity probe GREEN (9 cases); `verify_reference.py` INTACT
   (412 files).
-- **Open:** handbook/docs draft PRs (#35–#45, #47, #50; #37 superseded by
-  #51), MP9 decision, `flutter-final-v2` tag decision, real-shot smoke.
+- **Docs/state PRs merged 2026-12-08:** #35, #36, #38–#40, #42–#45, #47
+  (cognitive root), #50; 18 handbooks on main; manifest 426 files.
+- **Adversarial re-audit 2026-12-08:** four read-only tracks re-verified the
+  2026-12-04 findings. Gates green on `aa92532`; backlog NOT finished.
+  Full report `docs/state/audits/vision-engine-re-audit-2026-12-08.md`
+  (P0: Python undo jail bypass / manifest-after-execute / short-row crash,
+  native mid-batch undo truth + lock, Dart ISO 6709 + atomic manifest;
+  decision-gated: cloud erase `INTERNET`/CV-D12).
+- **Open:** MP9 decision, `flutter-final-v2` re-freeze vs retire (tag is
+  local-only), OSS-D2 LICENSE, MM-D6 FFmpegKit, CV-D12 cloud erase,
+  K2-3, D1/C9, D7; real-shot smoke; remaining reconciliation packages B–R.
 
 ## Implementation record (2026-12-04, main `b2f3503`, last verified 2026-12-04)
 

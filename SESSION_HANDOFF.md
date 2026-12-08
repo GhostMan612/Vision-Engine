@@ -19,7 +19,7 @@
 
 Conflict law: RULES.md > other docs; executable files (`*.py`, `pubspec.yaml`, `build.gradle`) > prose.
 
-> ## Where we are (2026-12-08, all code draft PRs gated + merged)
+> ## Where we are (2026-12-08, all PRs reconciled; adversarial re-audit done)
 
 - **Code PR backlog CLEARED 2026-12-08 (laptop gates, Glenn machine):**
   #14 rename integrity (`9031cde`), #15 slideshow/manip (`a325082`, incl.
@@ -29,13 +29,21 @@ Conflict law: RULES.md > other docs; executable files (`*.py`, `pubspec.yaml`, `
   #32 LazyColumn renamer (`66518de`, #16-button nesting + lazy-scroll test
   adaptation), #29 Perfetto (`cb69d92`, traceSection on Trace API — no ktx
   dep), #48 splash (`c195a67`, shape-drawable fixes in native + Flutter).
-  Merged-main gates: rename_core 39/39, flutter 86/86, native Gradle
-  BUILD SUCCESSFUL, pytest 44 passed/3 skipped, parity GREEN,
-  verify_reference INTACT (412 files).
-- **Still open:** handbook/docs draft PRs (#35–#45, #47, #50 — PDFs, Glenn/VM
-  placement call; #37 superseded by merged #51), MP9 retirement decision,
-  frozen-reference tag decision, real-shot smoke (Glenn-side), general-object
-  RMBG + true upscale (deferred models).
+- **Docs/state PR backlog CLEARED 2026-12-08:** #35, #36, #38–#40,
+  #42–#45, #47 (cognitive root), #50 merged after rebase + cumulative
+  README handling; main is `aa92532`, 18 handbooks on main.
+- **Adversarial re-audit 2026-12-08** (4 parallel tracks): gates green on
+  main (Python 44 passed/3 skipped, parity GREEN, reference INTACT 426
+  files, Flutter 86/86, rename_core 39/39, native BUILD SUCCESSFUL).
+  Full report: `docs/state/audits/vision-engine-re-audit-2026-12-08.md`.
+  Backlog NOT finished: P0 security/correctness items (Python undo jail
+  bypass, Python manifest-after-execute, native mid-batch undo truth,
+  Dart ISO 6709, Dart atomic manifest), the `INTERNET` permission gap for
+  cloud erase, then the P1–P3 list in the report.
+- **Still open (decisions):** `INTERNET`/CV-D12 cloud erase, MP9 retirement,
+  frozen-reference re-freeze vs retire (`flutter-final-v2` is local-only),
+  OSS-D2 LICENSE, MM-D6 FFmpegKit, K2-3, D1/C9, D7; real-shot smoke
+  (Glenn-side); general-object RMBG + true upscale (deferred models).
 - **2026-12-04 state (superseded above):**
 
 - **S5 MP7 Viewer MERGED 2026-11-19 (PR #10, head `03a2366` —

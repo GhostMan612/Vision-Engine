@@ -15,20 +15,18 @@ can verify end to end: rename is safe and provable (manifest + byte
 proof), the viewer shows what was renamed, undo restores what was done.
 Nothing ships on a claim the gates did not prove.
 
-## Where the product stands (verified live 7 Dec 2026 ~20:26 CST)
+## Where the product stands (verified live 8 Dec 2026, main `aa92532`)
 
 - Slices S1–S5 merged and on main: S1 device re-run, S2 native rename
   port, S3 SAF picker, S4 renamer screen, S5 MP7 viewer.
 - S6 (parity / retirement) not started — needs Glenn's nod. MP9 (the
   "delete `app/`" question) is undecided.
-- Main: `c5f3a44` ("docs(handbooks): add Flutter Play Billing
-  Masterbook (#41)"). 26 of 46 PRs merged; 20 open, all drafts.
-- Open PRs: 9 code PRs (CONFLICTING/DIRTY, Python-only CI green — not a
-  merge signal for Dart/Kotlin), 9 handbook/closeout drafts (#35–#40,
-  #42–#45, all dirty or manifest-red), and 1 green draft: PR #46, the
-  VM state handoff snapshot (`docs/state/`), MERGEABLE/CLEAN + CI green,
-  awaiting Glenn's merge call. Zero other open PRs are green+clean.
-- Handbooks: 17 total — 8 on main, 9 in open draft PRs.
+- Main: `aa92532`. Every previously open PR is merged (8 Dec 2026): the
+  10 code PRs #14–16, #26–30, #32, #48 after laptop gates, and the 11
+  docs/state PRs #35, 36, 38–40, 42–45, 47, 50.
+- Handbooks: 18 on main.
+- Latest audit: `docs/state/audits/vision-engine-re-audit-2026-12-08.md`
+  (gates green; backlog NOT finished — see its unfinished-work list).
 
 ## Locked decisions
 
@@ -64,14 +62,14 @@ closed by merged PRs; ~20 sit in the 9 open code PRs; roughly 55–60
 remain unbuilt in the spec pack. The milestone is: land the queue, in
 order, with the laptop gates proving each landing.
 
-- **Code PRs:** rebase + Flutter/Gradle/device gate + merge, one at a
-  time (#14, #15, #16, #26, #27, #28, #29, #30, #32). The Python-only
-  CI green on their heads proves nothing about Dart/Kotlin.
-- **Handbook/closeout PRs:** rebase + manifest regen + CI green + merge
-  (#35–#40, #42–#45). The known collision: only the first handbook PR
-  merges cleanly; the rest need rebase + cumulative README handling.
-- **State handoff PR #46:** green draft. Merging it puts the VM's
-  knowledge (`docs/state/`) on main for the laptop agents to pull.
+- **Code PRs:** all landed 8 Dec 2026 (#14, #15, #16, #26, #27, #28,
+  #29, #30, #32) with laptop Flutter/Gradle gates green; #48 splash too.
+- **Handbook/closeout PRs:** all landed 8 Dec 2026 (#35, #36, #38–#40,
+  #42–#45, #47, #50) after rebase + cumulative README handling.
+- **State handoff PR #46:** merged (`87f07c8`); `docs/state/` is on main.
+- **Next:** the unfinished-work list in
+  `docs/state/audits/vision-engine-re-audit-2026-12-08.md` (P0 security
+  fixes, then decision-gated items).
 
 ## Work Orders (build instructions, not authorization)
 

@@ -64,8 +64,8 @@
     },
     {
       "path": "SESSION_HANDOFF.md",
-      "bytes": 28351,
-      "sha256": "b30e89f927129108fe13fafcb5f9af43dcf4c9b55db42b006e7e35db623aca7b"
+      "bytes": 28972,
+      "sha256": "fa627ce6cd0fc02c015062dbefb9285cb69b54db55f3ef45078696f6b5714469"
     },
     {
       "path": "VISION_ENGINE_OVERLAY_README.md",
@@ -464,8 +464,8 @@
     },
     {
       "path": "blueprints/CURRENT_STATE.md",
-      "bytes": 28438,
-      "sha256": "2aab42dd903217f87a056212f670b144e8ad2f6fed82dcc3e222ccc59bd9ce0f"
+      "bytes": 29075,
+      "sha256": "e956f110c1bb74fafdd21d1f80960a2e833eeec9c07f377b70af32c1c3b93dac"
     },
     {
       "path": "blueprints/FLUTTER_REFERENCE_BASELINE.md",
@@ -634,8 +634,8 @@
     },
     {
       "path": "brain.md",
-      "bytes": 8225,
-      "sha256": "6707a56ba872c552a78626a24fc84c4f024f147b988bfd4160f78cb7c5862435"
+      "bytes": 8198,
+      "sha256": "7d9d9bc8247fe891a53874efaab95c61b7b41069cd00a0a8ae770f8d6bfd4115"
     },
     {
       "path": "dcim/.gitkeep",
@@ -699,8 +699,8 @@
     },
     {
       "path": "docs/handbooks/README.md",
-      "bytes": 33188,
-      "sha256": "26c522a8b010c68cfb6f7f504ba695303e7ceab1b0f279c0ea6b5ddc17068f19"
+      "bytes": 32725,
+      "sha256": "18182b821e66efb54010f88b142d5d9827f81f42b57df15cdfcf3ccbc836d128"
     },
     {
       "path": "docs/handbooks/android_gradle_kts_ndk_16kb_complete_masterbook_13_4qnk.pdf",
@@ -826,6 +826,11 @@
       "path": "docs/state/audits/vision-engine-perf-mcp-ffmpeg10pack-audit-2026-12-04.md",
       "bytes": 47961,
       "sha256": "0c03c90d1595fd99e06adfe187c60756eb52304a398020d4b2ac4bd8a460d971"
+    },
+    {
+      "path": "docs/state/audits/vision-engine-re-audit-2026-12-08.md",
+      "bytes": 7808,
+      "sha256": "29c7f97a5f740e3d876f4e107ec47d1d810a34175b87f6d0b96cd76ec0b7b76b"
     },
     {
       "path": "docs/state/findings/ve-audit-cv10-1-findings.md",
@@ -1109,13 +1114,13 @@
     },
     {
       "path": "intent.md",
-      "bytes": 5978,
-      "sha256": "7c0cd7a4cdd6ac346b5d59ce290369fdb927abc358905d3cdc770959da4a0c0e"
+      "bytes": 5762,
+      "sha256": "bf8d008a2c676b7e5c9ad664e0dea7e4f180c2f2a35d1309d0c2c242bda2e83b"
     },
     {
       "path": "memory.md",
-      "bytes": 7276,
-      "sha256": "0056ba45d52c250880c89a4edca41c1cd41bef2b9c66906d1bbe69b872b01f37"
+      "bytes": 7197,
+      "sha256": "03952f0318b5cec725da377a924e82f1fee03b3a8fc6af7b3ccce068bf6c9dc9"
     },
     {
       "path": "muse.md",
@@ -2134,7 +2139,7 @@
     }
   ],
   "counts": {
-    "files": 426,
-    "bytes": 34837706
+    "files": 427,
+    "bytes": 34845987
   }
 }

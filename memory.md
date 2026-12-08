@@ -8,55 +8,53 @@ Updated post-merge or on a milestone — not on every PR. Distinct from
 the Codex Brain skill and from the Drive/SQLite Codex store. If this
 file disagrees with `RULES.md`, `RULES.md` wins.
 
-**Snapshot date:** 7 Dec 2026. Main verified live ~20:26 CST.
+**Snapshot date:** 8 Dec 2026. Main verified at `aa92532`.
 
-**For changing state, read `docs/state/README.md`** (PR #46 — draft,
-not on main yet). Open-PR states, CI results, and the decision list go
+**For changing state, read `docs/state/README.md`** (on main since
+`87f07c8`). Open-PR states, CI results, and the decision list go
 stale within hours; they live there, not here. This file carries only
 the slow-moving facts.
 
 ## Verified main
 
-- Main: `c5f3a44` — "docs(handbooks): add Flutter Play Billing
-  Masterbook (#41)", squash-merged 7 Dec 2026 ~17:25 CST under
-  Glenn's auto-merge order.
-- 26 of 46 PRs merged; 20 open, all drafts. 1 green draft (PR #46,
-  state handoff); the other 19 are dirty or manifest-red.
-- Manifest: `blueprints/FLUTTER_REFERENCE_MANIFEST.json`, 339 files
-  on main (402 with the PR #46 snapshot). The manifest gate is the
-  chain check: it proves the tree matches the recorded manifest, and
-  CI fails loudly on drift.
+- Main: `aa92532` — 8 Dec 2026. All previously open PRs are merged;
+  the branch list is empty apart from long-lived docs branches.
+- Manifest: `blueprints/FLUTTER_REFERENCE_MANIFEST.json`, 426 files
+  on main. `tools/verify_reference.py` exits 0 (INTACT).
+- `flutter-final-v2` exists only as a LOCAL tag (origin has just
+  `flutter-final`) — re-freeze vs retire is still Glenn's call.
 
-## Test counts (verified)
+## Test counts (verified 8 Dec 2026)
 
-- Python suite (`tests/`): **48 tests, passing** on main. Re-verified
-  on every placement run, most recently PR #46.
-- Native `@Test` total: **277** = 104 core + 85 android unit + 71 app
-  + 17 instrumented. (Dec-4 audit count; re-verify before citing in a
-  gate.)
-- Flutter: app/test 64; `packages/rename_core` 29;
+- Python suite (`tests/`): 46 collected; run reports 44 passed,
+  3 skipped.
+- Native: 270 unit tests across 39 XML suites in the laptop gate
+  (`:vision-core:test`, `:vision-android:testDebugUnitTest`,
+  `:vision-app:testDebugUnitTest`); instrumented device suites not
+  re-run in the Dec-8 audit.
+- Flutter: app/test 86; `packages/rename_core` 39;
   `packages/metadata_core` 20; `packages/media_library` 17.
-  (Dec-4 audit counts.)
 - CI is Python-only (`.github/workflows/python-app.yml`). It never runs
   Dart or Kotlin. A green CI run on a Dart/Kotlin PR proves the Python
   half only — the laptop Flutter/Gradle/device gates are the acceptance
   authority for that code.
 
-## Open audit items (Dec-4 program; all verdicts NOT RECONCILED)
+## Open audit items (re-audit 2026-12-08)
 
-- **87 findings, deduped: 8 blocker / 19 major / 60 minor.** Detail in
-  `docs/state/audits/` (PR #46). Roughly 8–10 closed by merged PRs;
-  ~20 in the 9 open code PRs; roughly 55–60 unbuilt in the 18-package
-  reconciliation spec pack (`docs/state/specs/`).
-- Sharpest open items: Flutter B1 (MP4 `-framerate 0` — root cause
-  pinned: `slideshow_service.dart:111`, `1000 ~/ 3000 = 0`, plus no
-  output rate); Flutter B3/B4 (chained-rename ordering, manifest
-  honesty); native B1 (unverified renames staying restorable);
-  C-M12 (GPS strip exists but covers 18 of 32 IFD tags — extend, do
-  not rebuild); QAD-2 (cloud-erase HTTP boundary, no contract test);
-  QAD-4 (main not branch-protected); LIC-1 (zero attribution for the
-  shipped Full-GPL FFmpegKit binary); MM-2 (retired
-  `ffmpeg-kit-full-gpl:2.3.0` — migration is decision MM-D6).
+- Full report: `docs/state/audits/vision-engine-re-audit-2026-12-08.md`.
+  Gates green; backlog NOT finished. The 2026-12-04 audit's blockers are
+  verified fixed except the decision-gated ones; P0–P3 unfinished work is
+  enumerated in the re-audit.
+- Sharpest open items (all STILL OPEN at the re-audit unless noted):
+  cloud erase unreachable in release (no `INTERNET`) + CV-D12 keep/cut;
+  Python undo jail bypass + short-row crash + manifest-after-execute;
+  native mid-batch abort losing undo truth + cache thread-safety (C-M9);
+  C-M12 (GPS strip covers 18 of 32 IFD tags — extend, do not rebuild);
+  QAD-2 (cloud-erase HTTP boundary, no contract test); QAD-4 (main not
+  branch-protected); LIC-1 (zero attribution for the shipped Full-GPL
+  FFmpegKit binary); MM-2 (retired `ffmpeg-kit-full-gpl:2.3.0` —
+  migration is decision MM-D6). Fixed since 4 Dec: Flutter B1–B4,
+  native B1, R-M2/R-M6, C-M4.
 - Sound areas — do not re-litigate without new evidence: Python
   canonical renamer core (chain ordering, manifest honesty, dry-run
   defaults, exit-code discipline); native no stubs/TODOs on main

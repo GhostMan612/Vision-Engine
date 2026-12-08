@@ -6,7 +6,7 @@
 module topology, entry points, commands, and typed links to external
 knowledge. Pointers only — never inline full docs. Every path in the
 on-main sections below was verified against main's tree
-(`c5f3a44`, 7 Dec 2026). Paths in open PRs are marked as such and are
+(`aa92532`, 8 Dec 2026). Paths in open PRs are marked as such and are
 NOT on main yet. Distinct from the Codex Brain skill and from the
 Drive/SQLite Codex store. If this file disagrees with `RULES.md`,
 `RULES.md` wins.
@@ -40,7 +40,7 @@ code. (`AGENTS.md` carries the same instruction.)
 ├── docs/                       # android-metadata-matrix.md, device runbooks
 │                               # (device-validation-2b/2c/mp4/mp5/mp6, device-probe-moto-g),
 │                               # extraction-boundary.md, parity-mp8.md, handbooks/
-├── docs/handbooks/             # 8 books on main (see Knowledge links)
+├── docs/handbooks/             # 18 books on main (see Knowledge links)
 ├── .github/workflows/          # python-app.yml — Python-only CI
 ├── .opencode/                  # agents/ (renamer, metadata, media-ops, library-pipeline),
 │                               # commands/ (verify, analyze, probe)
@@ -106,11 +106,11 @@ code. (`AGENTS.md` carries the same instruction.)
 
 ## Knowledge links (typed)
 
-- **Handbooks on main** (`docs/handbooks/`, 8 books + `README.md`):
+- **Handbooks on main** (`docs/handbooks/`, 18 books + `README.md`):
   Android Graphics; Android Sensors/GNSS/CameraX; Dart/Flutter;
   Kotlin Android; MCP Servers/Agent Orchestration; Media
   FFmpeg/yt-dlp; Performance Profiling; Flutter Play Billing
-  (RTDN/Integrity/PAD). 9 more in open draft PRs (#35–#39, #42–#45).
+  (RTDN/Integrity/PAD). All 18 books are on main (last merged 8 Dec 2026).
 - **Blueprints** (`blueprints/`): `VISION_ENGINE_MASTER_BLUEPRINT.md`,
   `ROADMAP.md`, `CURRENT_STATE.md`, `ARCHITECTURE.md`,
   `standalone-v1/S1..S6` (slice specs), `decisions/ADR-001..011`
@@ -127,17 +127,16 @@ code. (`AGENTS.md` carries the same instruction.)
   (`.opencode.json`), laptop watcher (`tools/chain-watcher.ps1`).
   Main untouched until Glenn's go/no-go after two full turns.
 
-## Pending — in open PRs, NOT on main (do not cite as on-main paths)
+## Pending — on `main` since 8 Dec 2026 (kept for the record)
 
 - `docs/state/` — VM state handoff snapshot (README index, audits,
-  findings, specs, REA reports, triaged notes). PR #46 (draft,
-  MERGEABLE/CLEAN + CI green). Includes
+  findings, specs, REA reports, triaged notes). Merged as `87f07c8`
+  (PR #46). Includes
   `docs/state/specs/vision-engine-local-model-reconciliation-spec-2026-12-05.md`
   (18 packages A–R) and
   `docs/state/rea/vision-engine-rea-autocopy-spec-2026-12-07.md`
-  (A1–A19 + B1–B8, gated on OSS-D2).
+  (A1–A19 + B1–B8, gated on OSS-D2), plus the Dec-8 re-audit
+  `docs/state/audits/vision-engine-re-audit-2026-12-08.md`.
 - `docs/REPO_STATE.md` + `docs/decisions/` — closeout decisions +
-  repo-state snapshot. PR #40 (draft, MERGEABLE/UNSTABLE, CI red on
-  manifest staleness).
-- `docs/handbooks/` additions — 9 books in PRs #35–#39, #42–#45 (all
-  dirty after #41; rebase is Tinsel's job).
+  repo-state snapshot. Merged via PR #40.
+- `docs/handbooks/` additions — all 9 remaining books merged 8 Dec 2026.
