@@ -1154,8 +1154,8 @@
     },
     {
       "path": "native/vision-android/build.gradle.kts",
-      "bytes": 1132,
-      "sha256": "fad8c301acffb387d01ad70481a96b9f4e0614f466ce3d59aec4ad9d93f77f54"
+      "bytes": 1186,
+      "sha256": "62861b292f014685e0988b309ef1622beab208caad9bd8a810aab21774143d3c"
     },
     {
       "path": "native/vision-android/src/androidTest/AndroidManifest.xml",
@@ -1239,8 +1239,8 @@
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/pipeline/MediaPipeline.kt",
-      "bytes": 12441,
-      "sha256": "cbad4873cb3de4107119be2d95a2c668214bf294f5b76668725bdd2484b1eba3"
+      "bytes": 12588,
+      "sha256": "b6a67897e22dfeb002cdfe33c5ad114a6f4d0ddf4a56b493498e2cde8e951604"
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/pipeline/ViewerPipeline.kt",
@@ -1279,13 +1279,18 @@
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/thumbs/PhotoThumbs.kt",
-      "bytes": 4517,
-      "sha256": "7f5fda12470258d610abe9e82ce1c486a42bdedb4cccef119b18d2cde6de8741"
+      "bytes": 5140,
+      "sha256": "17cfa12bc353c3160a2912739f8229668c521d27acb43b3c9d2f47b5a0d14245"
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/thumbs/VideoFrames.kt",
-      "bytes": 4029,
-      "sha256": "a5926b090ce7d99725522f68b04c045f4d1c2e211cdfde83ece336f64b68cec3"
+      "bytes": 4817,
+      "sha256": "0769286971bbb9fb1843fac551dedf0889fd160faa9efcafe94e19495a92ee14"
+    },
+    {
+      "path": "native/vision-android/src/main/kotlin/com/visionengine/android/tracing/TraceSection.kt",
+      "bytes": 741,
+      "sha256": "7b40d24e20f15aa16acdfc64a2278876f080239810a3b1b615c086860ca60045"
     },
     {
       "path": "native/vision-android/src/test/kotlin/com/visionengine/android/meta/ExifOpsTest.kt",
@@ -1369,8 +1374,8 @@
     },
     {
       "path": "native/vision-app/src/main/AndroidManifest.xml",
-      "bytes": 560,
-      "sha256": "b1f13b3f28b4ae50b79b751ec7b80861c944a2c342519f96188d0626a4a834fe"
+      "bytes": 606,
+      "sha256": "798e88aeab55a680a60aa85fab3356f100566922daebeacfc7af07eb19d44e01"
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/AppRoot.kt",
@@ -1399,8 +1404,8 @@
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/renamer/RenamerViewModel.kt",
-      "bytes": 23967,
-      "sha256": "be3730b56a79f56c4dc69dd441c1479043d59257365efb1e6526d1eda97884ae"
+      "bytes": 24124,
+      "sha256": "dcdb1bdf05c445e5db64d86fcbab8d4f57fd8452ec4dd1bdde3b4f78ec153e4b"
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/renamer/SafRenameBackend.kt",
@@ -2039,7 +2044,7 @@
     }
   ],
   "counts": {
-    "files": 407,
-    "bytes": 21649945
+    "files": 408,
+    "bytes": 21652501
   }
 }
