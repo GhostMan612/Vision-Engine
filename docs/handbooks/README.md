@@ -79,3 +79,11 @@ Working notes (tuned to this repo): `~/workspace/research_notes/flutter-play-bil
 Fit here (light): Vision has ZERO GGUF/VLM/Ollama surface — no model downloads, no local LLM, no embeddings; the only ML is the bundled TFLite selfie segmenter. This book is placed as the reference for the TFLite session-reuse rule (CV11-1) and the D7 VLM scope decision, not as a live build order.
 
 Errata, verified against the repo (no corrected Drive version exists — recorded here until a rebuild lands): Ollama is port 11450, not 11434 (the book prints `http://127.0.0.1:11434/v1`); `n_threads = 2` on Dimensity 6300 (2 performance cores), not "pin to your 4 performance cores"; nomic-embed-text is 768d, not 384d.
+
+## Open-Source Licensing, Commercial Compliance & SBOM Governance (v1.2)
+
+- `oss_licensing_compliance_sbom_complete_masterbook_v1_2.pdf` — Open-Source Licensing, Commercial Compliance & SBOM Governance Complete 10-Pack Masterbook (v1.2), all 10 packs, 12 pp (License Taxonomy/Commercial Matrix; Copyleft/Linking/IPC/Clean Room; AI Models/Weights/Research-Only Traps; Fonts/Maps/Audio/Creative Commons Assets; Android AboutLibraries/Native .so; Python/C++/Godot Polyglot Auditing; SBOM/CycloneDX/SPDX/CISA; Dual Licensing/NOTICE/Commercial Editions; CI License Policy Gates/SBOM; Master Index/Decoder/Compliance Gallery)
+
+Fit here: Vision has no license file on main (OSS-D2 still open, Glenn's decision). This book is the reference for OSS-D2, the SBOM gate, and the FFmpegKit GPL attribution (LIC-1). It supersedes open draft PR #37, which places the v1.1 book — #37 should be closed unmerged once this lands.
+
+Errata, verified by text extraction of the v1.2 PDF (8 Dec 2026): C1 STILL WRONG — Pack 6 still labels JUCE as GPLv3 ("Dual-licensed frameworks (JUCE/Tracktion GPLv3 vs. Commercial)"; "Frameworks like JUCE or Tracktion Engine offer GPLv3 (not AGPLv3...)"); JUCE 9.0.5 is AGPL-3.0-only (Tracktion as GPLv3 is right, JUCE as GPLv3 is wrong). C3 STILL WRONG — the Pack 9 gate still prints `scanners: "license"` + `severity: "HIGH,CRITICAL"`; unknown licenses are not blocked (fix: `severity: "UNKNOWN,HIGH,CRITICAL"`). v1.2's only content change vs v1.1 is one added SDXL model-license row; the file's internal title still reads "(v1.1 Patched)".

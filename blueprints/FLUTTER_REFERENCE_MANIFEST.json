@@ -674,8 +674,8 @@
     },
     {
       "path": "docs/handbooks/README.md",
-      "bytes": 12410,
-      "sha256": "12dbfa2b42985e46967380e5db607027f9a208da58d37acac63f6bbaf496e8d0"
+      "bytes": 13975,
+      "sha256": "6ae6f29b85f6308e98e12ec483a345c851b658bae61e37d3a952b07573689c80"
     },
     {
       "path": "docs/handbooks/android_graphics_complete_masterbook_17_vmh9.pdf",
@@ -716,6 +716,11 @@
       "path": "docs/handbooks/media_ffmpeg_ytdlp_complete_masterbook_9_87ry.pdf",
       "bytes": 1773253,
       "sha256": "2cb72ee02cc18dc3c21e5884e73fb36f4ddcf9fd2e3f5c7ff09cc85c2a03d834"
+    },
+    {
+      "path": "docs/handbooks/oss_licensing_compliance_sbom_complete_masterbook_v1_2.pdf",
+      "bytes": 1502228,
+      "sha256": "908a42bd49163beae93db757f1c9775691b45a10dc5f3e1aa9d23850c121466c"
     },
     {
       "path": "docs/handbooks/performance_profiling_complete_masterbook_7_mxry.pdf",
@@ -2019,7 +2024,7 @@
     }
   ],
   "counts": {
-    "files": 403,
-    "bytes": 20033356
+    "files": 404,
+    "bytes": 21537149
   }
 }
