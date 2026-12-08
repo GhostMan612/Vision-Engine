@@ -14,6 +14,7 @@ import com.visionengine.android.saf.FolderState
 import com.visionengine.android.saf.GrantEntry
 import com.visionengine.android.saf.GrantState
 import com.visionengine.android.saf.SafDiscovery
+import com.visionengine.android.tracing.traceSection
 import com.visionengine.core.MediaKind
 import com.visionengine.core.rename.MANIFEST_STATUS_RESTORED
 import com.visionengine.core.rename.ManifestRow
@@ -326,14 +327,16 @@ class RenamerViewModel(
         }
         _manifestFile.value = file
         val result = withContext(Dispatchers.IO) {
-            executePlan(
-                ordered = ordered,
-                cyclic = cyclic,
-                sourceUriOf = { op -> lastContentUris[op.srcPath] ?: "" },
-                treeUri = grant.uri,
-                treeDocumentId = docId,
-                backend = backend,
-            )
+            traceSection("RenamerViewModel.execute") {
+                executePlan(
+                    ordered = ordered,
+                    cyclic = cyclic,
+                    sourceUriOf = { op -> lastContentUris[op.srcPath] ?: "" },
+                    treeUri = grant.uri,
+                    treeDocumentId = docId,
+                    backend = backend,
+                )
+            }
         }
         _executeResult.value = result
         _previewFresh.value = false

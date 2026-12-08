@@ -14,7 +14,8 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.test.core.app.ApplicationProvider
 import com.visionengine.android.saf.DisplayNameSource
 import com.visionengine.android.saf.FolderState
@@ -36,25 +37,14 @@ class RenamerScreenTest {
     private lateinit var treeUri: Uri
 
     private fun scrollToText(text: String) {
-        for (step in 1..12) {
+        for (step in 0..25) {
             try {
                 composeRule.onNodeWithText(text).assertExists()
                 composeRule.onNodeWithText(text).performScrollTo()
                 return
             } catch (e: AssertionError) {
-                try {
-                    composeRule.onNode(hasScrollAction())
-                        .performScrollToIndex(step * 3)
-                } catch (bounds: IllegalArgumentException) {
-                    val count = Regex("\\[0, (\\d+)\\)")
-                        .find(bounds.message ?: "")
-                        ?.groupValues
-                        ?.get(1)
-                        ?.toIntOrNull()
-                        ?: throw bounds
-                    composeRule.onNode(hasScrollAction())
-                        .performScrollToIndex(count - 1)
-                }
+                composeRule.onNode(hasScrollAction())
+                    .performTouchInput { swipeUp() }
                 composeRule.waitForIdle()
             }
         }
