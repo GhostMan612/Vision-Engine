@@ -723,6 +723,321 @@
       "sha256": "7bd6acc2cbb029f53181deae7135c6c3389b82db09f1e412b7c1e5730c5e6941"
     },
     {
+      "path": "docs/state/README.md",
+      "bytes": 14710,
+      "sha256": "6c1dab56120bec05fd32970bf26c496cccf6facf3f00c6be6eb23a7d16276e6b"
+    },
+    {
+      "path": "docs/state/audits/vision-engine-adversarial-audit-2026-12-04.md",
+      "bytes": 13339,
+      "sha256": "f7f7cd7ae539d7367fdbc4896e754c27e179b301d6f5625ef89802582812cf41"
+    },
+    {
+      "path": "docs/state/audits/vision-engine-android-gfx-audit-2026-12-04.md",
+      "bytes": 26400,
+      "sha256": "3ca19b3b449610feebb2f8949b6df674294a16b9b077fdabe809da14ee469427"
+    },
+    {
+      "path": "docs/state/audits/vision-engine-ffmpeg-qa-audit-2026-12-04.md",
+      "bytes": 62622,
+      "sha256": "b5f510b3efc7fb20b15efc729bfa2ba2e8e3159c04807ca35a7464766b916efe"
+    },
+    {
+      "path": "docs/state/audits/vision-engine-kotlin-10pack-audit-2026-12-04.md",
+      "bytes": 16876,
+      "sha256": "9e75b9a374735dff1f9204529f9ad137403b8207225c4a7c12d0ab97ecb5e784"
+    },
+    {
+      "path": "docs/state/audits/vision-engine-kotlin-handbook-audit-2026-12-04.md",
+      "bytes": 56478,
+      "sha256": "0c36a2191bcfd74ce42ea698a48dec29f3d77faaa2eba0ad734b651dabc6e8c6"
+    },
+    {
+      "path": "docs/state/audits/vision-engine-perf-mcp-ffmpeg10pack-audit-2026-12-04.md",
+      "bytes": 47766,
+      "sha256": "0c03c90d1595fd99e06adfe187c60756eb52304a398020d4b2ac4bd8a460d971"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-cv10-1-findings.md",
+      "bytes": 16906,
+      "sha256": "36c1d4c0288a3c03cb23562c25af97192b6e0cad479dbb87514a22998eee1be4"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-cv11-1-findings.md",
+      "bytes": 15588,
+      "sha256": "b77f9b4a2f4a2e6c1c8ea5b895fe68271f241c1d07986ea3900087f3cc3dd210"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-dart10-1-findings.md",
+      "bytes": 40021,
+      "sha256": "7d59b9acf3d086f354ed6cd4261889269b1f7d97d9a9e97f847ff0d2854f0d73"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-ff-1-findings.md",
+      "bytes": 23295,
+      "sha256": "6bb6442fb5f80ef86b77ece7ed8d366e9b251e928ad37968a74a8ef82a4fa95d"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-ff10-1-findings.md",
+      "bytes": 17575,
+      "sha256": "3077d4398c002656f0c2c9feafc8fb989f54bd880effb5c1fe61877df88ba556"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-gfx-1-findings.md",
+      "bytes": 15163,
+      "sha256": "b5552902e571e7c74a34b5d0533768677469e42ea6b93e966ddd3969fc3da4e2"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-gfx-2-findings.md",
+      "bytes": 17826,
+      "sha256": "413b51c13c99101682fa55c4e83a97f524ce4ec1667bfb422bc17048da7b083e"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-gfx-3-findings.md",
+      "bytes": 17557,
+      "sha256": "4f4334396eb212cfd267884ceae775d1407cb564ac39b7c6c94f19c624c323f7"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-gfx10-1-findings.md",
+      "bytes": 34592,
+      "sha256": "b65c0f3dd73751601ad6c686f39437bcb375ed9cfc321235bb237ddeace86e78"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-gradle-1-findings.md",
+      "bytes": 26919,
+      "sha256": "1b3715f26ec9424f69b2697c949ab531ed1b1f7dbe3ad15a99c0946ebfa88277"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-k10-1-findings.md",
+      "bytes": 20628,
+      "sha256": "57fa30969eeba599c48086319abb0e477fdad9f4d9aa99c45a72ac0d112982ad"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-k10-2-findings.md",
+      "bytes": 18289,
+      "sha256": "a5b4e59cdd8f65b473ad12a8e812a5fb8aa3152a91b8868b6d39c46ef7262521"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-k10-3-findings.md",
+      "bytes": 27616,
+      "sha256": "cc40094788fca11bb6dbd38768194f88f8cc01a57c98e3bf83620eee61c37915"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-kotlin-1-findings.md",
+      "bytes": 33818,
+      "sha256": "f136ee23dae7bf7e628fa95b6c7fe641c2f6488271764259e775bf9906ce44a2"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-kotlin-2-findings.md",
+      "bytes": 22194,
+      "sha256": "166a4eba303758fb7314dbd359df982dd9f9cb576e1110dabc6d134130de6513"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-kotlin-3-findings.md",
+      "bytes": 22945,
+      "sha256": "170721cb40f0fc30c52b4613d56a65d3d3a361eb9ad504c69d7979627bdb043e"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-lic-1-findings.md",
+      "bytes": 24088,
+      "sha256": "1cff9cba92283cf0a7b8092ecdc859aaba700785aa0232e12aa4b8eda69cc6d6"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-mcp-1-findings.md",
+      "bytes": 22294,
+      "sha256": "6c39da5e56b1dcdbb18878f8659024cddee60750474fc8375a976dacef83e2a5"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-mm-1-findings.md",
+      "bytes": 24615,
+      "sha256": "d7cb7cda8cc9968e8d665e7b56e94d911faf4ca3e7f39bd1a4cbd7c0fba98d4a"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-oss11-1-findings.md",
+      "bytes": 27548,
+      "sha256": "62eefe84fcbc8f1628674cbb9b7f4da31c8e910a0f21527401a5c2271e72c949"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-perf-1-findings.md",
+      "bytes": 27599,
+      "sha256": "440316f09ad07be4c69f21f7903d6bde42996eaec95e7eff7916eef0928ee541"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-play-1-findings.md",
+      "bytes": 11091,
+      "sha256": "c930bcfb92668ad65bcd55c95677aaee682fb8e8d0abefe55a5acb5c243b83b9"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-play-2-findings.md",
+      "bytes": 9924,
+      "sha256": "e107a8c4efcb4a808d5ecd41503fe1d19ebd1c076b56b78ba4609cb8266a34fe"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-play-3-findings.md",
+      "bytes": 29416,
+      "sha256": "7742aaa2e16802cb55258762c071c48212b44c8ce87b0fb31168c72b825194ed"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-qa-1-findings.md",
+      "bytes": 26255,
+      "sha256": "5d79bd0412c59cb1d39d98456fbec73ecb8e1289ce282631acba3f4e6ccd7297"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-qa-2-findings.md",
+      "bytes": 29584,
+      "sha256": "f6dece770638f271f069448f6510614fdd9615e777fa6025445571d2e44543c3"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-qa10-1-findings.md",
+      "bytes": 23437,
+      "sha256": "e2ee72d84e6d3ef78eb1e49c7f30198f0192851c9b4018db33a5d8f0147849d4"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-qa11-1-findings.md",
+      "bytes": 19302,
+      "sha256": "6287b160de0d400ff986d330d094b0a5a7e1b8792c3a228ccfc527242e9b795b"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-qa12-1-findings.md",
+      "bytes": 21351,
+      "sha256": "b9a6e8425d12b7c56772f332efd5b2232c1a5d0088b1d83d98b1c8bb899e7847"
+    },
+    {
+      "path": "docs/state/findings/ve-audit-sensors-1-findings.md",
+      "bytes": 24474,
+      "sha256": "5fb27c7ac5fbee442ca5e2f0a19c0d2cd8b2873b6306d536ffe608a0cd638f64"
+    },
+    {
+      "path": "docs/state/notes/android-gfx-master-handbook-notes.md",
+      "bytes": 107169,
+      "sha256": "73c12ce94fae4adf3ab50dfbbe583c54ff4e66325fcfd2a851865f0adfb97dd4"
+    },
+    {
+      "path": "docs/state/notes/android-gradle-kts-ndk-16kb-master-handbook-notes.md",
+      "bytes": 62912,
+      "sha256": "72fe7e161e78871ce146c8cb8b96adb862b7af8af8e9537c38f4d436c45bf33c"
+    },
+    {
+      "path": "docs/state/notes/android-sec-master-handbook-notes.md",
+      "bytes": 116162,
+      "sha256": "265f2b4cbaf0e50c805a4659e989c03d0b83d44bd9e3aec94b656eac57002c3d"
+    },
+    {
+      "path": "docs/state/notes/android-sensors-gnss-camerax-master-handbook-notes.md",
+      "bytes": 74764,
+      "sha256": "e7331514736ddfa208563c520273f4ac905fa12fef95244802ec4a0af8ba9782"
+    },
+    {
+      "path": "docs/state/notes/cv-ocr-drone-master-handbook-notes.md",
+      "bytes": 52291,
+      "sha256": "643d50df59bd2239d8f5994683880ef39c3841daf111798c73001c27defe0331"
+    },
+    {
+      "path": "docs/state/notes/dart-flutter-master-handbook-notes.md",
+      "bytes": 68658,
+      "sha256": "60fe0407b45288990fc99abad7393d494b12929350b1f0ea7fb98584ef5fc143"
+    },
+    {
+      "path": "docs/state/notes/ffmpeg-master-handbook-notes.md",
+      "bytes": 75728,
+      "sha256": "9bbefcff85a5841c3bf7ca0cec317fc92b45000f99ba473de534ec2bd4fc9edd"
+    },
+    {
+      "path": "docs/state/notes/flutter-play-billing-rtdn-integrity-pad-master-handbook-notes.md",
+      "bytes": 37008,
+      "sha256": "0f54188b43269539773b2140daffbdcf0794aa9a354d52f66bd159cc2cd16294"
+    },
+    {
+      "path": "docs/state/notes/git-cicd-master-handbook-notes.md",
+      "bytes": 83183,
+      "sha256": "add62c1827983d5ccdfeb1fc467605aae1249e0a49849699db39c06552db0e8a"
+    },
+    {
+      "path": "docs/state/notes/jetpack-compose-master-handbook-notes.md",
+      "bytes": 33976,
+      "sha256": "adab8b6bde6b367a98227f5dea602ee953b78f0d5b581518288bfa41f9cbe98f"
+    },
+    {
+      "path": "docs/state/notes/kotlin-android-master-handbook-notes.md",
+      "bytes": 90201,
+      "sha256": "31689108be3256f277a37c6fec907b0fbabdca2c08e6fbac2cdf20103a56e2ba"
+    },
+    {
+      "path": "docs/state/notes/masterbook-matrix-gaps-2026-12-05.md",
+      "bytes": 40130,
+      "sha256": "816fd14aabac5047dfef7fc727b936bf122c35afbdbe51ece7e441f25f4d8efd"
+    },
+    {
+      "path": "docs/state/notes/mcp-servers-agent-orchestration-master-handbook-notes.md",
+      "bytes": 58081,
+      "sha256": "5164cd7f9e82cc5fffa2775f6e005c06c54fb8e31ff141bf9d8173e615951229"
+    },
+    {
+      "path": "docs/state/notes/multimedia-mediastore-ffmpeg-whisper-master-handbook-notes.md",
+      "bytes": 48486,
+      "sha256": "92dba63a0d34d8a7947f16f607293d186a997f59c2c726b5de6860eb8668cd8b"
+    },
+    {
+      "path": "docs/state/notes/oss-licensing-compliance-sbom-master-handbook-notes.md",
+      "bytes": 52270,
+      "sha256": "fa746a5fe27ebf7d1012e4c9f57c2d4203bdb4e23db440fc45cb05012e6e6272"
+    },
+    {
+      "path": "docs/state/notes/performance-profiling-master-handbook-notes.md",
+      "bytes": 60531,
+      "sha256": "e2829924fe7ca8580810077ba73c4aae3b1a6a6c510f4cc0458f53b7383f3942"
+    },
+    {
+      "path": "docs/state/notes/play-billing-release-master-handbook-notes.md",
+      "bytes": 48915,
+      "sha256": "2b7db44fd52f36fb2c846616f5def650f71dcef3508fd6930645917f53d218a5"
+    },
+    {
+      "path": "docs/state/notes/qa-master-handbook-notes.md",
+      "bytes": 121467,
+      "sha256": "2657456ec18ba51bb7c86e99debe0ca2b542e14732df946767cd051bbc9c413c"
+    },
+    {
+      "path": "docs/state/rea/vision-engine-rea-autocopy-spec-2026-12-07.md",
+      "bytes": 103953,
+      "sha256": "2e11fdf71dc8a44d75ee8c808bbf6ddaac314601d31e5e7055aa44fe3aebe586"
+    },
+    {
+      "path": "docs/state/rea/vision-engine-rea-pass-1-2026-12-07.md",
+      "bytes": 30596,
+      "sha256": "0503c7fe16ade3d9795e1c36fe6e3b6599237120bb1ec0c1875c1013b2722527"
+    },
+    {
+      "path": "docs/state/rea/vision-engine-rea-pass-2-2026-12-07.md",
+      "bytes": 112920,
+      "sha256": "a41bf3a1b5da96a24371118498b8b152fac39298cbaf645aa2239d26d07461eb"
+    },
+    {
+      "path": "docs/state/specs/vision-engine-ci-gate-draft.yml",
+      "bytes": 4253,
+      "sha256": "e0cace3911a0addd66555f151e2fa13a6ba14129500bd45347148055a4696b79"
+    },
+    {
+      "path": "docs/state/specs/vision-engine-flutter-rename-integrity-pr-spec-2026-12-04.md",
+      "bytes": 42929,
+      "sha256": "02b11413546077f2b050100a723d0c80ba3f903d01bfb379a1b6726fcb126292"
+    },
+    {
+      "path": "docs/state/specs/vision-engine-local-model-reconciliation-spec-2026-12-05.md",
+      "bytes": 52698,
+      "sha256": "c36669cdfcef249a69bfd0533687bf4e8520ba6b22246525f7f4de2f92316927"
+    },
+    {
+      "path": "docs/state/specs/vision-engine-self-aware-self-improving-design-2026-12-07.md",
+      "bytes": 26097,
+      "sha256": "c21727842708e0f2fefce0d81ae53a81e40633af9b40064d4ce5c159d06d247d"
+    },
+    {
+      "path": "docs/state/vision-engine-masterbooks-check-2026-12-06.md",
+      "bytes": 2467,
+      "sha256": "d034f0496e2f6236276ba0f214f62fa7c09b2e041a08eb035bbe15f20f5cefad"
+    },
+    {
       "path": "muse.md",
       "bytes": 30816,
       "sha256": "0c62877a77c4b96bb82ab72e0c5efdb9ce42aa7415b5b9c2c1bcd77452190500"
@@ -1699,7 +2014,7 @@
     }
   ],
   "counts": {
-    "files": 339,
-    "bytes": 15772808
+    "files": 402,
+    "bytes": 18310754
   }
 }
