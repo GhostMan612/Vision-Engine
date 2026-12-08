@@ -344,8 +344,8 @@
     },
     {
       "path": "app/lib/features/slideshow/slideshow_service.dart",
-      "bytes": 7839,
-      "sha256": "cbd803992f2300618835fe2dc0327656bf45cb3452278a8bdc5239a0ababd10b"
+      "bytes": 8090,
+      "sha256": "60179ca6ce312ee9457dec0f0b8cae1db38d2847b017b5a217a2af1cc7f1521d"
     },
     {
       "path": "app/lib/library/library_pipeline.dart",
@@ -424,13 +424,13 @@
     },
     {
       "path": "app/test/rename_flow_test.dart",
-      "bytes": 8078,
+      "bytes": 8309,
       "sha256": "11960c44f2eea508bf0dd2bc288c4c374d271c35c3d382055d75ca04ac8a072b"
     },
     {
       "path": "app/test/slideshow_service_test.dart",
-      "bytes": 4216,
-      "sha256": "f35288245ecd77f276bc9203c10931d09f668e5dad11cf4844f717b93ad7b8ee"
+      "bytes": 5080,
+      "sha256": "2acd0f746a378315408122a6d63eccb74f06df337675d73499fd7d96ff8f0fd2"
     },
     {
       "path": "app/test/thumb_store_test.dart",
@@ -2040,6 +2040,6 @@
   ],
   "counts": {
     "files": 407,
-    "bytes": 21644425
+    "bytes": 21645771
   }
 }

@@ -88,6 +88,7 @@ class SlideshowService {
     try {
       final Directory temp =
           await Directory.systemTemp.createTemp('ve-slideshow-mp4-');
+      final String tmpPath = '$outPath.tmp';
       try {
         int frames = 0;
         int maxWidth = 0;
@@ -116,7 +117,7 @@ class SlideshowService {
         final List<String> command = mp4Command(
           framesPattern:
               '${temp.path}${Platform.pathSeparator}f%03d.jpg',
-          outPath: outPath,
+          outPath: tmpPath,
           durationMs: durationMs,
           width: maxWidth,
           height: maxHeight,
@@ -127,15 +128,18 @@ class SlideshowService {
         final rc = await session.getReturnCode();
         final bool ok = rc != null && rc.isValueSuccess();
         final bool verified =
-            File(outPath).existsSync() && File(outPath).lengthSync() > 0;
-        final List<String> warnings = ok
+            File(tmpPath).existsSync() && File(tmpPath).lengthSync() > 0;
+        if (ok && verified) {
+          File(tmpPath).renameSync(outPath);
+        }
+        final List<String> warnings = ok && verified
             ? const <String>[]
             : <String>[
                 'ffmpeg session failed',
                 ...await _ffmpegLogTail(session),
               ];
         return SlideshowReceipt(
-          changed: ok,
+          changed: ok && verified,
           verified: ok && verified,
           outPath: outPath,
           frames: frames,
@@ -143,6 +147,9 @@ class SlideshowService {
         );
       } finally {
         temp.delete(recursive: true).ignore();
+        if (File(tmpPath).existsSync()) {
+          File(tmpPath).deleteSync();
+        }
       }
     } catch (e) {
       return SlideshowReceipt(
