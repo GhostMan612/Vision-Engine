@@ -72,6 +72,15 @@ Corrections: the book invents identifiers that look Tagger-shaped but aren't in 
 
 Working notes (tuned to this repo): `~/workspace/research_notes/dart-flutter-master-handbook-notes.md` (357 → 1,134 lines) on Phoenix's side.
 
+## Git & GitHub Actions CI/CD Complete 10-Pack Masterbook
+
+- `git_github_actions_complete_masterbook_5_xshs.pdf` — Git & GitHub Actions CI/CD, all 10 packs, 20 pp (Git Mastery, Branching, Undo/Rescue & gh CLI; GitHub Actions Core: Workflows, Matrix, Caching & Artifacts; Tag Release, SHA-256 & Hardened OIDC Supply Chain; Git Worktrees, Bisect & Clean Rebase; Supply-Chain & 40-Char SHA Pinning; Release Engineering & Attestations; Portability & Composite Actions; Rulesets, CODEOWNERS & PR Hygiene; .gitattributes, Hooks & Secret Purge; CI/CD Gallery & Master Index). Packs 1–3 reproduced verbatim from the 4-pack; Packs 4–9 new; Pack 10 revised.
+
+Fit here: the repo-touching items are Glenn's decisions (rulesets/CODEOWNERS adoption — skip "require branches to be up to date"; release.yml; SHA pinning; .gitattributes), sequenced behind the open code PRs. Pack 5's SHA pinning is the authority the QA/OSS gate drafts follow. Pack 9's .gitattributes advice matters here — this repo is one of 7 without one. The book names the token-scope limit IN THE BOOK ITSELF: fine-grained PATs without the `workflows` scope cannot push `.github/workflows/*.yml` edits — matches this VM's token.
+
+Corrections: the book's Pack 8 lifecycle command VIOLATES Rule 11 (chained `gh pr ready && gh pr merge --squash --delete-branch`) — never run it; merge, verify the merge commit, then delete the branch as a separate step. All three SHAs printed in Packs 5–7 are verified real (via `gh api`). Source note: the notes cite `git_github_actions_complete_masterbook_5_xshs.pdf` (20 pp); the shorter `git_cicd_master_handbook_2_xwvx.pdf` (9 pp) is the 4-pack and was NOT placed. The PDF carries no Title/Author metadata — the title above is from the printed first page.
+
+Working notes (tuned to this repo): `~/workspace/research_notes/git-cicd-master-handbook-notes.md` (1,320 lines) on Phoenix's side.
 ## Android Gradle KTS, NDK & 16 KB Compliance Complete 10-Pack Masterbook
 
 - `android_gradle_kts_ndk_16kb_complete_masterbook_13_4qnk.pdf` — Android Gradle KTS, NDK & 16 KB Compliance, all 10 packs, 21 pp (Gradle KTS & Version Catalogs; Build Types & Product Flavors; BOMs, KSP & Convention Plugins; R8 Shrinking, ProGuard Rules, Resource Shrinking & Retrace; NDK/CMake/ABIs; Play 16 KB Compliance; Signing & Bundletool; Build Speed & Cache Isolation; Android CI/CD; Gallery & Decoder). Pack 10 first in file order.
