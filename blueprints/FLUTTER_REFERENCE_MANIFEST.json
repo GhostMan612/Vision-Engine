@@ -254,8 +254,8 @@
     },
     {
       "path": "app/lib/adapters/local_rename_adapter.dart",
-      "bytes": 5442,
-      "sha256": "24024373a66f44cdb49a02d079db6d43b054735e26fcb6fe6b2d1d76be5f514c"
+      "bytes": 6355,
+      "sha256": "ba7df23c517dede2ca010529cd1e97d26cd0986cbf36f641ea8fc6cf6f38a3ec"
     },
     {
       "path": "app/lib/adapters/manip_adapter.dart",
@@ -424,8 +424,8 @@
     },
     {
       "path": "app/test/rename_flow_test.dart",
-      "bytes": 8309,
-      "sha256": "11960c44f2eea508bf0dd2bc288c4c374d271c35c3d382055d75ca04ac8a072b"
+      "bytes": 9873,
+      "sha256": "31eb5fb9bb8a9d8a19911f970665110e702ae77cbcfad17c9cad102ae5cdd0d5"
     },
     {
       "path": "app/test/slideshow_service_test.dart",
@@ -2040,6 +2040,6 @@
   ],
   "counts": {
     "files": 407,
-    "bytes": 21645771
+    "bytes": 21648248
   }
 }
