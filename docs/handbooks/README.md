@@ -72,6 +72,15 @@ Corrections: the book invents identifiers that look Tagger-shaped but aren't in 
 
 Working notes (tuned to this repo): `~/workspace/research_notes/dart-flutter-master-handbook-notes.md` (357 → 1,134 lines) on Phoenix's side.
 
+## Android Gradle KTS, NDK & 16 KB Compliance Complete 10-Pack Masterbook
+
+- `android_gradle_kts_ndk_16kb_complete_masterbook_13_4qnk.pdf` — Android Gradle KTS, NDK & 16 KB Compliance, all 10 packs, 21 pp (Gradle KTS & Version Catalogs; Build Types & Product Flavors; BOMs, KSP & Convention Plugins; R8 Shrinking, ProGuard Rules, Resource Shrinking & Retrace; NDK/CMake/ABIs; Play 16 KB Compliance; Signing & Bundletool; Build Speed & Cache Isolation; Android CI/CD; Gallery & Decoder). Pack 10 first in file order.
+
+Fit here: the Gradle audit (GR-1/GR-2) was run against this book. Pack 6 is the first complete 16 KB gate script; Pack 9 is the first Android CI/CD pack naming Glenn's devices (Moto G 2025 + BLU B160V) for ADB smoke tests. Pack 1's `libs.versions.toml` adoption is decision D1 (K3-2); Pack 7's signing route is decision D6. Era anchors are illustrative, not current (AGP 8.7.3 / Kotlin 2.1.0 / NDK r27/r28).
+
+Corrections: the book's Pack 6 16 KB CI script is BROKEN as printed — `strtonum()` is gawk-only and ubuntu-latest has mawk; never copy it verbatim. The fixed form is in `~/workspace/ve-audit-gradle-1-findings.md`. The older `kotlin_android_gradle_ndk_16kb_adb_pack3_14_1nsz.pdf` (3 pp, Pack 3 quick-peek) is NOT this book and was not placed. The PDF carries no Title/Author metadata — the title above is from the printed first page.
+
+Working notes (tuned to this repo): `~/workspace/research_notes/android-gradle-kts-ndk-16kb-master-handbook-notes.md` (1,142 lines) on Phoenix's side.
 ## Jetpack Compose Master Handbook (Complete 10-Pack)
 
 - `00_Jetpack_Compose_Master_For_Dummies_Handbook_0_f9bk.pdf` — Jetpack Compose Master Handbook, all 10 packs, 63 pp (UI & Screen Architecture; Canvas HUDs, Maps & Audio/EQ; Motion, Gestures & AGSL Shaders; Architecture, StateFlow & Data; Testing, ADB QA & Release; Material 3 Theming & Adaptive; AI, Voice & Hardware Quick-Peek; Visual UI Wireframe Gallery; Full-Screen Archetypes Gallery; Master Index & Prompt-Builder). Pack 10 first in file order.
