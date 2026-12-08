@@ -1394,8 +1394,8 @@
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/renamer/RenamerScreen.kt",
-      "bytes": 11242,
-      "sha256": "d306f90f382c3306e75186e329fb4a2d0da54cbe73199bb7f226e498857e185b"
+      "bytes": 11800,
+      "sha256": "6fc7cba0845c509d8459a6a25a8a2be73650acdca238b74638de53d897ad295d"
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/renamer/RenamerViewModel.kt",
@@ -2040,6 +2040,6 @@
   ],
   "counts": {
     "files": 407,
-    "bytes": 21648408
+    "bytes": 21648966
   }
 }
