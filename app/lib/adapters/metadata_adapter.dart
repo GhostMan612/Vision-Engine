@@ -75,9 +75,6 @@ const Map<String, MediaTypeInfo> _mediaTypes =
   'webm': MediaTypeInfo('video/webm', MediaKind.video),
 };
 
-final RegExp _iso6709 =
-    RegExp(r'^([+-]\d+(?:\.\d+)?)([+-]\d+(?:\.\d+)?)$');
-
 class _Decoded<T> {
   _Decoded(this.meta, this.warnings);
 
@@ -315,21 +312,17 @@ class MetadataAdapter {
       }
       return;
     }
-    final RegExpMatch? match = _iso6709.firstMatch(value.trim());
-    final double? latitude =
-        match == null ? null : double.tryParse(match.group(1)!);
-    final double? longitude =
-        match == null ? null : double.tryParse(match.group(2)!);
-    if (latitude == null || longitude == null) {
+    final Iso6709Location? location = parseIso6709(value);
+    if (location == null) {
       warnings.add('location value ignored: $value');
       return;
     }
     json['locationLatitude'] = <String, dynamic>{
-      'value': latitude,
+      'value': location.latitude,
       'provenance': 'container',
     };
     json['locationLongitude'] = <String, dynamic>{
-      'value': longitude,
+      'value': location.longitude,
       'provenance': 'container',
     };
   }

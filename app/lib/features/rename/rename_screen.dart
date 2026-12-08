@@ -76,7 +76,8 @@ class _RenameScreenState extends State<RenameScreen> {
     final String path =
         '${widget.adapter.directory.path}${Platform.pathSeparator}'
         'renames_${DateTime.now().millisecondsSinceEpoch}.csv';
-    File(path).writeAsStringSync(
+    writeTextAtomically(
+      File(path),
       manifestToCsv(plan.planned, statuses: result.statuses, status: 'skipped'),
     );
     if (!mounted) {

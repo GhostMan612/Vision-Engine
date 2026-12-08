@@ -269,8 +269,8 @@
     },
     {
       "path": "app/lib/adapters/metadata_adapter.dart",
-      "bytes": 11065,
-      "sha256": "88b9168ab9319b8dab60860e8f485291c77e2b82744938f0f90d05ac636e0cf2"
+      "bytes": 10784,
+      "sha256": "f4aae130eddf404e767bc9558cc2afb1d47572b8c394c3df237d6039816e47b8"
     },
     {
       "path": "app/lib/adapters/storage_probe.dart",
@@ -319,8 +319,8 @@
     },
     {
       "path": "app/lib/features/rename/dcim_rename_service.dart",
-      "bytes": 5155,
-      "sha256": "2760ccf80925197523e2d1540c3bdc59911750d4b75080261c4f3a938b0707dd"
+      "bytes": 5165,
+      "sha256": "4ab9b6349b13690b8d7a614940c9ea7ca1f73009124127f8dc892691c1f67149"
     },
     {
       "path": "app/lib/features/rename/dcim_screen.dart",
@@ -329,8 +329,8 @@
     },
     {
       "path": "app/lib/features/rename/rename_screen.dart",
-      "bytes": 4927,
-      "sha256": "f887252224a344210c6f7e714b9647dc4ddb55a214d9a05c0dd3f11e1930169e"
+      "bytes": 4937,
+      "sha256": "8f6c7604a220279132fb08c552809a6c1365caf6de357426f4a17638d72710b3"
     },
     {
       "path": "app/lib/features/settings/settings_screen.dart",
@@ -1884,8 +1884,8 @@
     },
     {
       "path": "packages/metadata_core/lib/metadata_core.dart",
-      "bytes": 407,
-      "sha256": "a24de3a95d010186353fb5dc0e14b27bbcd5b5e5ea57494c37e9568186931f2e"
+      "bytes": 434,
+      "sha256": "345bc0788f5100a353f4158af226da50b301011dd77306249f517bcf5b132319"
     },
     {
       "path": "packages/metadata_core/lib/src/field.dart",
@@ -1964,8 +1964,8 @@
     },
     {
       "path": "packages/rename_core/lib/rename_core.dart",
-      "bytes": 415,
-      "sha256": "6b7fb7bb405eabc1ee9ebb005e609ab053b2aa8f4f565709cb6a8a670e7569b1"
+      "bytes": 445,
+      "sha256": "c139649b69059d7a63772ead172850bbaa27165d42eb1332f2dc1f8314edae41"
     },
     {
       "path": "packages/rename_core/lib/src/execution_order.dart",
@@ -2140,6 +2140,6 @@
   ],
   "counts": {
     "files": 427,
-    "bytes": 34859911
+    "bytes": 34859707
   }
 }
