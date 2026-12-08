@@ -45,6 +45,7 @@ RenameReport buildPlan({
       continue;
     }
     if (entry.isDir) {
+      stayingPaths.add(entry.path);
       report.skippedIsDir += 1;
       continue;
     }
@@ -63,6 +64,7 @@ RenameReport buildPlan({
       stayingPaths.add(entry.path);
       report.skippedNoPrefix += 1;
     } else if (stripped.isEmpty) {
+      stayingPaths.add(entry.path);
       report.skippedEmptyResult += 1;
     } else {
       candidates.add(_Candidate(entry, stripped));

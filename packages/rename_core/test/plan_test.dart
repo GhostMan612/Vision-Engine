@@ -131,5 +131,37 @@ void main() {
         ],
       );
     });
+
+    test('candidate whose stripped name equals a directory is a collision', () {
+      final RenameReport report = buildPlan(
+        entries: <RenameEntry>[
+          file('/t/IMG_a.jpg', 'IMG_a.jpg'),
+          const RenameEntry(path: '/t/a.jpg', name: 'a.jpg', isDir: true),
+        ],
+        existingPaths: <String>{'/t/IMG_a.jpg'},
+      );
+      expect(report.planned, isEmpty);
+      expect(report.skippedIsDir, 1);
+      expect(
+        report.skippedCollision,
+        <String>['IMG_a.jpg -> a.jpg (target exists)'],
+      );
+    });
+
+    test('empty-result entries stay and block their own name', () {
+      final RenameReport report = buildPlan(
+        entries: <RenameEntry>[
+          file('/t/IMG_IMG_', 'IMG_IMG_'),
+          file('/t/IMG_', 'IMG_'),
+        ],
+        existingPaths: <String>{'/t/IMG_IMG_'},
+      );
+      expect(report.planned, isEmpty);
+      expect(report.skippedEmptyResult, 1);
+      expect(
+        report.skippedCollision,
+        <String>['IMG_IMG_ -> IMG_ (target exists)'],
+      );
+    });
   });
 }

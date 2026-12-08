@@ -22,6 +22,7 @@ class _SlideshowScreenState extends State<SlideshowScreen> {
   final List<String> _photos = <String>[];
   final List<String> _log = <String>[];
   String _musicPath = '';
+  int _durationMs = 1000;
   SlideshowReceipt? _receipt;
   bool _running = false;
 
@@ -57,6 +58,7 @@ class _SlideshowScreenState extends State<SlideshowScreen> {
       final SlideshowReceipt r = await _service.buildSlideshow(
         _photos,
         outPath: out,
+        durationMs: _durationMs,
       );
       final String reRead = await MetadataAdapter().probePhoto(r.outPath).then((PhotoResult p) => p.status.name);
       setState(() {
@@ -102,6 +104,7 @@ class _SlideshowScreenState extends State<SlideshowScreen> {
       final SlideshowReceipt r = await _service.buildMp4(
         _photos,
         outPath: out,
+        durationMs: _durationMs,
         musicPath: _musicPath.isEmpty ? null : _musicPath,
       );
       setState(() {
@@ -130,8 +133,24 @@ class _SlideshowScreenState extends State<SlideshowScreen> {
         padding: const EdgeInsets.all(16),
         children: <Widget>[
           const Text(
-            'v1 (ADR-008): GIF slideshow from picked photos. MP4/music via ffmpeg deferred.',
+            'GIF + MP4 slideshows from picked photos. MP4 via ffmpeg '
+            '(ADR-009); optional user-supplied music.',
             style: TextStyle(fontStyle: FontStyle.italic),
+          ),
+          const SizedBox(height: 8),
+          ListTile(
+            title: const Text('Seconds per photo'),
+            trailing: SegmentedButton<int>(
+              segments: const <ButtonSegment<int>>[
+                ButtonSegment(value: 500, label: Text('0.5s')),
+                ButtonSegment(value: 1000, label: Text('1s')),
+                ButtonSegment(value: 2000, label: Text('2s')),
+                ButtonSegment(value: 3000, label: Text('3s')),
+              ],
+              selected: {_durationMs},
+              onSelectionChanged: (Set<int> next) =>
+                  setState(() => _durationMs = next.first),
+            ),
           ),
           const SizedBox(height: 8),
           ListTile(
@@ -145,7 +164,7 @@ class _SlideshowScreenState extends State<SlideshowScreen> {
           FilledButton.icon(
             onPressed: _run,
             icon: const Icon(Icons.play_circle),
-            label: const Text('Build GIF (_edit copy)'),
+            label: const Text('Build GIF'),
           ),
           const SizedBox(height: 8),
           ListTile(

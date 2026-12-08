@@ -10,6 +10,7 @@ import com.visionengine.core.rename.RenameOp
 import com.visionengine.core.rename.RenameReport
 import com.visionengine.core.rename.buildPlan
 import com.visionengine.core.rename.executionOrder
+import com.visionengine.core.rename.isRestorable
 import com.visionengine.core.rename.manifestToCsv
 import com.visionengine.core.rename.parseManifestCsv
 import org.junit.Assert.assertEquals
@@ -166,6 +167,10 @@ class RenameExecutionTest {
         assertFalse(
             report.planned[0] in result.renamedOps,
         )
+        assertEquals(
+            setOf(report.planned[0]),
+            result.renamedUnverifiedOps,
+        )
         val csv = manifestToCsv(
             report.planned,
             mapOf(
@@ -174,16 +179,55 @@ class RenameExecutionTest {
             ),
             executed = true,
             renamedOps = result.renamedOps,
+            renamedUnverifiedOps = result.renamedUnverifiedOps,
         )
         val rows = parseManifestCsv(csv)
+        // The rename RAN: the row is renamed_unverified, never
+        // "skipped", and it stays restorable.
         assertEquals(
-            "skipped",
+            "renamed_unverified",
             rows.first { it.originalName == "IMG_a.jpg" }.status,
+        )
+        assertTrue(
+            isRestorable(rows.first { it.originalName == "IMG_a.jpg" }),
         )
         assertEquals(
             "renamed",
             rows.first { it.originalName == "IMG_b.jpg" }.status,
         )
+    }
+
+    @Test
+    fun unverifiedRenameIsRestorableAndUndoable() {
+        val report = planFor("IMG_a.jpg")
+        val backend = backendFor("IMG_a.jpg")
+        backend.unverifiable = setOf("doc://a.jpg")
+        val result = runPlan(report, backend)
+        assertEquals(0, result.renamedCount)
+        assertEquals(1, result.unverifiedCount)
+        assertEquals(setOf(report.planned[0]), result.renamedUnverifiedOps)
+        val manifestUris = mutableMapOf(
+            "tree/IMG_a.jpg" to "doc://IMG_a.jpg",
+        )
+        for ((op, uri) in result.renamedUris) {
+            manifestUris[op.srcPath] = uri
+        }
+        val rows = parseManifestCsv(
+            manifestToCsv(
+                report.planned,
+                manifestUris,
+                executed = true,
+                renamedOps = result.renamedOps,
+                renamedUnverifiedOps = result.renamedUnverifiedOps,
+            ),
+        )
+        assertEquals(1, rows.size)
+        assertEquals("renamed_unverified", rows[0].status)
+        assertEquals("doc://a.jpg", rows[0].contentUri)
+        assertTrue(isRestorable(rows[0]))
+        val undo = undoWith(rows, backend)
+        assertEquals(1, undo.restoredCount)
+        assertEquals(0, undo.errorCount)
     }
 
     @Test
@@ -194,9 +238,21 @@ class RenameExecutionTest {
         val result = runPlan(report, backend)
         assertEquals(0, result.renamedCount)
         assertEquals(1, result.unverifiedCount)
+        assertEquals(setOf(report.planned[0]), result.renamedUnverifiedOps)
         assertTrue(
             result.results[0].detail.contains("still named STALE"),
         )
+        val rows = parseManifestCsv(
+            manifestToCsv(
+                report.planned,
+                mapOf("tree/IMG_a.jpg" to "doc://IMG_a.jpg"),
+                executed = true,
+                renamedOps = result.renamedOps,
+                renamedUnverifiedOps = result.renamedUnverifiedOps,
+            ),
+        )
+        assertEquals("renamed_unverified", rows[0].status)
+        assertTrue(isRestorable(rows[0]))
     }
 
     @Test
