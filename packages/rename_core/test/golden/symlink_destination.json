@@ -1,0 +1,44 @@
+{
+  "caseSensitive": true,
+  "entries": [
+    {
+      "name": "IMG_A.jpg",
+      "path": "/t/IMG_A.jpg"
+    },
+    {
+      "isFile": false,
+      "isSymlink": true,
+      "name": "A.jpg",
+      "path": "/t/A.jpg"
+    },
+    {
+      "isFile": false,
+      "isSymlink": true,
+      "name": "IMG_link.jpg",
+      "path": "/t/IMG_link.jpg"
+    }
+  ],
+  "existing": [
+    "/t/IMG_A.jpg",
+    "/t/A.jpg",
+    "/t/IMG_link.jpg"
+  ],
+  "expectedCollisions": [
+    "IMG_A.jpg -> A.jpg (target exists)"
+  ],
+  "expectedCounts": {
+    "collisions": 1,
+    "planned": 0,
+    "scanned": 3,
+    "skippedEmptyResult": 0,
+    "skippedIsDir": 0,
+    "skippedNoPrefix": 0,
+    "skippedSymlink": 2
+  },
+  "expectedPlanned": [],
+  "prefixes": [
+    "IMG_",
+    "VID_"
+  ],
+  "recursive": false
+}
