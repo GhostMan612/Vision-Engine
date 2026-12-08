@@ -134,18 +134,18 @@
     },
     {
       "path": "app/android/app/src/main/res/drawable-night/launch_background.xml",
-      "bytes": 485,
-      "sha256": "2cf1e41492073c848b6e7264de4831c32ba187fcb07cef79adb55ef68b3e990c"
+      "bytes": 565,
+      "sha256": "f83938b0ca53075e4f5d807512f8f04b9f249a734003834401902d563b204da8"
     },
     {
       "path": "app/android/app/src/main/res/drawable-v21/launch_background.xml",
-      "bytes": 566,
-      "sha256": "f3d69bf87088a4856474a33310888093f8c32894186bd86a8696d4b4b083d5fe"
+      "bytes": 640,
+      "sha256": "c244b2e8fc773f70b46ee95c2ae6eb9d4cd34c8551c56a1e5259cbd435f38899"
     },
     {
       "path": "app/android/app/src/main/res/drawable/launch_background.xml",
-      "bytes": 675,
-      "sha256": "b18132125e97b541f9669935ad18032581df3b0e94c5ce46acc029c07121ef0d"
+      "bytes": 748,
+      "sha256": "f138cf9c449113eb5941802e564b64334e78a1463d319a521bfb61710e3cfd50"
     },
     {
       "path": "app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
@@ -1434,13 +1434,13 @@
     },
     {
       "path": "native/vision-app/src/main/res/drawable-night/splash_background.xml",
-      "bytes": 391,
-      "sha256": "8a36b7bfec64a17cd598a3f68698c9673060f6e140e47a233053cee52d6e247e"
+      "bytes": 402,
+      "sha256": "09d1b8187499c30737c1dc4aafb9a3086c2e8fbb67ebad918d9da3509ec1a90c"
     },
     {
       "path": "native/vision-app/src/main/res/drawable/splash_background.xml",
-      "bytes": 473,
-      "sha256": "8f333ca1f5cba9dc8814c7bce21d0dedebad3f4703ff85e17935e31d2a0d7501"
+      "bytes": 483,
+      "sha256": "ff1f27a0992607d3cfd57ec6c3417350a0fc600ef2b7fba1356e6560c9c04cc7"
     },
     {
       "path": "native/vision-app/src/main/res/values/themes.xml",
@@ -2065,6 +2065,6 @@
   ],
   "counts": {
     "files": 412,
-    "bytes": 21657707
+    "bytes": 21657955
   }
 }
