@@ -31,7 +31,8 @@ class DcimProof {
   final String manifestPath;
   final int undone;
 
-  bool get byteProofOk => toRename > 0 && byteProofFailed == 0;
+  bool get byteProofOk =>
+      toRename > 0 && byteProofPassed == toRename && byteProofFailed == 0;
 }
 
 class DcimRenameService {
@@ -39,17 +40,19 @@ class DcimRenameService {
     this.directory, {
     this.prefixes = const <String>['IMG_', 'VID_'],
     this.caseSensitive = true,
+    this.recursive = false,
   });
 
   final Directory directory;
   final List<String> prefixes;
   final bool caseSensitive;
+  final bool recursive;
 
   RenameReport preview() {
     return LocalRenameAdapter(directory).preview(
       prefixes: prefixes,
       caseSensitive: caseSensitive,
-      recursive: false,
+      recursive: recursive,
     );
   }
 
@@ -58,7 +61,7 @@ class DcimRenameService {
     final RenameReport plan = adapter.preview(
       prefixes: prefixes,
       caseSensitive: caseSensitive,
-      recursive: false,
+      recursive: recursive,
     );
     if (!execute || plan.planned.isEmpty) {
       return DcimProof(
@@ -83,6 +86,7 @@ class DcimRenameService {
     for (final RenameOp op in plan.planned) {
       final File dst = File(op.dstPath);
       if (!dst.existsSync()) {
+        failed += 1;
         continue;
       }
       final int? expected = before[op.srcPath];
@@ -97,7 +101,11 @@ class DcimRenameService {
         '${directory.path}${Platform.pathSeparator}'
         'renames_${DateTime.now().millisecondsSinceEpoch}.csv';
     File(manifestPath).writeAsStringSync(
-      manifestToCsv(plan.planned, status: 'renamed'),
+      manifestToCsv(
+        plan.planned,
+        statuses: result.statuses,
+        status: 'skipped',
+      ),
     );
     return DcimProof(
       scanned: plan.scanned,
@@ -115,8 +123,13 @@ class DcimRenameService {
   Future<DcimProof> undo(String manifestPath) async {
     final List<ManifestRow> rows =
         parseManifestCsv(File(manifestPath).readAsStringSync());
+    final List<ManifestRow> renamedRows = rows
+        .where(
+          (ManifestRow row) => row.status.isEmpty || row.status == 'renamed',
+        )
+        .toList();
     final Map<String, int> before = <String, int>{};
-    for (final ManifestRow row in rows) {
+    for (final ManifestRow row in renamedRows) {
       final File src = File(row.newPath);
       if (src.existsSync()) {
         before[row.originalPath] = await _fnv1a(src);
@@ -126,9 +139,10 @@ class DcimRenameService {
         LocalRenameAdapter(directory).undoRows(rows);
     int passed = 0;
     int failed = 0;
-    for (final ManifestRow row in rows) {
+    for (final ManifestRow row in renamedRows) {
       final File restored = File(row.originalPath);
       if (!restored.existsSync()) {
+        failed += 1;
         continue;
       }
       final int? expected = before[row.originalPath];
@@ -140,7 +154,7 @@ class DcimRenameService {
     }
     return DcimProof(
       scanned: rows.length,
-      toRename: rows.length,
+      toRename: renamedRows.length,
       renamed: 0,
       skipped: result.skipped,
       errors: result.errors.length,

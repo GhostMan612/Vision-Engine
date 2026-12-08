@@ -1,0 +1,96 @@
+# DRAFT — Vision-Engine Python CI with report-only perf gate (PERF-3).
+#
+# What this is: a drop-in replacement for .github/workflows/python-app.yml.
+# It adds, on top of the current lint + test + manifest-verify job:
+#   - pytest-benchmark==5.3.1 (pinned; the benchmark tests skip themselves
+#     via importorskip when the plugin is absent, so the old workflow stays
+#     green without this step — the pin is what makes the gate real).
+#   - A report-only benchmark run: --benchmark-save=main, NO
+#     --benchmark-compare-fail until a baseline exists (PERF-3: no threshold
+#     imposed day one; the book's 15% / 20% / 20-25% spread is unreconciled).
+#   - A report-only coverage run (QAP-2): `coverage report` printed, no
+#     ratchet, no fail-under. The ratchet floor is set at the measured core
+#     coverage only after this has run on main; never impose 80 on day one.
+#   - QAD-3 honesty fixes: actions SHA-pinned (not tag-pinned), a
+#     concurrency block (cancel-in-progress), and a failure-artifact upload
+#     (benchmarks + coverage data, 7-day retention).
+#
+# How to apply (Glenn, browser route — this VM's token lacks workflow
+# scope): in the repo, Settings / Actions is NOT where this goes. Copy this
+# file to .github/workflows/python-app.yml on a branch (or straight to main
+# via the web editor), commit, and watch the run on that branch go green.
+# The benchmark baseline is created by the first green run on main
+# (--benchmark-save=main writes .benchmarks/); only then does a later PR
+# consider adding --benchmark-compare-fail=mean:20%.
+#
+# Pins below were resolved live against the GitHub API on 2026-12-05:
+#   actions/checkout v4        -> 11d5960a326750d5838078e36cf38b85af677262
+#   actions/setup-python v5    -> a26af69be951a213d495a4c3e4e4022e16d87065
+#   actions/upload-artifact v4 -> ea165f8d65b6e75b540449e92b4886f43607fa02
+# Re-verify the pins before applying if months have passed.
+#
+# What this does NOT do (separate items, see the reconciliation spec):
+#   - No :benchmark Microbenchmark module (PERF-3 Android half — device
+#     nightly, never a PR gate) and no Macrobenchmark job.
+#   - No native/Flutter CI job (K3-3: that is a NEW workflow,
+#     .github/workflows/native-app.yml, not a fix to this one).
+
+name: Python application
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Set up Python 3.14
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.14"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install flake8 pytest pytest-benchmark==5.3.1 coverage
+      - name: Lint with flake8
+        run: |
+          # stop the build if there are Python syntax errors or undefined names
+          flake8 . --count --select=E9,F63,F7,F82,F401 --show-source --statistics
+          # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
+          flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+      - name: Test with pytest
+        run: |
+          python -m py_compile rename_camera_prefixes.py rename_min.py tools/*.py
+          pytest -q tests/ --benchmark-skip
+      - name: Benchmarks (report-only, PERF-3)
+        run: |
+          pytest -q tests/test_benchmarks.py --benchmark-only --benchmark-save=main
+      - name: Coverage (report-only, QAP-2)
+        run: |
+          coverage run -m pytest -q tests/ --benchmark-skip
+          coverage report
+      - name: Verify reference manifest
+        run: |
+          python tools/verify_reference.py
+          python tools/make_reference_manifest.py --check
+      - name: Upload failure artifacts (QAD-3)
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: python-ci-failure-${{ github.run_id }}
+          path: |
+            .benchmarks/
+            .coverage
+          retention-days: 7
