@@ -39,6 +39,21 @@ class ManifestTest {
     }
 
     @Test
+    fun undecidedOpsStayPlannedForCrashSafeCheckpoints() {
+        // Mid-batch checkpoint: opA is decided (renamed), opB has not run
+        // yet. It must not be stamped "skipped" - it may still run.
+        val rows = parseManifestCsv(
+            manifestToCsv(
+                listOf(opA, opB),
+                executed = true,
+                renamedOps = setOf(opA),
+                decidedOps = setOf(opA),
+            ),
+        )
+        assertEquals(listOf("renamed", "planned"), rows.map { it.status })
+    }
+
+    @Test
     fun contentUriColumnIsWrittenFromMapAndEmptyOtherwise() {
         val csv = manifestToCsv(
             listOf(opA, opB),

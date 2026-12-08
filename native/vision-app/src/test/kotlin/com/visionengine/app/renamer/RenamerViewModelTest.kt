@@ -13,8 +13,12 @@ import com.visionengine.android.saf.FolderState
 import com.visionengine.android.saf.GrantEntry
 import com.visionengine.android.saf.GrantState
 import com.visionengine.core.rename.parseManifestCsv
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.supervisorScope
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -23,6 +27,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import java.io.File
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import kotlin.coroutines.cancellation.CancellationException
 
 @RunWith(RobolectricTestRunner::class)
 class RenamerViewModelTest {
@@ -319,6 +326,86 @@ class RenamerViewModelTest {
         assertTrue(
             (model.error.value ?: "").contains("Nothing left to undo"),
         )
+    }
+
+    @Test
+    fun cancelledBatchKeepsUndoTruthForCompletedRenames() = runBlocking {
+        val backend = backendFor("IMG_a.jpg", "VID_b.mp4")
+        var calls = 0
+        backend.newUriOf = { _, newName ->
+            calls += 1
+            if (calls == 2) {
+                throw CancellationException("simulated cancel")
+            }
+            documentUriForPath(treeUri, "primary:Pictures/$newName")
+        }
+        val model = viewModel(
+            backend,
+            rows = listOf(
+                safDocRow(
+                    "primary:Pictures/IMG_a.jpg",
+                    "IMG_a.jpg",
+                    "image/jpeg",
+                ),
+                safDocRow(
+                    "primary:Pictures/VID_b.mp4",
+                    "VID_b.mp4",
+                    "video/mp4",
+                ),
+            ),
+        )
+        model.selectGrant(
+            FolderState(grantEntry(), GrantState.HEALTHY, null, emptyList()),
+            context.contentResolver,
+        )
+        model.preview()
+        supervisorScope {
+            val job = launch { model.execute(context.contentResolver) }
+            job.join()
+        }
+        assertFalse(model.previewFresh.value)
+        assertTrue((model.error.value ?: "").contains("interrupted"))
+        val rows = parseManifestCsv(model.manifestFile.value!!.readText())
+        assertEquals(1, rows.count { it.status == "renamed" })
+        assertEquals(1, rows.count { it.status == "planned" })
+        assertEquals(1, model.undoRemaining.value.size)
+    }
+
+    @Test
+    fun selectAndExecuteDuringRunningBatchAreIgnored() = runBlocking {
+        val backend = backendFor("IMG_a.jpg")
+        val gate = CountDownLatch(1)
+        val entered = CountDownLatch(1)
+        backend.newUriOf = { _, newName ->
+            entered.countDown()
+            gate.await(5, TimeUnit.SECONDS)
+            documentUriForPath(treeUri, "primary:Pictures/$newName")
+        }
+        val model = viewModel(
+            backend,
+            rows = listOf(
+                safDocRow(
+                    "primary:Pictures/IMG_a.jpg",
+                    "IMG_a.jpg",
+                    "image/jpeg",
+                ),
+            ),
+        )
+        val folder =
+            FolderState(grantEntry(), GrantState.HEALTHY, null, emptyList())
+        model.selectGrant(folder, context.contentResolver)
+        model.preview()
+        val original = model.selectedGrant.value
+        val job = launch(Dispatchers.Default) {
+            model.execute(context.contentResolver)
+        }
+        assertTrue(entered.await(5, TimeUnit.SECONDS))
+        model.selectGrant(folder, context.contentResolver)
+        model.execute(context.contentResolver)
+        assertEquals(original, model.selectedGrant.value)
+        gate.countDown()
+        job.join()
+        assertEquals(1, backend.renameCalls.size)
     }
 
     @Test

@@ -63,6 +63,9 @@ private fun escape(value: String): String {
  *   but the post-rename name could not be verified — the file IS
  *   renamed, so it stays restorable); planned ops that did not run
  *   are `skipped`.
+ * - When [decidedOps] is non-null, ops outside it keep `planned`
+ *   instead of `skipped`: an undecided op has not run yet. Used for
+ *   crash-safe checkpointing during a batch.
  *
  * The caller passes [renamedOps] as the set of ops that really
  * executed; [RenameOp] is a data class, so set membership is by
@@ -74,6 +77,7 @@ fun manifestToCsv(
     executed: Boolean = false,
     renamedOps: Set<RenameOp> = emptySet(),
     renamedUnverifiedOps: Set<RenameOp> = emptySet(),
+    decidedOps: Set<RenameOp>? = null,
 ): String {
     val out = StringBuilder()
     out.append(manifestFieldnames.joinToString(",")).append('\n')
@@ -82,6 +86,7 @@ fun manifestToCsv(
             !executed -> MANIFEST_STATUS_PLANNED
             op in renamedOps -> MANIFEST_STATUS_RENAMED
             op in renamedUnverifiedOps -> MANIFEST_STATUS_RENAMED_UNVERIFIED
+            decidedOps != null && op !in decidedOps -> MANIFEST_STATUS_PLANNED
             else -> MANIFEST_STATUS_SKIPPED
         }
         out.append(
