@@ -694,8 +694,8 @@
     },
     {
       "path": "docs/handbooks/README.md",
-      "bytes": 28038,
-      "sha256": "a3566c22416a978e999e514f017a8157a6170a14fd87d1a82ae7ca22184304db"
+      "bytes": 29945,
+      "sha256": "4e228f17277e6ca0471998d3715caae8d5cd36481d6e366032783d3bf49ee997"
     },
     {
       "path": "docs/handbooks/android_gradle_kts_ndk_16kb_complete_masterbook_13_4qnk.pdf",
@@ -726,6 +726,11 @@
       "path": "docs/handbooks/flutter_play_billing_rtdn_integrity_pad_complete_masterbook_v1_1_13_xkd2.pdf",
       "bytes": 1271477,
       "sha256": "29015c112051ba7364b1176c3e7ec2b46cc5d0ef0c0770ab0526c202be28257d"
+    },
+    {
+      "path": "docs/handbooks/git_github_actions_complete_masterbook_5_xshs.pdf",
+      "bytes": 1604153,
+      "sha256": "c2b3fc12093c347887d4ec79f586e9fa79be17355abda1a74c48411414fd5618"
     },
     {
       "path": "docs/handbooks/kotlin_android_complete_10_pack_masterbook_6_b7lf.pdf",
@@ -2104,7 +2109,7 @@
     }
   ],
   "counts": {
-    "files": 420,
-    "bytes": 31602431
+    "files": 421,
+    "bytes": 33208491
   }
 }
