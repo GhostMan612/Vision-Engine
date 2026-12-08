@@ -699,8 +699,8 @@
     },
     {
       "path": "docs/handbooks/README.md",
-      "bytes": 31822,
-      "sha256": "f2828a956b6b80c69f8732ff21fbceb807dc2bea6fc7a8d26c70dcf588380f34"
+      "bytes": 33188,
+      "sha256": "26c522a8b010c68cfb6f7f504ba695303e7ceab1b0f279c0ea6b5ddc17068f19"
     },
     {
       "path": "docs/handbooks/android_gradle_kts_ndk_16kb_complete_masterbook_13_4qnk.pdf",
@@ -759,8 +759,8 @@
     },
     {
       "path": "docs/handbooks/media_ffmpeg_ytdlp_complete_masterbook_9_87ry.pdf",
-      "bytes": 1773253,
-      "sha256": "2cb72ee02cc18dc3c21e5884e73fb36f4ddcf9fd2e3f5c7ff09cc85c2a03d834"
+      "bytes": 1773680,
+      "sha256": "bcc64630ac44a059dd1e35909eacb5f31e45a919b151889c9159023ffaae155d"
     },
     {
       "path": "docs/handbooks/multimedia_mediastore_ffmpeg_whisper_complete_masterbook_6_g07d.pdf",
@@ -2135,6 +2135,6 @@
   ],
   "counts": {
     "files": 426,
-    "bytes": 34835913
+    "bytes": 34837706
   }
 }
