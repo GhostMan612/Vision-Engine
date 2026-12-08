@@ -5,7 +5,6 @@
 package com.visionengine.android.tracing
 
 import androidx.tracing.Trace
-import androidx.tracing.trace
 
 @PublishedApi
 internal val tracingAvailable: Boolean by lazy {
@@ -22,5 +21,10 @@ inline fun <T> traceSection(name: String, block: () -> T): T {
     if (!tracingAvailable) {
         return block()
     }
-    return trace(name, block)
+    Trace.beginSection(name)
+    try {
+        return block()
+    } finally {
+        Trace.endSection()
+    }
 }
