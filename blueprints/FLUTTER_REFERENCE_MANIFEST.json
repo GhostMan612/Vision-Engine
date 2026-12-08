@@ -2074,8 +2074,8 @@
     },
     {
       "path": "rename_camera_prefixes.py",
-      "bytes": 26720,
-      "sha256": "74addcf648b0f3c636e3f6eacfdfbd9fbf2414bc87fbca0560ca069254a144c9"
+      "bytes": 31237,
+      "sha256": "b857b61723fa7ff40a3b4b0bcce150dff43d05b5146b324e66968ce538f593d8"
     },
     {
       "path": "rename_min.py",
@@ -2104,8 +2104,8 @@
     },
     {
       "path": "tests/test_rename_safety.py",
-      "bytes": 17282,
-      "sha256": "9444cea94b7ce36dfb77ae59e560fc5de8c095e9d4f3727f34552b4179529915"
+      "bytes": 20061,
+      "sha256": "81b6cc259dc747a20f4852bc0184363269a41d67195e7e3457c2f5932339483d"
     },
     {
       "path": "tools/golden_cases.json",
@@ -2140,6 +2140,6 @@
   ],
   "counts": {
     "files": 427,
-    "bytes": 34845987
+    "bytes": 34853283
   }
 }
