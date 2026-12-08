@@ -9,10 +9,13 @@ import android.net.Uri
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.test.core.app.ApplicationProvider
 import com.visionengine.android.saf.DisplayNameSource
 import com.visionengine.android.saf.FolderState
@@ -32,6 +35,21 @@ class RenamerScreenTest {
 
     private lateinit var context: Context
     private lateinit var treeUri: Uri
+
+    private fun scrollToText(text: String) {
+        for (step in 0..25) {
+            try {
+                composeRule.onNodeWithText(text).assertExists()
+                composeRule.onNodeWithText(text).performScrollTo()
+                return
+            } catch (e: AssertionError) {
+                composeRule.onNode(hasScrollAction())
+                    .performTouchInput { swipeUp() }
+                composeRule.waitForIdle()
+            }
+        }
+        composeRule.onNodeWithText(text).assertExists()
+    }
 
     private fun docUri(name: String): String {
         return documentUriForPath(treeUri, "primary:Pictures/$name")
@@ -199,16 +217,16 @@ class RenamerScreenTest {
         composeRule.waitUntil(5_000) {
             model.executeResult.value != null
         }
-        composeRule.onNodeWithText("Undo").performScrollTo()
+        scrollToText("Undo")
         composeRule.onNodeWithText("Undo").assertIsDisplayed()
-        composeRule.onNodeWithText("Copy report").performScrollTo()
+        scrollToText("Copy report")
         composeRule.onNodeWithText("Copy report").assertIsDisplayed()
-        composeRule.onNodeWithText("Undo").performScrollTo()
+        scrollToText("Undo")
         composeRule.onNodeWithText("Undo").performClick()
         composeRule.waitUntil(5_000) {
             model.undoResult.value != null
         }
-        composeRule.onNodeWithText("Copy report").performScrollTo()
+        scrollToText("Copy report")
         composeRule.onNodeWithText("Copy report").assertIsDisplayed()
     }
 }
