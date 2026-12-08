@@ -22,6 +22,7 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import java.io.File
 
 @RunWith(RobolectricTestRunner::class)
 class RenamerViewModelTest {
@@ -250,6 +251,112 @@ class RenamerViewModelTest {
         assertEquals(0, undo.errorCount)
         assertTrue(model.reportText.value.contains("restored=2"))
         assertTrue(model.undoRemaining.value.isEmpty())
+    }
+
+    @Test
+    fun executeInvalidatesSnapshotUntilRescan() = runBlocking {
+        val backend = backendFor("IMG_a.jpg", "VID_b.mp4")
+        val model = viewModel(backend)
+        val folder = FolderState(grantEntry(), GrantState.HEALTHY, null, emptyList())
+        model.selectGrant(folder, context.contentResolver)
+        model.preview()
+        model.execute(context.contentResolver)
+        assertEquals(2, model.executeResult.value!!.renamedCount)
+        assertNotNull(model.manifestFile.value)
+        // A second Preview runs on the stale snapshot: refused until
+        // the folder is re-scanned.
+        model.preview()
+        assertTrue(
+            (model.error.value ?: "").contains("Re-scan"),
+        )
+        model.rediscover(context.contentResolver)
+        assertNull(model.error.value)
+        model.preview()
+        assertTrue(model.previewFresh.value)
+        assertNotNull(model.plan.value)
+    }
+
+    @Test
+    fun executePublishesManifestAtomicallyWithNoTmpLeft() = runBlocking {
+        val backend = backendFor("IMG_a.jpg", "VID_b.mp4")
+        val model = viewModel(backend)
+        model.selectGrant(
+            FolderState(grantEntry(), GrantState.HEALTHY, null, emptyList()),
+            context.contentResolver,
+        )
+        model.preview()
+        model.execute(context.contentResolver)
+        val file = model.manifestFile.value
+        assertNotNull(file)
+        assertTrue(file!!.name.startsWith("renames_"))
+        assertTrue(file.name.endsWith(".csv"))
+        val leftovers = context.filesDir.listFiles()
+            ?.filter { it.name.endsWith(".tmp") } ?: emptyList()
+        assertTrue(leftovers.isEmpty())
+        val rows = parseManifestCsv(file.readText())
+        assertEquals(2, rows.size)
+        assertTrue(rows.all { it.status == "renamed" })
+    }
+
+    @Test
+    fun undoRewritesManifestWithRestoredStatus() = runBlocking {
+        val backend = backendFor("IMG_a.jpg", "VID_b.mp4")
+        val model = viewModel(backend)
+        model.selectGrant(
+            FolderState(grantEntry(), GrantState.HEALTHY, null, emptyList()),
+            context.contentResolver,
+        )
+        model.preview()
+        model.execute(context.contentResolver)
+        model.undo(context.contentResolver)
+        assertEquals(2, model.undoResult.value!!.restoredCount)
+        val rows = parseManifestCsv(model.manifestFile.value!!.readText())
+        assertEquals(2, rows.size)
+        assertTrue(rows.all { it.status == "restored" })
+        assertTrue(model.undoRemaining.value.isEmpty())
+        // A second undo has nothing left to do.
+        model.undo(context.contentResolver)
+        assertTrue(
+            (model.error.value ?: "").contains("Nothing left to undo"),
+        )
+    }
+
+    @Test
+    fun resumableManifestOfferedOnSelectAndResumed() = runBlocking {
+        val backend = backendFor("a.jpg")
+        val seeded = File(context.filesDir, "renames_earlier.csv")
+        seeded.writeText(
+            "original_name,new_name,original_path,new_path,content_uri,status\n" +
+                "IMG_a.jpg,a.jpg,primary:Pictures/IMG_a.jpg," +
+                "primary:Pictures/a.jpg,${docUri("a.jpg")},renamed\n",
+        )
+        val model = viewModel(backend)
+        model.selectGrant(
+            FolderState(grantEntry(), GrantState.HEALTHY, null, emptyList()),
+            context.contentResolver,
+        )
+        assertTrue(
+            model.resumableManifests.value.any {
+                it.name == "renames_earlier.csv"
+            },
+        )
+        val resumable = model.resumableManifests.value.first {
+            it.name == "renames_earlier.csv"
+        }
+        model.resumeManifest(resumable)
+        assertEquals(1, model.undoRemaining.value.size)
+        assertEquals(seeded, model.manifestFile.value)
+        assertTrue(
+            model.resumableManifests.value.none {
+                it.name == "renames_earlier.csv"
+            },
+        )
+        model.undo(context.contentResolver)
+        assertEquals(1, model.undoResult.value!!.restoredCount)
+        assertEquals(
+            "restored",
+            parseManifestCsv(seeded.readText())[0].status,
+        )
     }
 
     @Test

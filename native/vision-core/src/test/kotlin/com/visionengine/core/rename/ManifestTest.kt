@@ -135,6 +135,44 @@ class ManifestTest {
     }
 
     @Test
+    fun executedStampsRenamedUnverifiedForUnverifiedOps() {
+        // A rename that ran but could not be verified must never be
+        // stamped "skipped": the file IS renamed, so it stays
+        // restorable under its own status.
+        val rows = parseManifestCsv(
+            manifestToCsv(
+                listOf(opA, opB),
+                executed = true,
+                renamedOps = setOf(opA),
+                renamedUnverifiedOps = setOf(opB),
+            ),
+        )
+        assertEquals(listOf("renamed", "renamed_unverified"), rows.map { it.status })
+    }
+
+    @Test
+    fun rowsToCsvRoundTripsStatuses() {
+        val rows = listOf(
+            ManifestRow("IMG_a.jpg", "a.jpg", "/t/IMG_a.jpg", "/t/a.jpg", "doc://a.jpg", "renamed"),
+            ManifestRow("IMG_b.jpg", "b.jpg", "/t/IMG_b.jpg", "/t/b.jpg", "doc://b.jpg", "restored"),
+            ManifestRow("IMG_c.jpg", "c.jpg", "/t/IMG_c.jpg", "/t/c.jpg", "", "skipped"),
+        )
+        val parsed = parseManifestCsv(manifestRowsToCsv(rows))
+        assertEquals(3, parsed.size)
+        assertEquals(listOf("renamed", "restored", "skipped"), parsed.map { it.status })
+        assertEquals("doc://a.jpg", parsed[0].contentUri)
+        assertEquals("b.jpg", parsed[1].newName)
+    }
+
+    @Test
+    fun undoGateAcceptsRenamedUnverifiedAndRefusesRestored() {
+        val unverified = ManifestRow("IMG_a.jpg", "a.jpg", "/t/IMG_a.jpg", "/t/a.jpg", "", "renamed_unverified")
+        val restored = ManifestRow("IMG_b.jpg", "b.jpg", "/t/IMG_b.jpg", "/t/b.jpg", "", "restored")
+        assertTrue(isRestorable(unverified))
+        assertFalse(isRestorable(restored))
+    }
+
+    @Test
     fun undoGateRefusesNonRenamedRows() {
         val planned = ManifestRow("IMG_a.jpg", "a.jpg", "/t/IMG_a.jpg", "/t/a.jpg", "", "planned")
         val skipped = ManifestRow("VID_b.mp4", "b.mp4", "/t/VID_b.mp4", "/t/b.mp4", "", "skipped")

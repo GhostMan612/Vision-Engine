@@ -65,5 +65,21 @@ void main() {
       expect(parseManifestCsv(''), isEmpty);
       expect(parseManifestCsv('original_name,new_name\n'), isEmpty);
     });
+
+    test('per-op statuses override the batch status', () {
+      final List<RenameOp> ops = <RenameOp>[
+        const RenameOp(srcPath: '/t/IMG_a.jpg', dstPath: '/t/a.jpg'),
+        const RenameOp(srcPath: '/t/IMG_b.jpg', dstPath: '/t/b.jpg'),
+      ];
+      final String csv = manifestToCsv(
+        ops,
+        status: 'skipped',
+        statuses: <String, String>{'/t/IMG_a.jpg': 'renamed'},
+      );
+      final List<ManifestRow> rows = parseManifestCsv(csv);
+      expect(rows.length, 2);
+      expect(rows[0].status, 'renamed');
+      expect(rows[1].status, 'skipped');
+    });
   });
 }

@@ -8,6 +8,8 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:ffmpeg_kit_flutter_new/ffmpeg_kit.dart';
+import 'package:ffmpeg_kit_flutter_new/ffmpeg_session.dart';
+import 'package:ffmpeg_kit_flutter_new/log.dart';
 import 'package:image/image.dart';
 import 'slideshow_models.dart';
 
@@ -86,14 +88,19 @@ class SlideshowService {
     try {
       final Directory temp =
           await Directory.systemTemp.createTemp('ve-slideshow-mp4-');
+      final String tmpPath = '$outPath.tmp';
       try {
         int frames = 0;
+        int maxWidth = 0;
+        int maxHeight = 0;
         for (int i = 0; i < paths.length; i++) {
           final Uint8List bytes = await File(paths[i]).readAsBytes();
           final Image? decoded = _decode(bytes);
           if (decoded == null) {
             continue;
           }
+          maxWidth = max(maxWidth, decoded.width);
+          maxHeight = max(maxHeight, decoded.height);
           final File dst = File(
             '${temp.path}${Platform.pathSeparator}f${(frames + 1).toString().padLeft(3, '0')}.jpg',
           );
@@ -107,27 +114,42 @@ class SlideshowService {
             warnings: <String>['no decodable photos'],
           );
         }
-        final String command =
-            '-framerate ${1000 ~/ durationMs} -i '
-            '${temp.path}${Platform.pathSeparator}f%03d.jpg '
-            '${musicPath != null && musicPath.isNotEmpty ? '-i $musicPath -shortest -c:a aac' : ''} '
-            '-c:v libx264 -pix_fmt yuv420p $outPath';
-        final session = await FFmpegKit.execute(command);
+        final List<String> command = mp4Command(
+          framesPattern:
+              '${temp.path}${Platform.pathSeparator}f%03d.jpg',
+          outPath: tmpPath,
+          durationMs: durationMs,
+          width: maxWidth,
+          height: maxHeight,
+          musicPath: musicPath,
+        );
+        final FFmpegSession session =
+            await FFmpegKit.executeWithArguments(command);
         final rc = await session.getReturnCode();
         final bool ok = rc != null && rc.isValueSuccess();
         final bool verified =
-            File(outPath).existsSync() && File(outPath).lengthSync() > 0;
+            File(tmpPath).existsSync() && File(tmpPath).lengthSync() > 0;
+        if (ok && verified) {
+          File(tmpPath).renameSync(outPath);
+        }
+        final List<String> warnings = ok && verified
+            ? const <String>[]
+            : <String>[
+                'ffmpeg session failed',
+                ...await _ffmpegLogTail(session),
+              ];
         return SlideshowReceipt(
-          changed: ok,
+          changed: ok && verified,
           verified: ok && verified,
           outPath: outPath,
           frames: frames,
-          warnings: ok
-              ? const <String>[]
-              : const <String>['ffmpeg session failed (see ffmpeg logs)'],
+          warnings: warnings,
         );
       } finally {
         temp.delete(recursive: true).ignore();
+        if (File(tmpPath).existsSync()) {
+          File(tmpPath).deleteSync();
+        }
       }
     } catch (e) {
       return SlideshowReceipt(
@@ -140,6 +162,85 @@ class SlideshowService {
 }
 
 int max(int a, int b) => a > b ? a : b;
+
+/// Framerate for the MP4 image sequence, as an exact rational "num/den".
+/// The old code used `1000 ~/ durationMs`, which is 0 for the 3000 ms
+/// default — an invalid framerate that fails every UI-built MP4.
+String mp4Framerate(int durationMs) {
+  final int perFrameMs = durationMs <= 0 ? 1000 : durationMs;
+  final int divisor = _gcd(1000, perFrameMs);
+  return '${1000 ~/ divisor}/${perFrameMs ~/ divisor}';
+}
+
+int _gcd(int a, int b) {
+  int x = a.abs();
+  int y = b.abs();
+  while (y != 0) {
+    final int t = x % y;
+    x = y;
+    y = t;
+  }
+  return x == 0 ? 1 : x;
+}
+
+int _evenDown(int value) =>
+    value <= 2 ? 2 : (value.isEven ? value : value - 1);
+
+/// The ffmpeg invocation for the MP4 slideshow, as an argument list —
+/// never interpolated into a shell-like string, so paths with spaces or
+/// leading dashes cannot split into extra arguments or inject flags.
+/// `-y` lets a rerun overwrite an existing output; the scale/pad filter
+/// brings every frame to one common even size (libx264 + yuv420p need
+/// uniform, even dimensions) without stretching, by scaling to fit and
+/// centring on a pad.
+List<String> mp4Command({
+  required String framesPattern,
+  required String outPath,
+  required int durationMs,
+  required int width,
+  required int height,
+  String? musicPath,
+}) {
+  final int targetWidth = _evenDown(width);
+  final int targetHeight = _evenDown(height);
+  return <String>[
+    '-y',
+    '-framerate',
+    mp4Framerate(durationMs),
+    '-i',
+    framesPattern,
+    if (musicPath != null && musicPath.isNotEmpty) ...<String>[
+      '-i',
+      musicPath,
+      '-shortest',
+      '-c:a',
+      'aac',
+    ],
+    '-vf',
+    'scale=$targetWidth:$targetHeight:force_original_aspect_ratio=decrease,'
+        'pad=$targetWidth:$targetHeight:(ow-iw)/2:(oh-ih)/2',
+    '-c:v',
+    'libx264',
+    '-pix_fmt',
+    'yuv420p',
+    outPath,
+  ];
+}
+
+/// Last few ffmpeg log lines, so a failed session says why instead of
+/// "see ffmpeg logs" with nowhere to see them.
+Future<List<String>> _ffmpegLogTail(FFmpegSession session) async {
+  try {
+    final List<Log> logs = await session.getLogs();
+    final List<String> lines = logs
+        .map((Log l) => l.getMessage().trim())
+        .where((String m) => m.isNotEmpty)
+        .toList();
+    return lines.length <= 3 ? lines : lines.sublist(lines.length - 3);
+  } catch (_) {
+    return const <String>['ffmpeg logs unreadable'];
+  }
+}
 
 Image? _decode(Uint8List bytes) {
   try {

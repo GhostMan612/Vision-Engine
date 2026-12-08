@@ -30,9 +30,17 @@ data class ExecuteResult(val results: List<OpResult>) {
     val renamedOps: Set<RenameOp> =
         results.filter { it.outcome == OpOutcome.RENAMED }
             .map { it.op }.toSet()
+    val renamedUnverifiedOps: Set<RenameOp> =
+        results.filter { it.outcome == OpOutcome.UNVERIFIED }
+            .map { it.op }.toSet()
+    // Every op that really renamed, verified or not, keyed by its
+    // post-rename URI: the manifest needs that URI for undo, and an
+    // unverified rename is still a rename that must be restorable.
     val renamedUris: Map<RenameOp, String> =
         results.filter {
-            it.outcome == OpOutcome.RENAMED && it.postRenameUri != null
+            (it.outcome == OpOutcome.RENAMED ||
+                it.outcome == OpOutcome.UNVERIFIED) &&
+                it.postRenameUri != null
         }.associate { it.op to it.postRenameUri!! }
     val renamedCount: Int =
         results.count { it.outcome == OpOutcome.RENAMED }
@@ -56,6 +64,39 @@ interface RenameBackend {
 
 private fun messageOf(e: Exception): String =
     e.message ?: e.javaClass.simpleName
+
+/**
+ * Read a document's display name, retrying once. A provider can
+ * serve a stale cached name (or fail the read) immediately after a
+ * rename; downgrading a successful rename to UNVERIFIED on a single
+ * stale read hides a rename that really happened. Returns the
+ * expected name on success, the last mismatched name seen when the
+ * document consistently reports another name, or null when the
+ * document could not be re-read at all. A read error and an
+ * unreadable document are the same outcome here — both mean "could
+ * not verify", never "did not rename".
+ */
+private fun readVerifiedName(
+    backend: RenameBackend,
+    documentUri: String,
+    expectedName: String,
+): String? {
+    var lastSeen: String? = null
+    repeat(2) {
+        val actual = try {
+            backend.displayName(documentUri)
+        } catch (e: Exception) {
+            null
+        }
+        if (actual == expectedName) {
+            return actual
+        }
+        if (actual != null) {
+            lastSeen = actual
+        }
+    }
+    return lastSeen
+}
 
 fun executePlan(
     ordered: List<RenameOp>,
@@ -112,11 +153,12 @@ fun executePlan(
             )
             continue
         }
-        val actual = try {
-            backend.displayName(newUri)
-        } catch (e: Exception) {
-            null
-        }
+        // The rename ran (newUri is non-null): the file IS renamed on
+        // disk. A failed verification read must never downgrade it to
+        // a skip — the result keeps the post-rename URI so the
+        // manifest stamps it renamed_unverified, which stays
+        // restorable.
+        val actual = readVerifiedName(backend, newUri, op.newName)
         if (actual == null) {
             results.add(
                 OpResult(
@@ -124,6 +166,7 @@ fun executePlan(
                     OpOutcome.UNVERIFIED,
                     "rename reported success but the document " +
                         "could not be re-read",
+                    newUri,
                 ),
             )
             continue
@@ -135,6 +178,7 @@ fun executePlan(
                     OpOutcome.UNVERIFIED,
                     "rename reported success but the document is " +
                         "still named $actual",
+                    newUri,
                 ),
             )
             continue
@@ -252,11 +296,13 @@ fun undoRows(
                 lastDetail = "rename refused"
                 continue
             }
-            val actual = try {
-                backend.displayName(newUri)
-            } catch (e: Exception) {
-                null
-            }
+            // Same retry as the execute path: a stale cached name
+            // immediately after the restore must not fail it.
+            val actual = readVerifiedName(
+                backend,
+                newUri,
+                row.originalName,
+            )
             if (actual != row.originalName) {
                 lastDetail = "rename reported success but the document " +
                     "could not be verified"
