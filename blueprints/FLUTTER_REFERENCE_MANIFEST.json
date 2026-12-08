@@ -1289,8 +1289,8 @@
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/tracing/TraceSection.kt",
-      "bytes": 741,
-      "sha256": "7b40d24e20f15aa16acdfc64a2278876f080239810a3b1b615c086860ca60045"
+      "bytes": 796,
+      "sha256": "7c4d9a40099615ff0a28c67af38b371533e80643e3e25a15d13c566fc55f8aae"
     },
     {
       "path": "native/vision-android/src/test/kotlin/com/visionengine/android/meta/ExifOpsTest.kt",
@@ -1449,8 +1449,8 @@
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/renamer/RenamerScreenTest.kt",
-      "bytes": 8712,
-      "sha256": "e42292afd4bc90cabfca0686170bd258e7a077e2dfdd46384c223109b85ce9c4"
+      "bytes": 8256,
+      "sha256": "a4ef78c37774fda9b8043aa1ba8eac22e6925dd75b7fbc5fae4a812b992cdb50"
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/renamer/RenamerViewModelTest.kt",
@@ -2045,6 +2045,6 @@
   ],
   "counts": {
     "files": 408,
-    "bytes": 21652501
+    "bytes": 21652100
   }
 }
