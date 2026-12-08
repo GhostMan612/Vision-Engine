@@ -688,9 +688,14 @@
       "sha256": "2c5b22fa61146c6a38cf310f66ffe9f6ebf0e82ba8b20f8d29901b73cd0924ab"
     },
     {
+      "path": "docs/handbooks/00_Jetpack_Compose_Master_For_Dummies_Handbook_0_f9bk.pdf",
+      "bytes": 2200787,
+      "sha256": "db02e697bdb12d29ca57c00d1dae766d6397b2821add98801d84b389fe1323b3"
+    },
+    {
       "path": "docs/handbooks/README.md",
-      "bytes": 24875,
-      "sha256": "e5d7a237e763fe69d631db681b0a2346829efe6d65870334efd2f112fd938c03"
+      "bytes": 26512,
+      "sha256": "529fcef8b03762b0aff53f7fb8c6586e110a11d2be8da7e39ff8392a2a2c225f"
     },
     {
       "path": "docs/handbooks/android_graphics_complete_masterbook_17_vmh9.pdf",
@@ -2094,7 +2099,7 @@
     }
   ],
   "counts": {
-    "files": 418,
-    "bytes": 27541058
+    "files": 419,
+    "bytes": 29743482
   }
 }

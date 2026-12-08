@@ -72,6 +72,15 @@ Corrections: the book invents identifiers that look Tagger-shaped but aren't in 
 
 Working notes (tuned to this repo): `~/workspace/research_notes/dart-flutter-master-handbook-notes.md` (357 → 1,134 lines) on Phoenix's side.
 
+## Jetpack Compose Master Handbook (Complete 10-Pack)
+
+- `00_Jetpack_Compose_Master_For_Dummies_Handbook_0_f9bk.pdf` — Jetpack Compose Master Handbook, all 10 packs, 63 pp (UI & Screen Architecture; Canvas HUDs, Maps & Audio/EQ; Motion, Gestures & AGSL Shaders; Architecture, StateFlow & Data; Testing, ADB QA & Release; Material 3 Theming & Adaptive; AI, Voice & Hardware Quick-Peek; Visual UI Wireframe Gallery; Full-Screen Archetypes Gallery; Master Index & Prompt-Builder). Pack 10 first in file order.
+
+Fit here: the native app IS Jetpack Compose — every screen uses `collectAsStateWithLifecycle()` (verified: zero plain `collectAsState()` hits). Pack 4 (Architecture, StateFlow & Data — UDF, side-effects matrix) and Pack 5 (Testing, ADB QA & Release — Compose UI tests, 16 KB alignment, R8) are the live fit. Packs 2/3 (Canvas HUDs, AGSL shaders) are discipline-only — the Graphics audit verified zero custom drawing anywhere in either shell. Pack 7's GGUF LLM / CameraX / BLE mesh diagrams are new-scope content, not Vision code (no GGUF/VLM, no CameraX, no BLE in this repo). Vision has NO splash screen (MainActivity has `enableEdgeToEdge()` only), so Pack 1's splash guidance does not apply.
+
+Corrections: the three same-byte copies in Drive (`_0_f9bk`, `_2_e3ji`, `_9_5mv9` — identical SHA-256 `39370a19…284c62`) are one file; the `_0_f9bk` copy is placed because the notes cite it. The PDF carries no Title/Author metadata — the title above is from the printed first page.
+
+Working notes (tuned to this repo): `~/workspace/knowledge/jetpack-compose-handbook-notes.md` (404 lines) on Phoenix's side.
 ## On-Device Computer Vision, OCR & Drone / RTSP Telemetry Complete 10-Pack Masterbook (v1.1 Patched)
 
 - `cv_ocr_drone_complete_masterbook_v1_1_4_hh6b.pdf` — On-Device Computer Vision, OCR & Drone / RTSP Telemetry Complete 10-Pack Masterbook (v1.1 Patched), all 10 packs, 12 pp A4 (Pack 10 first, 3 pp, then Packs 1–9). Packs: 1 On-Device Vision Runtimes (LiteRT, ONNX Runtime XNNPACK, MediaPipe, 16 KB ELF); 2 CameraX & Tensor Hygiene; 3 YOLO / RT-DETR, NMS & Track; 4 Offline OCR & Dewarping; 5 pHash/dHash & Forensics; 6 Low-Latency RTSP & Media3; 7 MAVLink & Tactical HUD; 8 Motion, Trail-Cam & Thermal; 9 Golden CI & Latency Budgets; 10 Gallery, Decoder & Index (4 blueprints, 22-row decoder, 3 prompt templates, Top 8 Golden Rules).
