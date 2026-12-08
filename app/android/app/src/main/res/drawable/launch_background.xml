@@ -4,7 +4,11 @@
      No logo drawable exists yet (LOGO-DESIGN task); the background is the
      brand color until a logo is designed — never a plain white screen. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="#FF009688" />
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#FF009688" />
+        </shape>
+    </item>
 
     <!-- You can insert your own image assets here -->
     <!-- <item>
