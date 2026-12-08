@@ -8,10 +8,13 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:rename_core/rename_core.dart';
 
+import '../../settings_store.dart';
 import 'dcim_rename_service.dart';
 
 class DcimScreen extends StatefulWidget {
-  const DcimScreen({super.key});
+  const DcimScreen({super.key, required this.settings});
+
+  final SettingsStore settings;
 
   @override
   State<DcimScreen> createState() => _DcimScreenState();
@@ -41,7 +44,12 @@ class _DcimScreenState extends State<DcimScreen> {
     if (_folder.isEmpty || !Directory(_folder).existsSync()) {
       return null;
     }
-    return DcimRenameService(Directory(_folder));
+    return DcimRenameService(
+      Directory(_folder),
+      prefixes: widget.settings.prefixes,
+      caseSensitive: widget.settings.caseSensitive,
+      recursive: widget.settings.recursive,
+    );
   }
 
   Future<void> _preview() async {
@@ -64,18 +72,30 @@ class _DcimScreenState extends State<DcimScreen> {
       return;
     }
     setState(() => _running = true);
-    final DcimProof proof = await service.roundTrip(execute: true);
-    if (!mounted) {
-      return;
+    try {
+      final DcimProof proof = await service.roundTrip(execute: true);
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _proof = proof;
+        _log = 'EXECUTE renamed=${proof.renamed}/${proof.toRename} '
+            'skipped=${proof.skipped} errors=${proof.errors} '
+            'byteProof=${proof.byteProofPassed}passed/'
+            '${proof.byteProofFailed}failed';
+      });
+    } catch (e) {
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _log = 'EXECUTE failed: $e';
+      });
+    } finally {
+      if (mounted) {
+        setState(() => _running = false);
+      }
     }
-    setState(() {
-      _running = false;
-      _proof = proof;
-      _log = 'EXECUTE renamed=${proof.renamed}/${proof.toRename} '
-          'skipped=${proof.skipped} errors=${proof.errors} '
-          'byteProof=${proof.byteProofPassed}passed/'
-          '${proof.byteProofFailed}failed';
-    });
   }
 
   Future<void> _undo() async {
@@ -86,18 +106,30 @@ class _DcimScreenState extends State<DcimScreen> {
       return;
     }
     setState(() => _running = true);
-    final DcimProof proof = await service.undo(manifest);
-    if (!mounted) {
-      return;
+    try {
+      final DcimProof proof = await service.undo(manifest);
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _proof = proof;
+        _log = 'UNDO restored=${proof.undone} skipped=${proof.skipped} '
+            'errors=${proof.errors} '
+            'byteProof=${proof.byteProofPassed}passed/'
+            '${proof.byteProofFailed}failed';
+      });
+    } catch (e) {
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _log = 'UNDO failed: $e';
+      });
+    } finally {
+      if (mounted) {
+        setState(() => _running = false);
+      }
     }
-    setState(() {
-      _running = false;
-      _proof = proof;
-      _log = 'UNDO restored=${proof.undone} skipped=${proof.skipped} '
-          'errors=${proof.errors} '
-          'byteProof=${proof.byteProofPassed}passed/'
-          '${proof.byteProofFailed}failed';
-    });
   }
 
   @override

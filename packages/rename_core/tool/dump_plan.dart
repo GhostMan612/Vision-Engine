@@ -49,6 +49,7 @@ void main(List<String> args) {
       name: map['name'] as String,
       isDir: (map['isDir'] as bool?) ?? false,
       isFile: (map['isFile'] as bool?) ?? true,
+      isSymlink: (map['isSymlink'] as bool?) ?? false,
     );
   }).toList();
   final Set<String> existing =

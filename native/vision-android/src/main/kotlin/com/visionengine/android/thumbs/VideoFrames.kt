@@ -6,6 +6,7 @@ package com.visionengine.android.thumbs
 
 import android.graphics.Bitmap
 import android.media.MediaMetadataRetriever
+import com.visionengine.android.tracing.traceSection
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileDescriptor
@@ -41,6 +42,16 @@ object VideoFrames {
         positionUs: Long = 0L,
         maxSide: Int = 512,
     ): VideoFrame? {
+        return traceSection("VideoFrames.grabFrame") {
+            grabFrameInner(path, positionUs, maxSide)
+        }
+    }
+
+    private fun grabFrameInner(
+        path: String,
+        positionUs: Long = 0L,
+        maxSide: Int = 512,
+    ): VideoFrame? {
         val file = File(path)
         if (!file.isFile) {
             return null
@@ -59,6 +70,16 @@ object VideoFrames {
     }
 
     fun grabFrameDescriptor(
+        descriptor: FileDescriptor,
+        positionUs: Long = 0L,
+        maxSide: Int = 512,
+    ): VideoFrame? {
+        return traceSection("VideoFrames.grabFrameDescriptor") {
+            grabFrameDescriptorInner(descriptor, positionUs, maxSide)
+        }
+    }
+
+    private fun grabFrameDescriptorInner(
         descriptor: FileDescriptor,
         positionUs: Long = 0L,
         maxSide: Int = 512,
