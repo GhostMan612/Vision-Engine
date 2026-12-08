@@ -4,7 +4,6 @@
 // ============================================================
 package com.visionengine
 
-import androidx.exifinterface.media.ExifInterface
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -50,19 +49,18 @@ class MainActivity : FlutterActivity() {
                     result.error("BAD_ARGS", "missing path", null)
                     return@setMethodCallHandler
                 }
-                val exif = ExifInterface(path)
                 val payload = when (call.method) {
                     "shiftDateTime" -> exifResult(
-                        ExifOps.shiftDateTime(exif, call.argument<Long>("minutes") ?: 0L),
+                        ExifOps.shiftDateTime(path, call.argument<Long>("minutes") ?: 0L),
                     )
-                    "stripGps" -> exifResult(ExifOps.stripGps(exif))
+                    "stripGps" -> exifResult(ExifOps.stripGps(path))
                     "setOrientation" -> {
                         val orientation = call.argument<Long>("orientation")?.toInt()
                         if (orientation == null) {
                             result.error("BAD_ARGS", "missing orientation", null)
                             return@setMethodCallHandler
                         }
-                        exifResult(ExifOps.setOrientation(exif, orientation))
+                        exifResult(ExifOps.setOrientation(path, orientation))
                     }
                     else -> return@setMethodCallHandler result.notImplemented()
                 }

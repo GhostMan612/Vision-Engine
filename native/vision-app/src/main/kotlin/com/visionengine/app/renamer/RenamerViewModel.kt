@@ -15,13 +15,14 @@ import com.visionengine.android.saf.GrantEntry
 import com.visionengine.android.saf.GrantState
 import com.visionengine.android.saf.SafDiscovery
 import com.visionengine.core.MediaKind
-import com.visionengine.core.rename.MANIFEST_STATUS_RENAMED
+import com.visionengine.core.rename.MANIFEST_STATUS_RESTORED
 import com.visionengine.core.rename.ManifestRow
 import com.visionengine.core.rename.RenameEntry
 import com.visionengine.core.rename.RenameReport
 import com.visionengine.core.rename.buildPlan
 import com.visionengine.core.rename.executionOrder
 import com.visionengine.core.rename.isRestorable
+import com.visionengine.core.rename.manifestRowsToCsv
 import com.visionengine.core.rename.manifestToCsv
 import com.visionengine.core.rename.parseManifestCsv
 import kotlinx.coroutines.Dispatchers
@@ -31,6 +32,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
+import java.util.UUID
 
 class RenamerViewModel(
     private val filesDir: File,
@@ -71,6 +73,15 @@ class RenamerViewModel(
 
     private val _manifestFile = MutableStateFlow<File?>(null)
     val manifestFile: StateFlow<File?> = _manifestFile.asStateFlow()
+
+    // Earlier rename manifests in filesDir that still hold restorable
+    // rows, excluding the active manifest. A process death, a
+    // re-select, or a cleared run orphans a manifest on disk; the
+    // scan makes its undo resumable instead of lost.
+    private val _resumableManifests =
+        MutableStateFlow<List<File>>(emptyList())
+    val resumableManifests: StateFlow<List<File>> =
+        _resumableManifests.asStateFlow()
 
     private val _undoResult = MutableStateFlow<UndoResult?>(null)
     val undoResult: StateFlow<UndoResult?> = _undoResult.asStateFlow()
@@ -129,6 +140,49 @@ class RenamerViewModel(
             return
         }
         _grantLost.value = false
+        if (discoverGrant(folder, resolver)) {
+            scanResumableManifests()
+        }
+    }
+
+    /**
+     * Re-run discovery for the currently selected folder. After an
+     * execute the snapshot is invalidated (see [invalidateSnapshot]),
+     * so Preview refuses until the folder is re-scanned — a second
+     * Preview/Execute must never run against pre-rename names and
+     * dead URIs.
+     */
+    suspend fun rediscover(resolver: ContentResolver) {
+        val grant = _selectedGrant.value
+        if (grant == null) {
+            _error.value = "Select a folder first."
+            return
+        }
+        if (_grantLost.value) {
+            _error.value = "Vision lost access to this folder."
+            return
+        }
+        if (_executing.value) {
+            return
+        }
+        _plan.value = null
+        _planCounts.value = null
+        _skippedRows.value = emptyList()
+        _previewFresh.value = false
+        val folder = FolderState(grant, GrantState.HEALTHY, null, emptyList())
+        if (discoverGrant(folder, resolver)) {
+            scanResumableManifests()
+        }
+    }
+
+    // Runs discovery for [folder] and rebuilds the snapshot (entries,
+    // existing paths, content URIs, counts). Returns false when the
+    // folder URI is invalid. Shared by selectGrant and rediscover so
+    // the two paths cannot drift.
+    private suspend fun discoverGrant(
+        folder: FolderState,
+        resolver: ContentResolver,
+    ): Boolean {
         val treeUri = Uri.parse(folder.entry.uri)
         val docId = try {
             DocumentsContract.getTreeDocumentId(treeUri)
@@ -138,7 +192,7 @@ class RenamerViewModel(
             lastDiscoveryCounts = null
             treeDocumentId = null
             _error.value = "Invalid folder URI."
-            return
+            return false
         }
         treeDocumentId = docId
         val outcome = discoveryFactory(resolver).discover(treeUri)
@@ -183,6 +237,7 @@ class RenamerViewModel(
         lastExistingPaths = existing
         lastContentUris = contentUris
         _error.value = null
+        return true
     }
 
     suspend fun preview() {
@@ -196,7 +251,9 @@ class RenamerViewModel(
             return
         }
         if (outcome == null) {
-            _error.value = "Discover a folder first."
+            _error.value =
+                "Folder changed since the last run — tap Re-scan, " +
+                    "then Preview."
             return
         }
         if (outcome.sources.isEmpty() && outcome.warnings.isNotEmpty()) {
@@ -252,6 +309,22 @@ class RenamerViewModel(
     ) {
         val backend = backendFactory(resolver)
         val (ordered, cyclic) = executionOrder(report.planned)
+        // The manifest is written BEFORE any rename, with every row
+        // `planned`, so a crash mid-batch still leaves a manifest
+        // that names what was attempted. If even the planned manifest
+        // cannot be written, nothing is renamed at all.
+        val file = File(filesDir, manifestFileName())
+        try {
+            writeManifestAtomically(
+                file,
+                manifestToCsv(report.planned, lastContentUris),
+            )
+        } catch (e: IOException) {
+            _error.value =
+                "Manifest could not be written — nothing was renamed."
+            return
+        }
+        _manifestFile.value = file
         val result = withContext(Dispatchers.IO) {
             executePlan(
                 ordered = ordered,
@@ -264,8 +337,6 @@ class RenamerViewModel(
         }
         _executeResult.value = result
         _previewFresh.value = false
-        val epoch = System.currentTimeMillis()
-        val file = File(filesDir, "renames_$epoch.csv")
         val manifestContentUris = lastContentUris.toMutableMap()
         for ((op, uri) in result.renamedUris) {
             manifestContentUris[op.srcPath] = uri
@@ -275,21 +346,18 @@ class RenamerViewModel(
             manifestContentUris,
             executed = true,
             renamedOps = result.renamedOps,
+            renamedUnverifiedOps = result.renamedUnverifiedOps,
         )
         var manifestName: String? = null
         try {
-            withContext(Dispatchers.IO) {
-                file.writeText(csv)
-            }
-            _manifestFile.value = file
+            writeManifestAtomically(file, csv)
             manifestName = file.name
             _undoRemaining.value =
                 parseManifestCsv(csv).filter { isRestorable(it) }
         } catch (e: IOException) {
-            _manifestFile.value = null
             _undoRemaining.value = emptyList()
             _error.value =
-                "Renames ran, but the manifest could not be written " +
+                "Renames ran, but the manifest could not be updated " +
                     "— undo is unavailable."
         }
         _reportText.value = buildExecuteReportText(
@@ -307,6 +375,39 @@ class RenamerViewModel(
             manifestName = manifestName,
             undoAvailable = _undoRemaining.value.isNotEmpty(),
         )
+        invalidateSnapshot()
+    }
+
+    // After an execute the on-disk names and post-rename URIs have
+    // changed, so the discovery snapshot is stale: a second
+    // Preview/Execute would rename files under old names via dead
+    // URIs. Clear it; Preview refuses until the folder is re-scanned.
+    private fun invalidateSnapshot() {
+        lastOutcome = null
+        lastEntries = emptyList()
+        lastExistingPaths = emptySet()
+        lastContentUris = emptyMap()
+        lastDiscoveryCounts = null
+    }
+
+    private fun manifestFileName(): String =
+        "renames_" + UUID.randomUUID() + ".csv"
+
+    // Publish [csv] as [file] atomically: write a sibling .tmp file
+    // first, then rename it into place, so a crash mid-write never
+    // leaves a truncated manifest and two runs can never share a
+    // filename (the name carries a UUID).
+    private suspend fun writeManifestAtomically(file: File, csv: String) {
+        withContext(Dispatchers.IO) {
+            val tmp = File(file.parentFile, file.name + ".tmp")
+            tmp.writeText(csv)
+            if (!tmp.renameTo(file)) {
+                tmp.delete()
+                throw IOException(
+                    "could not publish manifest ${file.name}",
+                )
+            }
+        }
     }
 
     suspend fun undo(resolver: ContentResolver) {
@@ -330,8 +431,7 @@ class RenamerViewModel(
         }
         val rows = parseManifestCsv(csv)
         val remaining = rows.filter {
-            it.status == MANIFEST_STATUS_RENAMED &&
-                it.newName !in restoredNames
+            isRestorable(it) && it.newName !in restoredNames
         }
         if (remaining.isEmpty()) {
             _error.value = "Nothing left to undo."
@@ -379,15 +479,106 @@ class RenamerViewModel(
                 restoredNames.add(entry.row.newName)
             }
         }
-        _undoRemaining.value = rows.filter {
-            it.status == MANIFEST_STATUS_RENAMED &&
-                it.newName !in restoredNames
+        // Rewrite the manifest with restored rows re-stamped
+        // `restored`, so the file itself — not just this process's
+        // memory — records what undo already did. A later resume
+        // reads the file and never re-offers a restored row.
+        val fullCsv = try {
+            withContext(Dispatchers.IO) { file.readText() }
+        } catch (e: IOException) {
+            null
+        }
+        if (fullCsv != null) {
+            val updatedRows = parseManifestCsv(fullCsv).map { row ->
+                if (row.newName in restoredNames) {
+                    row.copy(status = MANIFEST_STATUS_RESTORED)
+                } else {
+                    row
+                }
+            }
+            try {
+                writeManifestAtomically(
+                    file,
+                    manifestRowsToCsv(updatedRows),
+                )
+            } catch (e: IOException) {
+                _error.value =
+                    "Undo ran, but the manifest could not be updated " +
+                        "— some rows may still show as restorable."
+            }
+            _undoRemaining.value = updatedRows.filter {
+                isRestorable(it) && it.newName !in restoredNames
+            }
+        } else {
+            _undoRemaining.value = rows.filter {
+                isRestorable(it) && it.newName !in restoredNames
+            }
         }
         _reportText.value = buildUndoReportText(
             folderName = grant.displayName,
             result = result,
             manifestName = file.name,
         )
+        scanResumableManifests()
+    }
+
+    /**
+     * Attach an earlier manifest (found by [scanResumableManifests])
+     * as the active undo source, so a batch orphaned by a process
+     * death, a re-select, or a cleared run can still be undone. The
+     * file's own statuses decide what remains: rows already stamped
+     * `restored` are never re-offered.
+     */
+    suspend fun resumeManifest(file: File) {
+        if (!file.isFile || !file.name.startsWith("renames_") ||
+            !file.name.endsWith(".csv")
+        ) {
+            _error.value = "Not a rename manifest."
+            return
+        }
+        val csv = try {
+            withContext(Dispatchers.IO) { file.readText() }
+        } catch (e: IOException) {
+            _error.value = "Could not read the manifest."
+            return
+        }
+        val remaining = parseManifestCsv(csv).filter { isRestorable(it) }
+        if (remaining.isEmpty()) {
+            _error.value = "Nothing left to undo in that manifest."
+            return
+        }
+        _manifestFile.value = file
+        _undoRemaining.value = remaining
+        _undoResult.value = null
+        _reportText.value =
+            "Resumed manifest ${file.name}: ${remaining.size} " +
+                "rename(s) available to undo."
+        _error.value = null
+        scanResumableManifests()
+    }
+
+    // Lists manifests in filesDir (excluding the active one and any
+    // .tmp publish leftovers) that still hold restorable rows, newest
+    // first. Unparseable files are skipped, never fatal.
+    private suspend fun scanResumableManifests() {
+        val current = _manifestFile.value
+        val found = withContext(Dispatchers.IO) {
+            (filesDir.listFiles() ?: emptyArray())
+                .filter {
+                    it.isFile && it.name.startsWith("renames_") &&
+                        it.name.endsWith(".csv") && it != current
+                }
+                .filter { file ->
+                    try {
+                        parseManifestCsv(file.readText())
+                            .any { isRestorable(it) }
+                    } catch (e: Exception) {
+                        false
+                    }
+                }
+                .sortedByDescending { it.lastModified() }
+        }
+        _resumableManifests.value = found
     }
 
     suspend fun exportManifest(uri: Uri, resolver: ContentResolver) {
@@ -425,6 +616,7 @@ class RenamerViewModel(
         _executing.value = false
         _executeResult.value = null
         _manifestFile.value = null
+        _resumableManifests.value = emptyList()
         _undoResult.value = null
         _undoRemaining.value = emptyList()
         _reportText.value = ""

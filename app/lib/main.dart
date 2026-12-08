@@ -89,7 +89,7 @@ class _HomeShellState extends State<HomeShell> {
     }
     final List<Widget> tabs = <Widget>[
       RenameScreen(adapter: boot.adapter, settings: boot.settings),
-      const DcimScreen(),
+      DcimScreen(settings: boot.settings),
       EraseScreen(settings: boot.settings),
       ManipScreen(),
       SlideshowScreen(),

@@ -58,6 +58,8 @@ fun RenamerScreen(
         .collectAsStateWithLifecycle()
     val manifestFile by renamerViewModel.manifestFile
         .collectAsStateWithLifecycle()
+    val resumableManifests by renamerViewModel.resumableManifests
+        .collectAsStateWithLifecycle()
     val undoResult by renamerViewModel.undoResult
         .collectAsStateWithLifecycle()
     val undoRemaining by renamerViewModel.undoRemaining
@@ -168,6 +170,15 @@ fun RenamerScreen(
                 Text(text = "Preview")
             }
             }
+            Button(
+                onClick = {
+                    scope.launch { renamerViewModel.rediscover(resolver) }
+                },
+                enabled = !grantLost && !executing,
+            ) {
+                Text(text = "Re-scan folder")
+            }
+            }
             val report = plan
             val countsNow = planCounts
             if (report != null && countsNow != null) {
@@ -252,6 +263,27 @@ fun RenamerScreen(
                 enabled = undoRemaining.isNotEmpty() && !executing,
             ) {
                 Text(text = "Undo")
+            }
+            }
+            if (resumableManifests.isNotEmpty()) {
+                Text(
+                    text = "Earlier rename batches with undo available:",
+                )
+                for (resumable in resumableManifests) {
+                    Row {
+                        Text(
+                            text = resumable.name,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Button(onClick = {
+                            scope.launch {
+                                renamerViewModel.resumeManifest(resumable)
+                            }
+                        }) {
+                            Text(text = "Resume undo")
+                        }
+                    }
+                }
             }
             }
             val undo = undoResult
