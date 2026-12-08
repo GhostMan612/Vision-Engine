@@ -429,8 +429,8 @@
     },
     {
       "path": "app/test/slideshow_service_test.dart",
-      "bytes": 5028,
-      "sha256": "2d4f0a3df103ac1449a01a58ef10a48c68d120da9066166dfe09c9b665a6c646"
+      "bytes": 5080,
+      "sha256": "2acd0f746a378315408122a6d63eccb74f06df337675d73499fd7d96ff8f0fd2"
     },
     {
       "path": "app/test/thumb_store_test.dart",
@@ -2040,6 +2040,6 @@
   ],
   "counts": {
     "files": 407,
-    "bytes": 21645719
+    "bytes": 21645771
   }
 }
