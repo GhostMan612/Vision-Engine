@@ -11,6 +11,7 @@ import com.visionengine.core.rename.RenameReport
 import com.visionengine.core.rename.isRestorable
 import com.visionengine.core.rename.stripLeadingPrefix
 import com.visionengine.core.rename.undoOrder
+import kotlin.coroutines.cancellation.CancellationException
 
 enum class OpOutcome {
     RENAMED,
@@ -85,6 +86,8 @@ private fun readVerifiedName(
     repeat(2) {
         val actual = try {
             backend.displayName(documentUri)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             null
         }
@@ -105,53 +108,39 @@ fun executePlan(
     treeUri: String,
     treeDocumentId: String,
     backend: RenameBackend,
+    onResult: ((OpResult) -> Unit)? = null,
 ): ExecuteResult {
     val results = mutableListOf<OpResult>()
-    for (op in ordered) {
+
+    fun process(op: RenameOp): OpResult {
         val occupied = try {
             backend.destinationExists(treeUri, treeDocumentId, op.newName)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
-            results.add(
-                OpResult(
-                    op,
-                    OpOutcome.SKIPPED,
-                    "could not check destination: ${messageOf(e)}",
-                ),
+            return OpResult(
+                op,
+                OpOutcome.SKIPPED,
+                "could not check destination: ${messageOf(e)}",
             )
-            continue
         }
         if (occupied) {
-            results.add(
-                OpResult(
-                    op,
-                    OpOutcome.SKIPPED,
-                    "target already exists",
-                ),
-            )
-            continue
+            return OpResult(op, OpOutcome.SKIPPED, "target already exists")
         }
         val sourceUri = sourceUriOf(op)
         val newUri = try {
             backend.rename(sourceUri, op.newName)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
-            results.add(
-                OpResult(
-                    op,
-                    OpOutcome.ERROR,
-                    "rename failed: ${messageOf(e)}",
-                ),
+            return OpResult(
+                op,
+                OpOutcome.ERROR,
+                "rename failed: ${messageOf(e)}",
             )
-            continue
         }
         if (newUri == null) {
-            results.add(
-                OpResult(
-                    op,
-                    OpOutcome.SKIPPED,
-                    "rename refused",
-                ),
-            )
-            continue
+            return OpResult(op, OpOutcome.SKIPPED, "rename refused")
         }
         // The rename ran (newUri is non-null): the file IS renamed on
         // disk. A failed verification read must never downgrade it to
@@ -160,46 +149,35 @@ fun executePlan(
         // restorable.
         val actual = readVerifiedName(backend, newUri, op.newName)
         if (actual == null) {
-            results.add(
-                OpResult(
-                    op,
-                    OpOutcome.UNVERIFIED,
-                    "rename reported success but the document " +
-                        "could not be re-read",
-                    newUri,
-                ),
+            return OpResult(
+                op,
+                OpOutcome.UNVERIFIED,
+                "rename reported success but the document " +
+                    "could not be re-read",
+                newUri,
             )
-            continue
         }
         if (actual != op.newName) {
-            results.add(
-                OpResult(
-                    op,
-                    OpOutcome.UNVERIFIED,
-                    "rename reported success but the document is " +
-                        "still named $actual",
-                    newUri,
-                ),
-            )
-            continue
-        }
-        results.add(
-            OpResult(
+            return OpResult(
                 op,
-                OpOutcome.RENAMED,
-                "renamed",
+                OpOutcome.UNVERIFIED,
+                "rename reported success but the document is " +
+                    "still named $actual",
                 newUri,
-            ),
-        )
+            )
+        }
+        return OpResult(op, OpOutcome.RENAMED, "renamed", newUri)
+    }
+
+    for (op in ordered) {
+        val result = process(op)
+        results.add(result)
+        onResult?.invoke(result)
     }
     for (op in cyclic) {
-        results.add(
-            OpResult(
-                op,
-                OpOutcome.ERROR,
-                "cyclic rename order",
-            ),
-        )
+        val result = OpResult(op, OpOutcome.ERROR, "cyclic rename order")
+        results.add(result)
+        onResult?.invoke(result)
     }
     return ExecuteResult(results)
 }
@@ -250,6 +228,8 @@ fun undoRows(
                 treeDocumentId,
                 row.originalName,
             )
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             results.add(
                 UndoRowResult(
@@ -288,6 +268,8 @@ fun undoRows(
         for (documentUri in candidates) {
             val newUri = try {
                 backend.rename(documentUri, row.originalName)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 lastDetail = "rename failed: ${messageOf(e)}"
                 continue

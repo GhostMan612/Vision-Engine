@@ -115,11 +115,14 @@ fun RenamerScreen(
                 if (selected) {
                     Text(text = "Selected")
                 } else {
-                    Button(onClick = {
-                        scope.launch {
-                            renamerViewModel.selectGrant(folder, resolver)
-                        }
-                    }) {
+                    Button(
+                        onClick = {
+                            scope.launch {
+                                renamerViewModel.selectGrant(folder, resolver)
+                            }
+                        },
+                        enabled = !executing,
+                    ) {
                         Text(text = "Select")
                     }
                 }

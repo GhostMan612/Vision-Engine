@@ -19,6 +19,7 @@ import com.visionengine.core.MediaKind
 import com.visionengine.core.rename.MANIFEST_STATUS_RESTORED
 import com.visionengine.core.rename.ManifestRow
 import com.visionengine.core.rename.RenameEntry
+import com.visionengine.core.rename.RenameOp
 import com.visionengine.core.rename.RenameReport
 import com.visionengine.core.rename.buildPlan
 import com.visionengine.core.rename.executionOrder
@@ -27,9 +28,11 @@ import com.visionengine.core.rename.manifestRowsToCsv
 import com.visionengine.core.rename.manifestToCsv
 import com.visionengine.core.rename.parseManifestCsv
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
@@ -98,6 +101,8 @@ class RenamerViewModel(
     private val _error = MutableStateFlow<String?>(null)
     val error: StateFlow<String?> = _error.asStateFlow()
 
+    private val finalRunLock = Mutex()
+
     private var lastOutcome: DiscoveryOutcome? = null
     private var lastEntries: List<RenameEntry> = emptyList()
     private var lastExistingPaths: Set<String> = emptySet()
@@ -107,6 +112,9 @@ class RenamerViewModel(
     private var restoredNames: MutableSet<String> = mutableSetOf()
 
     fun onFoldersChanged(folders: List<FolderState>) {
+        if (_executing.value) {
+            return
+        }
         val selected = _selectedGrant.value ?: return
         val matching = folders.firstOrNull {
             it.entry.uri == selected.uri
@@ -130,6 +138,9 @@ class RenamerViewModel(
     }
 
     suspend fun selectGrant(folder: FolderState, resolver: ContentResolver) {
+        if (_executing.value) {
+            return
+        }
         resetRunState()
         _selectedGrant.value = folder.entry
         if (folder.state == GrantState.LOST) {
@@ -290,7 +301,7 @@ class RenamerViewModel(
             _error.value = "Nothing to execute."
             return
         }
-        if (_executing.value) {
+        if (!finalRunLock.tryLock()) {
             return
         }
         _executing.value = true
@@ -299,6 +310,7 @@ class RenamerViewModel(
             executeLocked(resolver, report, grant, docId)
         } finally {
             _executing.value = false
+            finalRunLock.unlock()
         }
     }
 
@@ -326,21 +338,72 @@ class RenamerViewModel(
             return
         }
         _manifestFile.value = file
-        val result = withContext(Dispatchers.IO) {
-            traceSection("RenamerViewModel.execute") {
-                executePlan(
-                    ordered = ordered,
-                    cyclic = cyclic,
-                    sourceUriOf = { op -> lastContentUris[op.srcPath] ?: "" },
-                    treeUri = grant.uri,
-                    treeDocumentId = docId,
-                    backend = backend,
-                )
+        val decided = LinkedHashMap<RenameOp, OpResult>()
+        val manifestContentUris = lastContentUris.toMutableMap()
+
+        fun decidedCsv(): String = manifestToCsv(
+            report.planned,
+            manifestContentUris,
+            executed = true,
+            renamedOps = decided.values
+                .filter { it.outcome == OpOutcome.RENAMED }
+                .map { it.op }.toSet(),
+            renamedUnverifiedOps = decided.values
+                .filter { it.outcome == OpOutcome.UNVERIFIED }
+                .map { it.op }.toSet(),
+            decidedOps = decided.keys.toSet(),
+        )
+
+        fun checkpoint(opResult: OpResult) {
+            decided[opResult.op] = opResult
+            opResult.postRenameUri?.let {
+                manifestContentUris[opResult.op.srcPath] = it
             }
+            try {
+                writeManifestBlocking(file, decidedCsv())
+            } catch (e: IOException) {
+                // Keep renaming: the planned manifest still exists and the
+                // final write reports the failure.
+            }
+        }
+
+        val result = try {
+            withContext(Dispatchers.IO) {
+                traceSection("RenamerViewModel.execute") {
+                    executePlan(
+                        ordered = ordered,
+                        cyclic = cyclic,
+                        sourceUriOf = { op -> lastContentUris[op.srcPath] ?: "" },
+                        treeUri = grant.uri,
+                        treeDocumentId = docId,
+                        backend = backend,
+                        onResult = ::checkpoint,
+                    )
+                }
+            }
+        } catch (e: Throwable) {
+            // A cancelled batch must still leave an accurate undo log and a
+            // snapshot that cannot be re-executed: finalize outside
+            // cancellation, then rethrow.
+            withContext(NonCancellable + Dispatchers.IO) {
+                try {
+                    writeManifestBlocking(file, decidedCsv())
+                    _undoRemaining.value =
+                        parseManifestCsv(decidedCsv()).filter {
+                            isRestorable(it)
+                        }
+                } catch (_: IOException) {
+                }
+            }
+            _previewFresh.value = false
+            invalidateSnapshot()
+            _error.value =
+                "Batch interrupted — completed renames stay in the " +
+                    "manifest for undo."
+            throw e
         }
         _executeResult.value = result
         _previewFresh.value = false
-        val manifestContentUris = lastContentUris.toMutableMap()
         for ((op, uri) in result.renamedUris) {
             manifestContentUris[op.srcPath] = uri
         }
@@ -402,14 +465,18 @@ class RenamerViewModel(
     // filename (the name carries a UUID).
     private suspend fun writeManifestAtomically(file: File, csv: String) {
         withContext(Dispatchers.IO) {
-            val tmp = File(file.parentFile, file.name + ".tmp")
-            tmp.writeText(csv)
-            if (!tmp.renameTo(file)) {
-                tmp.delete()
-                throw IOException(
-                    "could not publish manifest ${file.name}",
-                )
-            }
+            writeManifestBlocking(file, csv)
+        }
+    }
+
+    private fun writeManifestBlocking(file: File, csv: String) {
+        val tmp = File(file.parentFile, file.name + ".tmp")
+        tmp.writeText(csv)
+        if (!tmp.renameTo(file)) {
+            tmp.delete()
+            throw IOException(
+                "could not publish manifest ${file.name}",
+            )
         }
     }
 
@@ -440,12 +507,16 @@ class RenamerViewModel(
             _error.value = "Nothing left to undo."
             return
         }
+        if (!finalRunLock.tryLock()) {
+            return
+        }
         _executing.value = true
         _error.value = null
         try {
             undoLocked(resolver, file, grant, docId, remaining)
         } finally {
             _executing.value = false
+            finalRunLock.unlock()
         }
     }
 
