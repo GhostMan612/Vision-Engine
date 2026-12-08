@@ -49,8 +49,8 @@
     },
     {
       "path": "AGENTS.md",
-      "bytes": 3630,
-      "sha256": "86134ab9e1536ab4f25be9e49c4fbf7dc56dadebf16d77ab8dbc28f23ee9bab9"
+      "bytes": 3769,
+      "sha256": "58f93e3fd479810bc01ee533e041175b777173d3c0f12006d290a0eddf0a0892"
     },
     {
       "path": "README.md",
@@ -628,6 +628,11 @@
       "sha256": "a49ac31bc0569e491a20e255d980ee698841c939fa415bb95167bec0faccd86c"
     },
     {
+      "path": "brain.md",
+      "bytes": 8082,
+      "sha256": "6707a56ba872c552a78626a24fc84c4f024f147b988bfd4160f78cb7c5862435"
+    },
+    {
       "path": "dcim/.gitkeep",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -721,6 +726,16 @@
       "path": "docs/parity-mp8.md",
       "bytes": 11375,
       "sha256": "7bd6acc2cbb029f53181deae7135c6c3389b82db09f1e412b7c1e5730c5e6941"
+    },
+    {
+      "path": "intent.md",
+      "bytes": 5868,
+      "sha256": "7c0cd7a4cdd6ac346b5d59ce290369fdb927abc358905d3cdc770959da4a0c0e"
+    },
+    {
+      "path": "memory.md",
+      "bytes": 7141,
+      "sha256": "0056ba45d52c250880c89a4edca41c1cd41bef2b9c66906d1bbe69b872b01f37"
     },
     {
       "path": "muse.md",
@@ -1648,6 +1663,11 @@
       "sha256": "410f94bf7e3e354be4512b8e68c7452b8db27a1939d86ae4ca165bdb142a2608"
     },
     {
+      "path": "soul.md",
+      "bytes": 4802,
+      "sha256": "aa45d23916a4a8d2012f90860d718088aa847c1684c76f2931f8dc11b794bf39"
+    },
+    {
       "path": "tests/test_benchmarks.py",
       "bytes": 2590,
       "sha256": "082c5537bfc44957584475d63b315cb3743547c03ee882fa0104d54e59f0bc04"
@@ -1699,7 +1719,7 @@
     }
   ],
   "counts": {
-    "files": 339,
-    "bytes": 15772808
+    "files": 343,
+    "bytes": 15798840
   }
 }

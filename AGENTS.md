@@ -5,6 +5,8 @@
 > is `RULES.md` (wins every conflict). Then `SESSION_HANDOFF.md` (live
 > state). Then the blueprint section for the task.
 
+> Read order before touching code: `soul.md` → `intent.md` → `memory.md` → `brain.md` (repo-root cognitive files, 4-file protocol).
+
 ## What this is
 
 Android-first camera-file studio. Core promise: **safe rename of Android
