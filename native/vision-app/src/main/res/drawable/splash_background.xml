@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vision Engine launch background (light): brand teal #009688, the Flutter
+     shell's existing seed color (app/lib/main.dart ColorScheme.fromSeed).
+     Shown while the process starts; never a plain white/black screen.
+     No logo drawable exists yet (LOGO-DESIGN task, see the PR body). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#FF009688" />
+</shape>
