@@ -8,6 +8,8 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:ffmpeg_kit_flutter_new/ffmpeg_kit.dart';
+import 'package:ffmpeg_kit_flutter_new/ffmpeg_session.dart';
+import 'package:ffmpeg_kit_flutter_new/log.dart';
 import 'package:image/image.dart';
 import 'slideshow_models.dart';
 
@@ -120,7 +122,7 @@ class SlideshowService {
           height: maxHeight,
           musicPath: musicPath,
         );
-        final Session session =
+        final FFmpegSession session =
             await FFmpegKit.executeWithArguments(command);
         final rc = await session.getReturnCode();
         final bool ok = rc != null && rc.isValueSuccess();
@@ -220,7 +222,7 @@ List<String> mp4Command({
 
 /// Last few ffmpeg log lines, so a failed session says why instead of
 /// "see ffmpeg logs" with nowhere to see them.
-Future<List<String>> _ffmpegLogTail(Session session) async {
+Future<List<String>> _ffmpegLogTail(FFmpegSession session) async {
   try {
     final List<Log> logs = await session.getLogs();
     final List<String> lines = logs
