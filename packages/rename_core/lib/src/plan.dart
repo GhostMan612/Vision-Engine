@@ -39,7 +39,13 @@ RenameReport buildPlan({
   final List<_Candidate> candidates = <_Candidate>[];
   for (final RenameEntry entry in ordered) {
     report.scanned += 1;
+    if (entry.isSymlink) {
+      stayingPaths.add(entry.path);
+      report.skippedSymlink += 1;
+      continue;
+    }
     if (entry.isDir) {
+      stayingPaths.add(entry.path);
       report.skippedIsDir += 1;
       continue;
     }
@@ -58,6 +64,7 @@ RenameReport buildPlan({
       stayingPaths.add(entry.path);
       report.skippedNoPrefix += 1;
     } else if (stripped.isEmpty) {
+      stayingPaths.add(entry.path);
       report.skippedEmptyResult += 1;
     } else {
       candidates.add(_Candidate(entry, stripped));
