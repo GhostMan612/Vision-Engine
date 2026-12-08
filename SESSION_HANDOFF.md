@@ -19,7 +19,24 @@
 
 Conflict law: RULES.md > other docs; executable files (`*.py`, `pubspec.yaml`, `build.gradle`) > prose.
 
-> ## Where we are (2026-12-04, main `e5f25db` — last verified 2026-12-04)
+> ## Where we are (2026-12-08, all code draft PRs gated + merged)
+
+- **Code PR backlog CLEARED 2026-12-08 (laptop gates, Glenn machine):**
+  #14 rename integrity (`9031cde`), #15 slideshow/manip (`a325082`, incl.
+  FFmpegSession/Log type fix), #16 native rename safety (`9a4bf1a`),
+  #26 Dart symlink (`34abe98`), #27 MP4 atomic (`3195168`, binding-init
+  test fix), #28 Dart undo jail (`aa586f1`), #30 @Immutable (`824cfeb`),
+  #32 LazyColumn renamer (`66518de`, #16-button nesting + lazy-scroll test
+  adaptation), #29 Perfetto (`cb69d92`, traceSection on Trace API — no ktx
+  dep), #48 splash (`c195a67`, shape-drawable fixes in native + Flutter).
+  Merged-main gates: rename_core 39/39, flutter 86/86, native Gradle
+  BUILD SUCCESSFUL, pytest 44 passed/3 skipped, parity GREEN,
+  verify_reference INTACT (412 files).
+- **Still open:** handbook/docs draft PRs (#35–#45, #47, #50 — PDFs, Glenn/VM
+  placement call; #37 superseded by merged #51), MP9 retirement decision,
+  frozen-reference tag decision, real-shot smoke (Glenn-side), general-object
+  RMBG + true upscale (deferred models).
+- **2026-12-04 state (superseded above):**
 
 - **S5 MP7 Viewer MERGED 2026-11-19 (PR #10, head `03a2366` —
   squash-merge head, on main via `f14082a`; NOT a merge commit):**

@@ -25,3 +25,75 @@ Working notes (tuned to this repo): `~/workspace/research_notes/qa-master-handbo
 - Still wrong: Pack 3 §4 still pins `actions/checkout@v4` / `actions/upload-artifact@v4` (C6); `--cov-fail-under=80` still printed as a hard gate (C7). C10 new: the book's title overstates the patch ("Full QA-M14/QA-M15" — QA-M14 is unchanged from the v1.1 callout).
 - New decisions D15–D17 (D15: adopt the v1.2 M15 field list verbatim; single accumulating file vs one-file-per-run; status enum recommended `pass | fail | flaky | quarantined`).
 - Delta track, not a full re-audit (one content change site; everything else byte-identical).
+
+## FFmpeg Master Handbook
+
+- `media_ffmpeg_ytdlp_complete_masterbook_9_87ry.pdf` — Media Processing, FFmpeg & yt-dlp Complete 10-Pack Masterbook, all 10 packs, 21 pp (FFmpeg core pipeline/containers/codecs; audio/loudness/ID3/cover art; video filters/filter_complex/GPU/HLS; yt-dlp core acquisition/formats; yt-dlp audio/playlists/chapters/tags; yt-dlp Python API/hooks; EXIF/ID3/Mutagen; subtitles/Whisper/waveforms; production pipelines/Media3/security; gallery/decoder/index)
+
+This 10-pack SUPERSEDES the FFmpeg 4-pack previously on this branch (ffmpeg_master_handbook_4_ai7q.pdf, removed in this commit). Packs 1–3 are unchanged from the 4-pack; Packs 4–9 are new; Pack 10 is the revised gallery.
+
+Fit: Pack 3 §2 thumbnails + contact sheets; Pack 1 remux for renames that change containers. Note: Pack 7 now HAS EXIF-orientation content (Pillow exif_transpose + exiftool for the Python tooling), but B2 itself remains a Kotlin ExifReader fix — the book doesn't fix it (grid thumbs never EXIF-corrected). New here: Pack 8 contact sheets + waveform previews for the viewer; Pack 9 path jail for the SAF renamer. NVENC is inert here (Latitude CPU-only) — h264_mediacodec is the on-device path.
+
+Working notes (tuned to this repo): `~/workspace/research_notes/ffmpeg-master-handbook-notes.md` (1,343 lines) on Phoenix's side.
+
+- `performance_profiling_complete_masterbook_7_mxry.pdf` — Performance Profiling Complete 10-Pack Masterbook, all 10 packs, 21 pp (Profiling Mindset/Metrics/Flamegraphs; Android Perfetto/Trace/Frame Jank; Android Startup & Baseline Profiles; Memory/GC/Native Heaps/Leaks; Real-Time C++ & Audio DSP/JUCE; Python/FastAPI/Async I/O; SQLite/Room/sqlite-vec; GPU/Compose/Shaders/Thermals; Benchmarks/Load Tests/CI Gates; Visual Gallery/Decoder/Index)
+
+Fit here: Pack 2 Perfetto/Jank (Android half), Pack 8 GPU/Compose (Android half), Pack 6 Python scripts, Pack 9 Python benchmarks. Caveat: Flutter/Dart profiling is NOT covered by the book (no DevTools/Dart-AOT equivalents), and neither is Godot. The book's figures are unsourced ranges — guidance, not measurements for this app.
+
+## Android Sensors / GNSS / CameraX Complete 10-Pack Masterbook
+
+- `android_sensors_gnss_camerax_complete_masterbook_15_xcdv.pdf` — Android Sensors / GNSS / CameraX Complete 10-Pack Masterbook, all 10 packs, 21 pp (Offline GNSS & LocationManager; Track Recording/GPX/Battery; Compass/Barometer/Fusion; CameraX Preview & Capture; EXIF/Geotagging/Thumbnails; Field Math/Grids/Solar-Lunar; BLE/Wi-Fi Direct/USB OTG; Permissions/MediaStore/Doze; Field Testing & Device QA; Master Index & Visual Gallery)
+
+Fit here, first: Pack 9 — this pack IS the G2 test shape (JVM + GPX replay + ADB mock GPS + dual-device smoke on Moto G + BLU B160V). Pack 5 — the B2 fix shape (ImageDecoder auto-rotate). Pack 4 — CameraX capture, new scope (see below). Pack 2 light (GPX replay for tests).
+
+Corrections, verified in code: Vision has ZERO CameraX hits anywhere (no ProcessCameraProvider/ImageCapture/dependency in any .kt/.dart/.gradle.kts/.toml) — CameraX capture is entirely new scope, NOT the G2 smoke. Do NOT let Pack 4 expand G2 (decision D2). Vision's ExifReader.kt records TAG_ORIENTATION as metadata with provenance/warnings but rotates no pixels. Vision already pins androidx.exifinterface:exifinterface:1.4.1 — current and correct. CameraX current stable is 1.7.0 (Nov 18, 2026); the book pins no version for anything. Pack 9 hardcodes ADB serial ZT4222BMWN — substitute Glenn's serial and package before running anything.
+
+Decision for Glenn: D2 Vision CameraX capture scope (new feature vs G2 smoke); D6 CameraX pin 1.7.0 for any new Vision camera work.
+
+Working notes (tuned to this repo): `~/workspace/research_notes/android-sensors-gnss-camerax-master-handbook-notes.md` (1,328 lines) on Phoenix's side.
+
+## Android Graphics Complete 10-Pack Masterbook
+
+- `android_graphics_complete_masterbook_17_vmh9.pdf` — Android Graphics Complete 10-Pack Masterbook, all 10 packs, 21 pp (Filament & .filamat PBR; Lottie & DotLottie; Compose Canvas, Path & AGSL; JankStats & FrameMetrics; Compose Layer & RenderEffect; Filament glTF, IBL & Picking; Compose Motion & Shared Elements; Surfaces, Vulkan & GLES; GPU Profiling & Screenshot QA; Master Index & Visual Gallery). This is the 10-pack EXPANSION of the original 4-pack (Packs 1–3 reproduced verbatim; Packs 4–9 new; Pack 10 revised).
+
+Fit here: Pack 4 (JankStats & FrameMetrics — FIRST in-app frame measurement coverage in ANY set; window-level, applies here), Pack 9 (gfxinfo/overdraw/JankStats apply here; Paparazzi does not — Flutter, use matchesGoldenFile), Pack 5 (graphicsLayer/RenderEffect — discipline only). Gap 1 is STILL OPEN: the book has no bitmap/EXIF content at all — no help for Vision B2 (ExifReader records TAG_ORIENTATION but rotates no pixels).
+
+Corrections: the new 15-row decoder is NOT a superset of the 4-pack's 13-row decoder — 7 rows dropped (including the matc version-mismatch row); both decoders are kept in the notes (§10.7). Pack 4's version pin is stale — book prints metrics-performance:1.0.0-beta01; stable 1.0.0 released 8 Oct 2025. Pack 7's shared-element example has a real code bug as printed (itemId undefined — fixed to "card-$id" in the notes).
+
+Working notes (tuned to this repo): `~/workspace/research_notes/android-gfx-master-handbook-notes.md` (757 → 1,697 lines) on Phoenix's side.
+
+## Dart / Flutter Complete 10-Pack Masterbook
+
+- `dart_flutter_complete_masterbook_1_qje5.pdf` — Dart / Flutter Complete 10-Pack Masterbook, all 10 packs, 29 pp (UI/Layouts/Screens; CustomPainter/Audio/GLSL; State/Isolates/Native; DevTools/Impeller/Profiling; Dart 3 Sealed/Patterns/Records; go_router & Adaptive Layouts; Offline Storage/Drift/Files; Pigeon/FFI/Heavy-Op Guards; Testing/Goldens/Flutter CI; Master Index & Visual Gallery). This is the 10-pack EXPANSION of the original 4-pack (Packs 1–3 reproduced verbatim — 6+4+4 pp, which is why this book is 29 pp instead of 21; Packs 4–9 new; Pack 10 revised). The 4-pack's 18-widget gallery and T1–T3 templates are NOT reprinted — retained in the notes §28, still valid.
+
+Fit here: Pack 7 — the MCP-1/F2 fix shape (atomic .tmp + flush: true + rename(), §24a, + Pack 10 decoder row 11 — never overwrite the destination directly; apply to rename_core + local_rename_adapter.dart). Pack 4 (DevTools/Impeller/Profiling — first Flutter-side frame measurement in ANY set), Pack 9 (Testing/Goldens — integration_test/ already exists), Pack 2 (CustomPainter), Pack 3 (sealed states, Isolate.run, MethodChannel bridges), Pack 5 (Dart 3 sealed/patterns), Pack 6 light (probe screens are simple). Vision has a real Flutter app (app/pubspec.yaml, lib/, test/, integration_test/) + packages/rename_core.
+
+Corrections: the book invents identifiers that look Tagger-shaped but aren't in any repo — verify every identifier against the repo before pasting. Pack 4 §2 snippet is broken as printed (dev.log('...') string literal breaks across two lines — Dart syntax error, corrected in the notes). Stale flags: --trace-skia is legacy (Perfetto is the current path); --enable-impeller is a no-op (Impeller is default); flutter drive is the legacy route (modern: flutter test integration_test).
+
+Working notes (tuned to this repo): `~/workspace/research_notes/dart-flutter-master-handbook-notes.md` (357 → 1,134 lines) on Phoenix's side.
+
+## Flutter Play Billing, RTDN Integrity & Play Asset Delivery Complete 10-Pack Masterbook (v1.1 Patched)
+
+- `flutter_play_billing_rtdn_integrity_pad_complete_masterbook_v1_1_13_xkd2.pdf` — Flutter Play Billing, RTDN Integrity & Play Asset Delivery, all 10 packs, 12 pp (Flutter IAP 3.3.1 Core; SKUs & Account Binding; Pending, Ack & Restore; Offline Entitlement Cache; Play RTDN & Pub/Sub; Grace, Hold & Refunds; Play Integrity 1.6.0; Play Asset Delivery 2.3.0; Testing & bundletool CI; Gallery, Decoder & Index). Pack 10 first in file order.
+
+Fit here: Vision has ZERO billing surface today — no billingclient, no in_app_purchase, no ProductDetails, no flavors or entitlements. This book is placed as the reference for the future monetization call (Flutter D1/C9 parked), not as a live build order. It closes the Matrix's only HIGH gap for Vision (#1, Flutter billing path): in_app_purchase 3.3.1, purchaseStream boot singleton, in_app_purchase_android cast, pending/ack/restore with the 72-hour guard, HMAC-signed offline entitlement cache, RTDN Pub/Sub, Integrity 1.6.0 server decode, PAD 2.3.0. The Play Billing & Store Release book (PR #36) is Kotlin-native throughout and has no Flutter billing path — this book is the Flutter half.
+
+Corrections: the v1.1 patch is Pack 8 only — it fixes `ggml-base.bin` → `ggml-base.en.bin` and replaces the "up to 1 GB" install-time cap with "512 MB/pack, 2 GB all-packs cap" (new C14). The book never states the Billing 8 floor (C2); flutter_secure_storage sits on deprecated EncryptedSharedPreferences (C10).
+
+Working notes (tuned to this repo): `~/workspace/research_notes/flutter-play-billing-rtdn-integrity-pad-master-handbook-notes.md` (546 lines) on Phoenix's side.
+
+## On-Device AI & Local LLMs Complete 10-Pack Masterbook
+
+- `local_ai_complete_masterbook_3_ib7k.pdf` — On-Device AI & Local LLMs Complete 10-Pack Masterbook, all 10 packs, 24 pp (GGUF/Quantization/KV Cache/Decoding; Runtimes/Ollama/Android/Local RAG; Agents/MCP/Context/Pitfalls; KV-Prefix Caching/Prompt Templates/Sessions; Android NDK llama.cpp/Threads/Thermal/OOM; Structured Output/GBNF/Speculative Decoding; Local Embeddings/VLMs/Cross-Encoder Rerankers; Offline Model Delivery/SHA-256/Storage Hygiene; Benchmarking/Peak RSS/CI Model Gates; Master Index/Superset Decoder/AI Gallery)
+
+Fit here (light): Vision has ZERO GGUF/VLM/Ollama surface — no model downloads, no local LLM, no embeddings; the only ML is the bundled TFLite selfie segmenter. This book is placed as the reference for the TFLite session-reuse rule (CV11-1) and the D7 VLM scope decision, not as a live build order.
+
+Errata, verified against the repo (no corrected Drive version exists — recorded here until a rebuild lands): Ollama is port 11450, not 11434 (the book prints `http://127.0.0.1:11434/v1`); `n_threads = 2` on Dimensity 6300 (2 performance cores), not "pin to your 4 performance cores"; nomic-embed-text is 768d, not 384d.
+
+## Open-Source Licensing, Commercial Compliance & SBOM Governance (v1.2)
+
+- `oss_licensing_compliance_sbom_complete_masterbook_v1_2.pdf` — Open-Source Licensing, Commercial Compliance & SBOM Governance Complete 10-Pack Masterbook (v1.2), all 10 packs, 12 pp (License Taxonomy/Commercial Matrix; Copyleft/Linking/IPC/Clean Room; AI Models/Weights/Research-Only Traps; Fonts/Maps/Audio/Creative Commons Assets; Android AboutLibraries/Native .so; Python/C++/Godot Polyglot Auditing; SBOM/CycloneDX/SPDX/CISA; Dual Licensing/NOTICE/Commercial Editions; CI License Policy Gates/SBOM; Master Index/Decoder/Compliance Gallery)
+
+Fit here: Vision has no license file on main (OSS-D2 still open, Glenn's decision). This book is the reference for OSS-D2, the SBOM gate, and the FFmpegKit GPL attribution (LIC-1). It supersedes open draft PR #37, which places the v1.1 book — #37 should be closed unmerged once this lands.
+
+Errata, verified by text extraction of the v1.2 PDF (8 Dec 2026): C1 STILL WRONG — Pack 6 still labels JUCE as GPLv3 ("Dual-licensed frameworks (JUCE/Tracktion GPLv3 vs. Commercial)"; "Frameworks like JUCE or Tracktion Engine offer GPLv3 (not AGPLv3...)"); JUCE 9.0.5 is AGPL-3.0-only (Tracktion as GPLv3 is right, JUCE as GPLv3 is wrong). C3 STILL WRONG — the Pack 9 gate still prints `scanners: "license"` + `severity: "HIGH,CRITICAL"`; unknown licenses are not blocked (fix: `severity: "UNKNOWN,HIGH,CRITICAL"`). v1.2's only content change vs v1.1 is one added SDXL model-license row; the file's internal title still reads "(v1.1 Patched)".
