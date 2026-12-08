@@ -133,14 +133,19 @@
       "sha256": "241267757db3c7c0ad94603706572f995666fc0258463ecfda6921e2217aa7b3"
     },
     {
+      "path": "app/android/app/src/main/res/drawable-night/launch_background.xml",
+      "bytes": 565,
+      "sha256": "f83938b0ca53075e4f5d807512f8f04b9f249a734003834401902d563b204da8"
+    },
+    {
       "path": "app/android/app/src/main/res/drawable-v21/launch_background.xml",
-      "bytes": 450,
-      "sha256": "7ca6d5cec2169c5a98661a119db23a6f3399c8fef2256ff04f3a642831282478"
+      "bytes": 640,
+      "sha256": "c244b2e8fc773f70b46ee95c2ae6eb9d4cd34c8551c56a1e5259cbd435f38899"
     },
     {
       "path": "app/android/app/src/main/res/drawable/launch_background.xml",
-      "bytes": 446,
-      "sha256": "94433756fe10005ddd6fc55cc5c0b1e9f3c10b66a08ceac795ece6713d34e28a"
+      "bytes": 748,
+      "sha256": "f138cf9c449113eb5941802e564b64334e78a1463d319a521bfb61710e3cfd50"
     },
     {
       "path": "app/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
@@ -364,8 +369,8 @@
     },
     {
       "path": "app/lib/main.dart",
-      "bytes": 4010,
-      "sha256": "7c4fb24e9b08e019304b88c9c3cec271fe14392d5cec91530d62813503a2ab4c"
+      "bytes": 4224,
+      "sha256": "1030fedec37f773f9d166df5de18a4d72f6d295f3b980e5b8aa8221c9019dce7"
     },
     {
       "path": "app/lib/settings_store.dart",
@@ -1374,8 +1379,8 @@
     },
     {
       "path": "native/vision-app/src/main/AndroidManifest.xml",
-      "bytes": 606,
-      "sha256": "798e88aeab55a680a60aa85fab3356f100566922daebeacfc7af07eb19d44e01"
+      "bytes": 670,
+      "sha256": "f0d555b4a6b04cd3e0af75f635d3c75b4de73c9aac8e891585ebee4f84502e2f"
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/AppRoot.kt",
@@ -1384,13 +1389,18 @@
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/MainActivity.kt",
-      "bytes": 654,
-      "sha256": "1bd06006c8ae166c0a612f5fedaef154848dd95956bd522d39166617b02e94a5"
+      "bytes": 2135,
+      "sha256": "49dcf4fb4bacef4652d2725aea63d7f7415b685c77086860f27d5537a7ac2069"
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/MainViewModel.kt",
       "bytes": 5944,
       "sha256": "f214ab4f13a9bc6dbc148951b0fb0e8c7396e568b3acf6e31ca498e569d48388"
+    },
+    {
+      "path": "native/vision-app/src/main/kotlin/com/visionengine/app/SplashScreen.kt",
+      "bytes": 1626,
+      "sha256": "23d75d34e7e0bfe00902c43f07be645ef616648163d62c60e13c5b61b530e33a"
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/renamer/RenameExecution.kt",
@@ -1423,9 +1433,19 @@
       "sha256": "2b8636e41319caf745f2ca836ed276dfaa43d643c9c032e8035c9047c49b8f39"
     },
     {
+      "path": "native/vision-app/src/main/res/drawable-night/splash_background.xml",
+      "bytes": 402,
+      "sha256": "09d1b8187499c30737c1dc4aafb9a3086c2e8fbb67ebad918d9da3509ec1a90c"
+    },
+    {
+      "path": "native/vision-app/src/main/res/drawable/splash_background.xml",
+      "bytes": 483,
+      "sha256": "ff1f27a0992607d3cfd57ec6c3417350a0fc600ef2b7fba1356e6560c9c04cc7"
+    },
+    {
       "path": "native/vision-app/src/main/res/values/themes.xml",
-      "bytes": 109,
-      "sha256": "6e31947704a0c7c3593f166c08b9d7db49b9fe98de6e420e30ca7247aea4639e"
+      "bytes": 637,
+      "sha256": "a471ae264edabec50f20208f586ed8b757b006c4e341479227dd8e0b2ad28c1b"
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/AppRootTest.kt",
@@ -2044,7 +2064,7 @@
     }
   ],
   "counts": {
-    "files": 408,
-    "bytes": 21652100
+    "files": 412,
+    "bytes": 21657955
   }
 }

@@ -5,7 +5,8 @@
         <profileable android:shell="true" />
         <activity
             android:name="com.visionengine.app.MainActivity"
-            android:exported="true">
+            android:exported="true"
+            android:theme="@style/Theme.VisionEngine.Launcher">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

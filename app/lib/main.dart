@@ -83,8 +83,13 @@ class _HomeShellState extends State<HomeShell> {
   Widget build(BuildContext context) {
     final _Boot? boot = _boot;
     if (boot == null) {
+      // Boot state: brand-teal background with a white spinner, never a
+      // plain white screen while the engine initializes.
       return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
+        backgroundColor: Colors.teal,
+        body: Center(
+          child: CircularProgressIndicator(color: Colors.white),
+        ),
       );
     }
     final List<Widget> tabs = <Widget>[
