@@ -8,6 +8,7 @@ import android.content.ContentResolver
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
+import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import com.visionengine.android.pipeline.MediaPipeline
@@ -34,6 +35,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 import java.util.Collections
 
+// Records are built once and never mutated; bitmaps are never pixel-mutated after publish.
+@Immutable
 data class ViewerRecord(
     val record: MediaRecord,
     val thumbStatus: ThumbStatus,
@@ -41,6 +44,7 @@ data class ViewerRecord(
     val thumbReason: String?,
 )
 
+@Immutable
 data class ViewerCounts(
     val photos: Int,
     val videos: Int,

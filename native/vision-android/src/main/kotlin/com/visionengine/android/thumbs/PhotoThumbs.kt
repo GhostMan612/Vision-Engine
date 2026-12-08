@@ -7,6 +7,7 @@ package com.visionengine.android.thumbs
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Matrix
+import com.visionengine.android.tracing.traceSection
 import java.io.ByteArrayOutputStream
 
 data class DecodedThumb(
@@ -63,6 +64,18 @@ fun targetSize(width: Int, height: Int, targetWidth: Int): Pair<Int, Int> {
 
 object PhotoThumbs {
     fun decodeThumbnail(
+        bytes: ByteArray,
+        orientation: Int?,
+        targetWidth: Int = 256,
+        maxSourceBytes: Long = 64L * 1024L * 1024L,
+        boundSide: Int = 1024,
+    ): DecodedThumb? {
+        return traceSection("PhotoThumbs.decodeThumbnail") {
+            decodeThumbnailInner(bytes, orientation, targetWidth, maxSourceBytes, boundSide)
+        }
+    }
+
+    private fun decodeThumbnailInner(
         bytes: ByteArray,
         orientation: Int?,
         targetWidth: Int = 256,
