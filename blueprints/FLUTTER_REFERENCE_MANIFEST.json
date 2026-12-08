@@ -344,8 +344,8 @@
     },
     {
       "path": "app/lib/features/slideshow/slideshow_service.dart",
-      "bytes": 7714,
-      "sha256": "126a82cc1c2b40f131c080c4f71a8deafd8aa591464367721317fb217f31d08c"
+      "bytes": 7839,
+      "sha256": "cbd803992f2300618835fe2dc0327656bf45cb3452278a8bdc5239a0ababd10b"
     },
     {
       "path": "app/lib/library/library_pipeline.dart",
@@ -2035,6 +2035,6 @@
   ],
   "counts": {
     "files": 406,
-    "bytes": 21616742
+    "bytes": 21616867
   }
 }
