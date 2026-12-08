@@ -638,9 +638,19 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
+      "path": "docs/REPO_STATE.md",
+      "bytes": 9146,
+      "sha256": "4e197628a98f169ed603bb602e1e198cb484a26fad0edf39c8afc977170738fe"
+    },
+    {
       "path": "docs/android-metadata-matrix.md",
       "bytes": 2496,
       "sha256": "bfaa1ac3d0c67d320f0122085d05c0673bc416d58c3d8d255dbe117d0c5026f9"
+    },
+    {
+      "path": "docs/decisions/masterbook-closeout-2026-12-06.md",
+      "bytes": 4417,
+      "sha256": "cc36adc1156a53a1d9494f6be3cef8eb1ffe36d67b6df3a2894a6b976d929d73"
     },
     {
       "path": "docs/device-probe-moto-g.md",
@@ -2084,7 +2094,7 @@
     }
   ],
   "counts": {
-    "files": 416,
-    "bytes": 27527495
+    "files": 418,
+    "bytes": 27541058
   }
 }
