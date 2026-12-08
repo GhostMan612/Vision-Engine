@@ -694,8 +694,8 @@
     },
     {
       "path": "docs/handbooks/README.md",
-      "bytes": 29945,
-      "sha256": "4e228f17277e6ca0471998d3715caae8d5cd36481d6e366032783d3bf49ee997"
+      "bytes": 31822,
+      "sha256": "f2828a956b6b80c69f8732ff21fbceb807dc2bea6fc7a8d26c70dcf588380f34"
     },
     {
       "path": "docs/handbooks/android_gradle_kts_ndk_16kb_complete_masterbook_13_4qnk.pdf",
@@ -706,6 +706,11 @@
       "path": "docs/handbooks/android_graphics_complete_masterbook_17_vmh9.pdf",
       "bytes": 1875047,
       "sha256": "6d622648571f4b84680e45c867c18267768f6c16391389c3a4a2b30f3cfd69f1"
+    },
+    {
+      "path": "docs/handbooks/android_security_hardening_complete_masterbook_3_lky8.pdf",
+      "bytes": 1598953,
+      "sha256": "ca01bb12290a5d33d290ad66e05c391baecac996b0a8ef00b256d35eaf9a5772"
     },
     {
       "path": "docs/handbooks/android_sensors_gnss_camerax_complete_masterbook_15_xcdv.pdf",
@@ -2109,7 +2114,7 @@
     }
   ],
   "counts": {
-    "files": 421,
-    "bytes": 33208491
+    "files": 422,
+    "bytes": 34809321
   }
 }
