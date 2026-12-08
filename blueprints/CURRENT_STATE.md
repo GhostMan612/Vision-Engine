@@ -2,6 +2,31 @@
 
 > Updated every session per RULES.md §4.2. Evidence > status.
 
+## Implementation record (2026-12-08, main `c195a67`, last verified 2026-12-08)
+
+- **All code draft PRs gated on this laptop + merged 2026-12-08:** #14 Dart
+  rename integrity, #15 slideshow/manip safety (fixed undefined
+  Session/Log types to `FFmpegSession`/`Log` imports), #16 native rename
+  safety, #26 dangling-symlink (combined with #14 execution ordering at
+  merge), #27 MP4 atomic output (combined with #15 argument-list command;
+  host test needed `TestWidgetsFlutterBinding.ensureInitialized()`),
+  #28 Dart undo path jail, #30 ViewerRecord/ViewerCounts @Immutable,
+  #32 keyed LazyColumn renamer (kept #16 Re-scan/resumable-undo controls
+  inside lazy items; screen test now swipe-scrolls the lazy list),
+  #29 Perfetto (profileable + trace slices; `traceSection` rewritten on
+  `Trace.beginSection/endSection` — the KTX `trace()` helper's artifact
+  was never depended on), #48 splash (shape drawables — color literals are
+  not drawable references; fixed native + Flutter launch backgrounds).
+- **Merged-main gates (2026-12-08):** `dart analyze` clean,
+  `dart test` rename_core 39/39; `flutter analyze` clean, `flutter test`
+  86/86, `flutter build apk --debug` built; Gradle `:vision-core:test`
+  + `:vision-android:testDebugUnitTest` + `:vision-app:testDebugUnitTest`
+  + `:vision-app:assembleDebug` BUILD SUCCESSFUL; pytest 44 passed /
+  3 skipped; parity probe GREEN (9 cases); `verify_reference.py` INTACT
+  (412 files).
+- **Open:** handbook/docs draft PRs (#35–#45, #47, #50; #37 superseded by
+  #51), MP9 decision, `flutter-final-v2` tag decision, real-shot smoke.
+
 ## Implementation record (2026-12-04, main `b2f3503`, last verified 2026-12-04)
 
 - **PR #12 reference gate (merged 2026-12-04, head `9aeb036`):**

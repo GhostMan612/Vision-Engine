@@ -92,18 +92,12 @@ CASES = [
         "opts": {},
     },
     {
-        # Dart-side comparison skipped: dump_plan's RenameEntry has no
-        # symlink field, so Dart cannot express "this entry is a symlink".
-        # Python behaviour is asserted on its own; the RenameEntry
-        # extension is spec'd for the local model.
+        # Dart-side comparison enabled by MCP-1: RenameEntry now carries
+        # an isSymlink field, so the probe can express the link entries.
         "name": "symlink_destination",
         "files": ["IMG_A.jpg"],
         "symlinks": {"A.jpg": "missing-dest", "IMG_link.jpg": "IMG_A.jpg"},
         "opts": {},
-        "dart": False,
-        "py_planned": [],
-        "py_collisions": ["IMG_A.jpg -> A.jpg (target exists)"],
-        "py_skipped_symlink": 2,
     },
 ]
 
@@ -213,6 +207,7 @@ def main() -> int:
                     "name": p.name,
                     "isDir": p.is_dir() and not p.is_symlink(),
                     "isFile": p.is_file() and not p.is_symlink(),
+                    "isSymlink": p.is_symlink(),
                 }
                 for p in listed
             ]

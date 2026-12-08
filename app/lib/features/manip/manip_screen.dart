@@ -3,7 +3,6 @@
 // The Future Dictates the Past and the Past is Always Present.
 // ============================================================
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
@@ -20,8 +19,8 @@ class ManipScreen extends StatefulWidget {
 class _ManipScreenState extends State<ManipScreen> {
   final ManipAdapter _ops = ManipAdapter();
   final List<String> _log = <String>[
-    'Pick a file. EXIF ops edit by default; '
-        'uncheck replace-in-place to get an `_edit` copy beside the source.',
+    'Pick a file. Default writes an `_edit` copy beside the source; '
+        'check replace-in-place to edit the source itself.',
   ];
 
   String _path = '';
@@ -31,7 +30,6 @@ class _ManipScreenState extends State<ManipScreen> {
   ManipKind _kind = ManipKind.shiftDateTime;
   int _shiftMinutes = 30;
   int? _orientation = 1;
-  int? _resizeLongEdge;
 
   Future<void> _pick() async {
     final List<PlatformFile> result = await FilePickerPlatform.instance
@@ -54,52 +52,28 @@ class _ManipScreenState extends State<ManipScreen> {
     });
     ManipReceipt receipt;
     try {
+      // The preserved original is copied BEFORE the op runs, and the op
+      // runs on the copy — never the reverse. Editing the source first
+      // and copying it afterwards preserves an already-edited file.
+      final String target = _inPlace ? _path : _ops.defaultEditCopyPath(_path);
+      if (!_inPlace && target != _path) {
+        File(_path).copySync(target);
+        _log.insert(0, 'preserved original: wrote $target');
+      }
       switch (_kind) {
         case ManipKind.shiftDateTime:
-          receipt = await _ops.shiftDateTime(_path, minutes: _shiftMinutes);
+          receipt = await _ops.shiftDateTime(target, minutes: _shiftMinutes);
         case ManipKind.stripGps:
-          receipt = await _ops.stripGps(_path);
+          receipt = await _ops.stripGps(target);
         case ManipKind.setOrientation:
-          receipt = await _ops.setOrientation(_path, orientation: _orientation!);
-        case ManipKind.crop:
-        case ManipKind.resize:
-          final Uint8List bytes = await File(_path).readAsBytes();
-          final Uint8List? out =
-              await _ops.resize(bytes, width: _resizeLongEdge, height: null);
-          receipt = ManipReceipt(
-            kind: _kind,
-            changed: out != null && out.isNotEmpty,
-            verified: true,
-            warnings: <String>[
-              if (out == null) 'resize produced no bytes; file untouched',
-            ],
-          );
-          if (out != null) {
-            final int dot = _path.lastIndexOf('.');
-            final String base = dot < 0 ? _path : _path.substring(0, dot);
-            final String target = '${base}_edit.jpg';
-            if (_inPlace && File(_path).existsSync()) {
-              File(_path).writeAsBytesSync(out);
-            } else if (!File(target).existsSync()) {
-              File(target).writeAsBytesSync(out);
-              _log.insert(0, 'default policy: wrote $target');
-            }
-          }
+          receipt = await _ops.setOrientation(target, orientation: _orientation!);
       }
-      if (isExifKind(_kind) && !_inPlace) {
-        final String copy = _ops.defaultEditCopyPath(_path);
-        if (copy != _path && !File(copy).existsSync() && File(_path).existsSync()) {
-          File(_path).copySync(copy);
-          _log.insert(0, 'default policy: wrote $copy');
-        }
-      }
-      final String reRead = isExifKind(_kind) ? await _ops.reRead(_path) : '';
       setState(() {
         _receipt = receipt;
         _log.insert(
           0,
           '${_kindName()}: ${receipt.changed ? 'changed' : 'no change'}, '
-          'verified=${receipt.verified}${reRead.isEmpty ? '' : ', re-read: $reRead'}',
+          'verified=${receipt.verified}${receipt.reRead.isEmpty ? '' : ', re-read: ${receipt.reRead}'}',
         );
       });
     } catch (e) {
@@ -123,7 +97,7 @@ class _ManipScreenState extends State<ManipScreen> {
         padding: const EdgeInsets.all(16),
         children: <Widget>[
           const Text(
-            'EXIF + pixel ops. Every op is plan -> execute -> re-read; '
+            'EXIF ops. Every op is plan -> execute -> re-read; '
             're-read mismatches surface as warnings.',
             style: TextStyle(fontStyle: FontStyle.italic),
           ),
@@ -153,7 +127,7 @@ class _ManipScreenState extends State<ManipScreen> {
                 segments: const <ButtonSegment<int>>[
                   ButtonSegment(value: 30, label: Text('+30')),
                   ButtonSegment(value: -30, label: Text('-30')),
-                  ButtonSegment(value: 1440, label: Text('-1440')),
+                  ButtonSegment(value: -1440, label: Text('-1440')),
                 ],
                 selected: {_shiftMinutes},
                 onSelectionChanged: (Set<int> next) =>
@@ -171,21 +145,6 @@ class _ManipScreenState extends State<ManipScreen> {
                   (int i) => DropdownMenuItem<int>(value: i + 1, child: Text('$i+1')),
                 ),
                 decoration: const InputDecoration(labelText: 'Orientation'),
-              ),
-            ),
-          if (_kind == ManipKind.resize)
-            ListTile(
-              title: const Text('Long edge (px)'),
-              subtitle: const Text('0 or empty = native size.'),
-              trailing: SizedBox(
-                width: 120,
-                child: TextField(
-                  keyboardType: TextInputType.number,
-                  onSubmitted: (String v) {
-                    final int? n = int.tryParse(v);
-                    setState(() => _resizeLongEdge = n);
-                  },
-                ),
               ),
             ),
           const SizedBox(height: 8),
