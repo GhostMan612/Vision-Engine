@@ -136,6 +136,42 @@ class PlanTest {
     }
 
     @Test
+    fun destinationIsSkippedCandidatesSourceIsCollision() {
+        // IMG_X.jpg -> X.jpg is skipped (X.jpg is staying put), so
+        // IMG_IMG_X.jpg -> IMG_X.jpg must not plan: IMG_X.jpg is
+        // still on disk and execution would drop the rename.
+        val report = planOf("/t/IMG_X.jpg", "/t/IMG_IMG_X.jpg", "/t/X.jpg")
+        assertEquals(0, report.toRename)
+        assertEquals(
+            listOf(
+                "IMG_X.jpg -> X.jpg (target exists)",
+                "IMG_IMG_X.jpg -> IMG_X.jpg (target exists)",
+            ),
+            report.skippedCollision,
+        )
+    }
+
+    @Test
+    fun skippedSourceDemotionCascades() {
+        val report = planOf(
+            "/t/IMG_X.jpg",
+            "/t/IMG_IMG_X.jpg",
+            "/t/IMG_IMG_IMG_X.jpg",
+            "/t/X.jpg",
+        )
+        assertEquals(0, report.toRename)
+        assertEquals(3, report.collisionCount)
+        assertEquals(
+            listOf(
+                "IMG_X.jpg -> X.jpg (target exists)",
+                "IMG_IMG_X.jpg -> IMG_X.jpg (target exists)",
+                "IMG_IMG_IMG_X.jpg -> IMG_IMG_X.jpg (target exists)",
+            ),
+            report.skippedCollision,
+        )
+    }
+
+    @Test
     fun buildPlanNeverClaimsSymlinkHandling() {
         // buildPlan takes pre-built entries and cannot detect symlinks.
         // The counter exists for the enumerator layer (S3/S4); the plan

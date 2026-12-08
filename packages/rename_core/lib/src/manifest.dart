@@ -27,6 +27,7 @@ String manifestToCsv(
   List<RenameOp> ops, {
   Map<String, String> contentUris = const <String, String>{},
   String status = 'planned',
+  Map<String, String> statuses = const <String, String>{},
 }) {
   final StringBuffer sb = StringBuffer();
   sb.writeln(manifestFieldnames.join(','));
@@ -37,7 +38,7 @@ String manifestToCsv(
       _escape(op.srcPath),
       _escape(op.dstPath),
       _escape(contentUris[op.srcPath] ?? ''),
-      _escape(status),
+      _escape(statuses[op.srcPath] ?? status),
     ].join(','));
   }
   return sb.toString();
