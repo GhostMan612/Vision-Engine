@@ -679,8 +679,8 @@
     },
     {
       "path": "docs/handbooks/README.md",
-      "bytes": 21812,
-      "sha256": "831357a78f42b918e12706ef01b3c2027f662bc1797aaefaee186703b71455df"
+      "bytes": 24875,
+      "sha256": "e5d7a237e763fe69d631db681b0a2346829efe6d65870334efd2f112fd938c03"
     },
     {
       "path": "docs/handbooks/android_graphics_complete_masterbook_17_vmh9.pdf",
@@ -691,6 +691,11 @@
       "path": "docs/handbooks/android_sensors_gnss_camerax_complete_masterbook_15_xcdv.pdf",
       "bytes": 1875327,
       "sha256": "4711c75e1822df23608d3cd736d47ca1bbfefc8668d03bc36161ef4e65e355fe"
+    },
+    {
+      "path": "docs/handbooks/cv_ocr_drone_complete_masterbook_v1_1_4_hh6b.pdf",
+      "bytes": 1365687,
+      "sha256": "14c6fc40172fc957b234accdeaec4128fe8fc48fac440022272a94fc701cce1c"
     },
     {
       "path": "docs/handbooks/dart_flutter_complete_masterbook_1_qje5.pdf",
@@ -2079,7 +2084,7 @@
     }
   ],
   "counts": {
-    "files": 415,
-    "bytes": 26158745
+    "files": 416,
+    "bytes": 27527495
   }
 }
