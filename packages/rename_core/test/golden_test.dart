@@ -15,6 +15,7 @@ const List<String> _goldens = <String>[
   'collision_trio',
   'sort_determinism',
   'recursive',
+  'symlink_destination',
 ];
 
 void main() {
@@ -32,6 +33,7 @@ void main() {
             name: map['name'] as String,
             isDir: (map['isDir'] as bool?) ?? false,
             isFile: (map['isFile'] as bool?) ?? true,
+            isSymlink: (map['isSymlink'] as bool?) ?? false,
           );
         }).toList();
         final Set<String> existing =
@@ -68,6 +70,10 @@ void main() {
         expect(
           report.skippedCollision.length,
           counts['collisions'],
+        );
+        expect(
+          report.skippedSymlink,
+          (counts['skippedSymlink'] as int?) ?? 0,
         );
       });
     }
