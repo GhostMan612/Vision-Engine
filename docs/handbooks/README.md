@@ -71,3 +71,11 @@ Fit here: Vision has ZERO billing surface today — no billingclient, no in_app_
 Corrections: the v1.1 patch is Pack 8 only — it fixes `ggml-base.bin` → `ggml-base.en.bin` and replaces the "up to 1 GB" install-time cap with "512 MB/pack, 2 GB all-packs cap" (new C14). The book never states the Billing 8 floor (C2); flutter_secure_storage sits on deprecated EncryptedSharedPreferences (C10).
 
 Working notes (tuned to this repo): `~/workspace/research_notes/flutter-play-billing-rtdn-integrity-pad-master-handbook-notes.md` (546 lines) on Phoenix's side.
+
+## On-Device AI & Local LLMs Complete 10-Pack Masterbook
+
+- `local_ai_complete_masterbook_3_ib7k.pdf` — On-Device AI & Local LLMs Complete 10-Pack Masterbook, all 10 packs, 24 pp (GGUF/Quantization/KV Cache/Decoding; Runtimes/Ollama/Android/Local RAG; Agents/MCP/Context/Pitfalls; KV-Prefix Caching/Prompt Templates/Sessions; Android NDK llama.cpp/Threads/Thermal/OOM; Structured Output/GBNF/Speculative Decoding; Local Embeddings/VLMs/Cross-Encoder Rerankers; Offline Model Delivery/SHA-256/Storage Hygiene; Benchmarking/Peak RSS/CI Model Gates; Master Index/Superset Decoder/AI Gallery)
+
+Fit here (light): Vision has ZERO GGUF/VLM/Ollama surface — no model downloads, no local LLM, no embeddings; the only ML is the bundled TFLite selfie segmenter. This book is placed as the reference for the TFLite session-reuse rule (CV11-1) and the D7 VLM scope decision, not as a live build order.
+
+Errata, verified against the repo (no corrected Drive version exists — recorded here until a rebuild lands): Ollama is port 11450, not 11434 (the book prints `http://127.0.0.1:11434/v1`); `n_threads = 2` on Dimensity 6300 (2 performance cores), not "pin to your 4 performance cores"; nomic-embed-text is 768d, not 384d.
