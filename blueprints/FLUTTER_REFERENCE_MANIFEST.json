@@ -64,8 +64,8 @@
     },
     {
       "path": "SESSION_HANDOFF.md",
-      "bytes": 27269,
-      "sha256": "a1d7e8baeacd6c033e0e6f26c1c563d7f2a104cbe5d91a37d584a89f06251e21"
+      "bytes": 28351,
+      "sha256": "b30e89f927129108fe13fafcb5f9af43dcf4c9b55db42b006e7e35db623aca7b"
     },
     {
       "path": "VISION_ENGINE_OVERLAY_README.md",
@@ -134,17 +134,17 @@
     },
     {
       "path": "app/android/app/src/main/res/drawable-night/launch_background.xml",
-      "bytes": 565,
+      "bytes": 577,
       "sha256": "f83938b0ca53075e4f5d807512f8f04b9f249a734003834401902d563b204da8"
     },
     {
       "path": "app/android/app/src/main/res/drawable-v21/launch_background.xml",
-      "bytes": 640,
+      "bytes": 658,
       "sha256": "c244b2e8fc773f70b46ee95c2ae6eb9d4cd34c8551c56a1e5259cbd435f38899"
     },
     {
       "path": "app/android/app/src/main/res/drawable/launch_background.xml",
-      "bytes": 748,
+      "bytes": 767,
       "sha256": "f138cf9c449113eb5941802e564b64334e78a1463d319a521bfb61710e3cfd50"
     },
     {
@@ -464,8 +464,8 @@
     },
     {
       "path": "blueprints/CURRENT_STATE.md",
-      "bytes": 26818,
-      "sha256": "27cc4e22260e8203f043542dbfebb5a9c792cc7f0f61d84716d0dd2e7cac20df"
+      "bytes": 28438,
+      "sha256": "2aab42dd903217f87a056212f670b144e8ad2f6fed82dcc3e222ccc59bd9ce0f"
     },
     {
       "path": "blueprints/FLUTTER_REFERENCE_BASELINE.md",
@@ -1434,12 +1434,12 @@
     },
     {
       "path": "native/vision-app/src/main/res/drawable-night/splash_background.xml",
-      "bytes": 402,
+      "bytes": 410,
       "sha256": "09d1b8187499c30737c1dc4aafb9a3086c2e8fbb67ebad918d9da3509ec1a90c"
     },
     {
       "path": "native/vision-app/src/main/res/drawable/splash_background.xml",
-      "bytes": 483,
+      "bytes": 492,
       "sha256": "ff1f27a0992607d3cfd57ec6c3417350a0fc600ef2b7fba1356e6560c9c04cc7"
     },
     {
@@ -2065,6 +2065,6 @@
   ],
   "counts": {
     "files": 412,
-    "bytes": 21657955
+    "bytes": 21660723
   }
 }
