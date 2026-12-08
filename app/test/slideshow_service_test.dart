@@ -12,6 +12,8 @@ import 'package:vision_engine/features/slideshow/slideshow_service.dart';
 Uint8List synthJpg(int w, int h) => encodeJpg(Image(width: w, height: h), quality: 85);
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test('buildSlideshow writes a gif with frames', () async {
     final Directory dir = await Directory.systemTemp.createTemp('ve-slideshow-');
     try {
