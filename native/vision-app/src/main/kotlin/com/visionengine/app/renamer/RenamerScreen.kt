@@ -169,7 +169,6 @@ fun RenamerScreen(
             ) {
                 Text(text = "Preview")
             }
-            }
             Button(
                 onClick = {
                     scope.launch { renamerViewModel.rediscover(resolver) }
@@ -263,7 +262,6 @@ fun RenamerScreen(
                 enabled = undoRemaining.isNotEmpty() && !executing,
             ) {
                 Text(text = "Undo")
-            }
             }
             if (resumableManifests.isNotEmpty()) {
                 Text(
