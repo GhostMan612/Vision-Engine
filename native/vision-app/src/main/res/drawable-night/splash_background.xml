@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vision Engine launch background (night): dark teal #004D40, the night
+     variant of the brand teal #009688 (Flutter shell seed color).
+     Shown while the process starts; never a plain white/black screen. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="#FF004D40" />
+</layer-list>

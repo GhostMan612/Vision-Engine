@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Modify this file to customize your launch splash screen -->
+<!-- Vision Engine launch splash (light): brand teal #009688, the Flutter
+     shell's existing seed color (app/lib/main.dart ColorScheme.fromSeed).
+     No logo drawable exists yet (LOGO-DESIGN task); the background is the
+     brand color until a logo is designed — never a plain white screen. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@android:color/white" />
+    <item android:drawable="#FF009688" />
 
     <!-- You can insert your own image assets here -->
     <!-- <item>
