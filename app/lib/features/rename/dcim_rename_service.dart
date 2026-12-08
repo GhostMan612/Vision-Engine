@@ -100,7 +100,8 @@ class DcimRenameService {
     final String manifestPath =
         '${directory.path}${Platform.pathSeparator}'
         'renames_${DateTime.now().millisecondsSinceEpoch}.csv';
-    File(manifestPath).writeAsStringSync(
+    writeTextAtomically(
+      File(manifestPath),
       manifestToCsv(
         plan.planned,
         statuses: result.statuses,
