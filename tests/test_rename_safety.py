@@ -134,9 +134,9 @@ def test_cli_refuses_source_as_manifest(tmp_path: Path) -> None:
 
 def test_cli_partial_execution_exits_nonzero(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     seed(tmp_path, {"IMG_a.jpg": b"source"})
-    def planned_collision(report, logger):
+    def planned_collision(report, logger, on_op=None):
         (tmp_path / "a.jpg").write_bytes(b"outside")
-        return original_execute(report, logger)
+        return original_execute(report, logger, on_op=on_op)
     original_execute = renamer.execute_plan
     monkeypatch.setattr(renamer, "execute_plan", planned_collision)
     result = renamer.main([str(tmp_path), "--execute"])
@@ -365,3 +365,75 @@ def test_undo_with_manifest_flag_warns_it_is_ignored(tmp_path: Path, capsys: pyt
     assert result == 0
     assert (tmp_path / "IMG_a.jpg").read_bytes() == b"a"
     assert "--manifest is ignored in --undo mode" in capsys.readouterr().out
+
+
+def test_undo_fallback_name_cannot_escape_target_directory(tmp_path: Path) -> None:
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    seed(outside, {"victim.txt": b"outside"})
+    target = tmp_path / "target"
+    target.mkdir()
+    manifest = tmp_path / "escape_name.csv"
+    with manifest.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=renamer.MANIFEST_FIELDNAMES)
+        writer.writeheader()
+        writer.writerow({
+            "original_name": "IMG_victim.txt",
+            "new_name": "../outside/victim.txt",
+            "original_path": str(target / "IMG_victim.txt"),
+            "new_path": str(target / "missing.txt"),
+            "status": "renamed",
+        })
+    restored, errors = renamer.undo_from_manifest(
+        manifest, LOGGER, dry_run=False, directory=target,
+    )
+    assert restored == 0
+    assert any("outside undo directory" in e for e in errors)
+    assert (outside / "victim.txt").read_bytes() == b"outside"
+    assert not (target / "IMG_victim.txt").exists()
+
+
+def test_undo_refuses_short_manifest_row_without_crashing(tmp_path: Path) -> None:
+    target = tmp_path / "target"
+    target.mkdir()
+    manifest = tmp_path / "short.csv"
+    manifest.write_text(
+        "original_name,new_name,original_path,new_path,status\n"
+        f"IMG_a.jpg,a.jpg,{target / 'IMG_a.jpg'}\n",
+        encoding="utf-8",
+    )
+    restored, errors = renamer.undo_from_manifest(
+        manifest, LOGGER, dry_run=False, directory=target,
+    )
+    assert restored == 0
+    assert any("malformed manifest" in e for e in errors)
+
+
+def test_execute_persists_manifest_before_and_during_renames(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    seed(tmp_path, {"IMG_a.jpg": b"a", "IMG_b.jpg": b"b"})
+    manifest = tmp_path / "crash.csv"
+
+    def crashing(report, logger, on_op=None):
+        first = report.planned[0]
+        os.rename(first.src, first.dst)
+        report.renamed_ops.append(first)
+        if on_op is not None:
+            on_op(first, "renamed")
+        raise RuntimeError("simulated crash")
+
+    monkeypatch.setattr(renamer, "execute_plan", crashing)
+    with pytest.raises(RuntimeError):
+        renamer.main([str(tmp_path), "--execute", "--manifest", str(manifest)])
+
+    rows = read_rows(manifest)
+    assert [row["status"] for row in rows] == ["renamed", "planned"]
+
+    restored, errors = renamer.undo_from_manifest(
+        manifest, LOGGER, dry_run=False, directory=tmp_path,
+    )
+    assert restored == 1
+    assert any("not a completed rename" in e for e in errors)
+    assert (tmp_path / "IMG_a.jpg").exists()
+    assert not (tmp_path / "a.jpg").exists()

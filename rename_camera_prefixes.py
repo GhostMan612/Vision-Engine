@@ -67,7 +67,7 @@ import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import List, Optional, Tuple
+from typing import Callable, List, Optional, Tuple
 
 DEFAULT_PREFIXES: Tuple[str, ...] = ("IMG_", "VID_")
 MANIFEST_FIELDNAMES = ["original_name", "new_name", "original_path", "new_path", "status"]
@@ -270,13 +270,24 @@ def _execution_order(ops: List[RenameOp]) -> Tuple[List[RenameOp], List[RenameOp
     return ordered, pending
 
 
-def execute_plan(report: RenameReport, logger: logging.Logger) -> RenameReport:
-    """Phase 2: execute a previously validated plan. Uses os.rename (metadata-preserving)."""
+def execute_plan(
+    report: RenameReport,
+    logger: logging.Logger,
+    on_op: Optional[Callable[[RenameOp, str], None]] = None,
+) -> RenameReport:
+    """Phase 2: execute a previously validated plan. Uses os.rename (metadata-preserving).
+
+    on_op, when given, receives (op, outcome) after every decided op
+    ("renamed" / "skipped" / "failed") so a caller can persist per-item
+    completion state: a crash mid-batch then never loses undo truth.
+    """
     ordered, cyclic = _execution_order(report.planned)
     for op in cyclic:
         msg = f"ERROR: rename cycle, skipped: {op.old_name} -> {op.new_name}"
         logger.error(msg)
         report.errors.append(msg)
+        if on_op is not None:
+            on_op(op, "skipped")
     for op in ordered:
         try:
             # Final guard at execution time (TOCTOU protection): re-check target.
@@ -286,44 +297,98 @@ def execute_plan(report: RenameReport, logger: logging.Logger) -> RenameReport:
                 msg = f"SKIP (appeared during run): {op.old_name} -> {op.new_name} (target exists)"
                 logger.warning(msg)
                 report.skipped_collision.append(msg)
+                if on_op is not None:
+                    on_op(op, "skipped")
                 continue
             os.rename(op.src, op.dst)  # same-filesystem: preserves content + timestamps
             logger.info(f"RENAMED: {op.old_name} -> {op.new_name}")
             report.renamed += 1
             report.renamed_ops.append(op)
+            if on_op is not None:
+                on_op(op, "renamed")
         except OSError as exc:
             msg = f"ERROR: {op.old_name} -> {op.new_name}: {exc}"
             logger.error(msg)
             report.errors.append(msg)
+            if on_op is not None:
+                on_op(op, "failed")
     return report
 
 
-def write_manifest(report: RenameReport, manifest_path: Path, executed: bool = False) -> None:
+def _manifest_rows(
+    report: RenameReport,
+    executed: bool,
+    statuses: Optional[dict] = None,
+) -> List[dict]:
+    renamed_keys = {(op.src, op.dst) for op in report.renamed_ops}
+    rows: List[dict] = []
+    for op in report.planned:
+        key = (op.src, op.dst)
+        if statuses is not None and key in statuses:
+            status = statuses[key]
+        elif not executed:
+            status = "planned"
+        elif key in renamed_keys:
+            status = "renamed"
+        else:
+            status = "skipped"
+        rows.append({
+            "original_name": op.old_name,
+            "new_name": op.new_name,
+            "original_path": str(op.src),
+            "new_path": str(op.dst),
+            "status": status,
+        })
+    return rows
+
+
+def _dump_manifest(f, report: RenameReport, executed: bool, statuses: Optional[dict]) -> None:
+    writer = csv.DictWriter(f, fieldnames=MANIFEST_FIELDNAMES)
+    writer.writeheader()
+    for row in _manifest_rows(report, executed, statuses):
+        writer.writerow(row)
+
+
+def write_manifest(
+    report: RenameReport,
+    manifest_path: Path,
+    executed: bool = False,
+    statuses: Optional[dict] = None,
+) -> None:
     """Write CSV audit log of planned/executed renames (for review or --undo).
 
     Status is honest about what actually happened: "planned" on a dry run,
     "renamed" only for ops that really executed, "skipped" for planned ops
     that did not run. A dry-run manifest previously claimed "renamed" for
     every row, which made --undo try to restore renames that never happened.
+    Exclusive create: never overwrites an existing manifest.
     """
-    renamed_keys = {(op.src, op.dst) for op in report.renamed_ops}
     with manifest_path.open("x", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=MANIFEST_FIELDNAMES)
-        writer.writeheader()
-        for op in report.planned:
-            if not executed:
-                status = "planned"
-            elif (op.src, op.dst) in renamed_keys:
-                status = "renamed"
-            else:
-                status = "skipped"
-            writer.writerow({
-                "original_name": op.old_name,
-                "new_name": op.new_name,
-                "original_path": str(op.src),
-                "new_path": str(op.dst),
-                "status": status,
-            })
+        _dump_manifest(f, report, executed, statuses)
+
+
+def replace_manifest(
+    report: RenameReport,
+    manifest_path: Path,
+    executed: bool = False,
+    statuses: Optional[dict] = None,
+) -> None:
+    """Atomically replace an existing manifest (sibling temp + fsync + os.replace).
+
+    Used to persist per-item completion state during execution and to
+    finalize it afterwards. A crash mid-write leaves the previous manifest
+    intact instead of a truncated file, so undo truth is never silently lost.
+    """
+    tmp = manifest_path.with_name(manifest_path.name + ".tmp")
+    try:
+        with tmp.open("w", newline="", encoding="utf-8") as f:
+            _dump_manifest(f, report, executed, statuses)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, manifest_path)
+    finally:
+        if tmp.exists():
+            tmp.unlink()
 
 
 def undo_from_manifest(manifest_path: Path, logger: logging.Logger, dry_run: bool = True, directory: Optional[Path] = None) -> Tuple[int, List[str]]:
@@ -354,6 +419,25 @@ def undo_from_manifest(manifest_path: Path, logger: logging.Logger, dry_run: boo
             + " — refusing to undo from a malformed manifest"
         )
         return restored, errors
+    # A row can be short even when the header is complete (DictReader fills
+    # missing cells with None), and a None cell used to crash Path(None)
+    # with TypeError mid-undo. Validate every cell we will use, up front,
+    # and refuse rather than restore half a batch. status may be empty
+    # (older manifests) but must be a string when present.
+    for line_no, row in enumerate(rows, start=2):
+        bad = [
+            name for name in MANIFEST_FIELDNAMES
+            if not isinstance(row.get(name), str)
+            or (name != "status" and not row.get(name).strip())
+            or "\x00" in (row.get(name) or "")
+        ]
+        if bad:
+            errors.append(
+                f"ERROR: manifest row {line_no} has invalid value(s) for: "
+                + ", ".join(bad)
+                + " — refusing to undo from a malformed manifest"
+            )
+            return restored, errors
     # Canonical path jail for undo: when a target directory is given,
     # no row may restore a file outside it. A manifest is untrusted
     # input — it may name absolute paths anywhere on disk.
@@ -390,6 +474,13 @@ def undo_from_manifest(manifest_path: Path, logger: logging.Logger, dry_run: boo
                     continue
                 # Manifest stores absolute paths; fall back to names if paths moved.
                 src = new_path if new_path.exists() else Path(orig_path.parent) / row["new_name"]
+                # The fallback is built from untrusted CSV text, so it must
+                # pass the same jail as the manifest paths themselves: a
+                # new_name like "../outside/victim" must never move a file
+                # from outside the undo directory into it.
+                if root is not None and not src.resolve().is_relative_to(root):
+                    errors.append(f"SKIP (outside undo directory): {row['new_name']}")
+                    continue
                 if not src.exists():
                     errors.append(f"SKIP (not found): {row['new_name']}")
                     continue
@@ -557,11 +648,35 @@ def main(argv: Optional[List[str]] = None) -> int:
         logger.info("Nothing to rename — all files already clean.")
         return 0
 
-    logger.info(f"Executing {len(report.planned)} renames (metadata-preserving os.rename)...")
-    report = execute_plan(report, logger)
+    # Persist the plan BEFORE executing, then checkpoint after every
+    # decided op: a kill/crash mid-batch leaves a manifest that still
+    # tells the truth (completed ops "renamed", undecided "planned"),
+    # so undo can recover exactly what actually happened.
+    manifest_statuses: dict = {}
+
+    def _record(op: RenameOp, outcome: str) -> None:
+        manifest_statuses[(op.src, op.dst)] = (
+            "skipped" if outcome == "failed" else outcome
+        )
+        if manifest_path is not None:
+            try:
+                replace_manifest(report, manifest_path, statuses=manifest_statuses)
+            except OSError as exc:
+                logger.error(f"ERROR: manifest checkpoint failed: {exc}")
+
     if manifest_path is not None:
         try:
-            write_manifest(report, manifest_path, executed=True)
+            write_manifest(report, manifest_path, executed=False)
+        except OSError as exc:
+            logger.error(f"ERROR: cannot create a new manifest without overwrite: {exc}")
+            return 2
+        logger.info(f"Manifest (planned) written: {args.manifest}")
+
+    logger.info(f"Executing {len(report.planned)} renames (metadata-preserving os.rename)...")
+    report = execute_plan(report, logger, on_op=_record)
+    if manifest_path is not None:
+        try:
+            replace_manifest(report, manifest_path, executed=True)
         except OSError as exc:
             logger.error(f"ERROR: manifest refresh failed (review recovery manually): {exc}")
             report.errors.append(f"manifest refresh failed: {exc}")
