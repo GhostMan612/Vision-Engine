@@ -64,8 +64,8 @@
     },
     {
       "path": "SESSION_HANDOFF.md",
-      "bytes": 29568,
-      "sha256": "95349448e0a3fc9d60d8ec1d77428f1cab43a84f53ae18dd7f72930551543c0d"
+      "bytes": 30046,
+      "sha256": "9cc3487f7f3df28322640333251b2ec1033aa51a3e89d8061680ad56347ca449"
     },
     {
       "path": "VISION_ENGINE_OVERLAY_README.md",
@@ -464,8 +464,8 @@
     },
     {
       "path": "blueprints/CURRENT_STATE.md",
-      "bytes": 29871,
-      "sha256": "e752d9be4f9543cb26ea5448f186a7282103eee3029e7dc8d85fe6227fbf44ad"
+      "bytes": 30771,
+      "sha256": "d629c3ddc073ffa19b369083981018c623b630669fbac6826a087f93dc6d559b"
     },
     {
       "path": "blueprints/FLUTTER_REFERENCE_BASELINE.md",
@@ -2165,6 +2165,6 @@
   ],
   "counts": {
     "files": 432,
-    "bytes": 34882318
+    "bytes": 34883696
   }
 }
