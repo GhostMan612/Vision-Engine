@@ -43,12 +43,20 @@ class RenamerScreenTest {
                 composeRule.onNodeWithText(text).performScrollTo()
                 return
             } catch (e: AssertionError) {
-                composeRule.onNode(hasScrollAction())
-                    .performTouchInput { swipeUp() }
-                composeRule.waitForIdle()
+                swipeUp()
+            } catch (e: IllegalArgumentException) {
+                // The node was composed when found but deactivated by a
+                // lazy-list recomposition before the action ran.
+                swipeUp()
             }
         }
         composeRule.onNodeWithText(text).assertExists()
+    }
+
+    private fun swipeUp() {
+        composeRule.onNode(hasScrollAction())
+            .performTouchInput { swipeUp() }
+        composeRule.waitForIdle()
     }
 
     private fun docUri(name: String): String {

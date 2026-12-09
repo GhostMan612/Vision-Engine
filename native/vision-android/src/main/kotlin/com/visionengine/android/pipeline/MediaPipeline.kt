@@ -230,13 +230,13 @@ class MediaPipeline(
         cachedThumbFetch(key)?.let { return it }
         val orientation = record.photo?.orientation?.value?.toInt()
         val bytes = try {
-            file.readBytes()
+            file.inputStream().use { readBounded(it) }
         } catch (e: Exception) {
-            return ThumbFetch(
-                ThumbInfo(ThumbStatus.unavailable, reason = "unreadable"),
-                null,
-            )
-        }
+            null
+        } ?: return ThumbFetch(
+            ThumbInfo(ThumbStatus.unavailable, reason = "too large or unreadable"),
+            null,
+        )
         return decodePhotoThumb(bytes, orientation, key)
     }
 
@@ -264,21 +264,7 @@ class MediaPipeline(
         }
         try {
             val input = ParcelFileDescriptor.AutoCloseInputStream(descriptor)
-            val out = java.io.ByteArrayOutputStream()
-            val buffer = ByteArray(8192)
-            var total = 0L
-            while (true) {
-                val read = input.read(buffer)
-                if (read < 0) {
-                    break
-                }
-                total += read
-                if (total > maxSourceBytes) {
-                    return null
-                }
-                out.write(buffer, 0, read)
-            }
-            return out.toByteArray()
+            return readBounded(input)
         } catch (e: Exception) {
             return null
         } finally {
@@ -287,6 +273,24 @@ class MediaPipeline(
             } catch (e: Exception) {
             }
         }
+    }
+
+    private fun readBounded(input: java.io.InputStream): ByteArray? {
+        val out = java.io.ByteArrayOutputStream()
+        val buffer = ByteArray(8192)
+        var total = 0L
+        while (true) {
+            val read = input.read(buffer)
+            if (read < 0) {
+                break
+            }
+            total += read
+            if (total > maxSourceBytes) {
+                return null
+            }
+            out.write(buffer, 0, read)
+        }
+        return out.toByteArray()
     }
 
     private fun decodePhotoThumb(

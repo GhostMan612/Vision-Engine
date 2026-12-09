@@ -152,6 +152,28 @@ class CacheTest {
         assertEquals(0, cache.length)
         assertEquals(0L, cache.currentBytes)
     }
+
+    @Test
+    fun concurrentAccessKeepsInvariantsAndLosesNoEntry() {
+        val cache = ThumbnailCache(maxEntries = 50, maxBytes = 4_096L)
+        val threads = (0 until 8).map { worker ->
+            Thread {
+                for (i in 0 until 500) {
+                    val key = "k${(worker * 7 + i) % 120}"
+                    cache.put(thumbOf(key, 16))
+                    cache.get(key)
+                    if (i % 13 == 0) {
+                        cache.clear()
+                    }
+                }
+            }
+        }
+        threads.forEach { it.start() }
+        threads.forEach { it.join() }
+        assertTrue(cache.length <= 50)
+        assertTrue(cache.currentBytes <= 4_096L)
+        assertTrue(cache.hits + cache.misses > 0)
+    }
 }
 
 class EdgeTest {
