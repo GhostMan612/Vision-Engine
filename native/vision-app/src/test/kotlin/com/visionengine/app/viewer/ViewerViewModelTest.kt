@@ -32,6 +32,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.yield
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals
@@ -52,9 +53,11 @@ class ViewerViewModelTest {
 
     private class FakeViewerPipeline(
         val records: List<MediaRecord>,
-        val thumbBytes: ByteArray?,
+        var thumbBytes: ByteArray?,
         val thumbDelayMs: Long = 0L,
     ) : ViewerPipeline {
+        var throwOnThumb: Boolean = false
+
         override fun loadPage(
             sources: List<MediaSource>,
             offset: Int,
@@ -67,6 +70,9 @@ class ViewerViewModelTest {
         }
 
         override fun thumbnailFor(record: MediaRecord): ThumbFetch {
+            if (throwOnThumb) {
+                throw IllegalStateException("thumb boom")
+            }
             if (thumbDelayMs > 0L) {
                 Thread.sleep(thumbDelayMs)
             }
@@ -527,6 +533,44 @@ class ViewerViewModelTest {
     }
 
     @Test
+    fun failedRestoreRecordsTerminalStatusInsteadOfStrandingReady() = runBlocking {
+        val records = listOf(fakeRecord("IMG_a.jpg", MediaKind.photo))
+        val rows = listOf(
+            safDocRow("primary:Pictures/IMG_a.jpg", "IMG_a.jpg", "image/jpeg"),
+        )
+        val pipeline = FakeViewerPipeline(records, thumbBytes)
+        val model = viewModel(pipeline, rows = rows)
+        model.openFolder(healthyFolder(), context.contentResolver)
+        val loaded = model.records.value.first()
+        pipeline.thumbBytes = null
+        model.restoreThumb(loaded)
+        val after = model.records.value.first {
+            it.record.source.id == loaded.record.source.id
+        }
+        assertNull(after.thumbBitmap)
+        assertEquals(ThumbStatus.failed, after.thumbStatus)
+    }
+
+    @Test
+    fun restoreExceptionIsCaughtAndRecorded() = runBlocking {
+        val records = listOf(fakeRecord("IMG_a.jpg", MediaKind.photo))
+        val rows = listOf(
+            safDocRow("primary:Pictures/IMG_a.jpg", "IMG_a.jpg", "image/jpeg"),
+        )
+        val pipeline = FakeViewerPipeline(records, thumbBytes)
+        val model = viewModel(pipeline, rows = rows)
+        model.openFolder(healthyFolder(), context.contentResolver)
+        val loaded = model.records.value.first()
+        pipeline.throwOnThumb = true
+        model.restoreThumb(loaded)
+        val after = model.records.value.first {
+            it.record.source.id == loaded.record.source.id
+        }
+        assertEquals(ThumbStatus.failed, after.thumbStatus)
+        assertTrue((after.thumbReason ?: "").contains("restore failed"))
+    }
+
+    @Test
     fun viewerHiddenCancelsInFlightLoad() = runBlocking {
         val model = viewModel(mixedPipeline(thumbDelayMs = 300L))
         val job = launch {
@@ -596,7 +640,11 @@ class ViewerViewModelTest {
         val job = launch {
             model.openFolder(healthyFolder(), context.contentResolver)
         }
-        delay(50)
+        withTimeout(5_000) {
+            while (model.records.value.size < 3) {
+                yield()
+            }
+        }
         model.onFoldersChanged(listOf(lostFolder()))
         job.join()
         assertTrue(currentCoroutineContext()[Job]?.isActive == true)

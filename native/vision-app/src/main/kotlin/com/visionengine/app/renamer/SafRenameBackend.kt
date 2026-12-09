@@ -53,6 +53,42 @@ class SafRenameBackend(
         }
     }
 
+    override fun existingNames(
+        treeUri: String,
+        treeDocumentId: String,
+    ): Set<String> {
+        val childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(
+            Uri.parse(treeUri),
+            treeDocumentId,
+        )
+        val cursor = resolver.query(
+            childrenUri,
+            arrayOf(DocumentsContract.Document.COLUMN_DISPLAY_NAME),
+            null,
+            null,
+            null,
+        ) ?: throw IllegalStateException(
+            "could not enumerate folder",
+        )
+        cursor.use {
+            val index = it.getColumnIndex(
+                DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+            )
+            if (index < 0) {
+                throw IllegalStateException(
+                    "provider returned no display name column",
+                )
+            }
+            val names = mutableSetOf<String>()
+            while (it.moveToNext()) {
+                if (!it.isNull(index)) {
+                    names.add(it.getString(index))
+                }
+            }
+            return names
+        }
+    }
+
     override fun destinationExists(
         treeUri: String,
         treeDocumentId: String,

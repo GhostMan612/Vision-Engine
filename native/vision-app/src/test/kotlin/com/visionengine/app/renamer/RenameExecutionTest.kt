@@ -724,4 +724,17 @@ class RenameExecutionTest {
             backend.renameCalls,
         )
     }
+
+    @Test
+    fun preflightReportsExistingTargetsButNotVacatedChainNames() {
+        val plan = planFor("IMG_a.jpg", "IMG_VID_b.jpg", "VID_b.jpg")
+        val ops = plan.planned
+        // VID_b.jpg exists, but the chain vacates it (VID_b.jpg -> b.jpg)
+        // before IMG_VID_b.jpg -> VID_b.jpg runs.
+        val chained = preflightConflicts(ops, setOf("VID_b.jpg"))
+        assertTrue(chained.isEmpty())
+        val blocked = preflightConflicts(ops, setOf("VID_b.jpg", "a.jpg"))
+        assertEquals(1, blocked.size)
+        assertTrue(blocked.single().contains("IMG_a.jpg -> a.jpg"))
+    }
 }
