@@ -2,6 +2,19 @@
 
 > Updated every session per RULES.md §4.2. Evidence > status.
 
+## Implementation record (2026-12-08, main `dfedc14`, last verified 2026-12-08)
+
+- **P0 remediation campaign (3 PRs, merged 2026-12-08):** #52 Python undo
+  fallback path-jail + malformed-row refusal + pre-execute checkpointed
+  manifest; #53 native abort-safe undo truth (per-op manifest checkpoints,
+  NonCancellable finalize, snapshot invalidation) + Mutex run lock +
+  CancellationException rethrow; #54 `parseIso6709` in metadata_core +
+  `writeTextAtomically` in rename_core wired into DCIM/Rename manifest writes.
+- **Final-main gates:** Python 47 passed / 3 skipped; parity GREEN;
+  reference INTACT 431 files (`--check` exit 0); rename_core 42/42;
+  metadata_core 25/25; media_library 17/17; `flutter analyze` clean,
+  `flutter test` 86/86; native Gradle BUILD SUCCESSFUL.
+
 ## Implementation record (2026-12-08, main `aa92532`, last verified 2026-12-08)
 
 - **All code draft PRs gated on this laptop + merged 2026-12-08:** #14 Dart

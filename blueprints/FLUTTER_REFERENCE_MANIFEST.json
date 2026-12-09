@@ -64,8 +64,8 @@
     },
     {
       "path": "SESSION_HANDOFF.md",
-      "bytes": 28972,
-      "sha256": "fa627ce6cd0fc02c015062dbefb9285cb69b54db55f3ef45078696f6b5714469"
+      "bytes": 29568,
+      "sha256": "95349448e0a3fc9d60d8ec1d77428f1cab43a84f53ae18dd7f72930551543c0d"
     },
     {
       "path": "VISION_ENGINE_OVERLAY_README.md",
@@ -269,7 +269,7 @@
     },
     {
       "path": "app/lib/adapters/metadata_adapter.dart",
-      "bytes": 10784,
+      "bytes": 11146,
       "sha256": "f4aae130eddf404e767bc9558cc2afb1d47572b8c394c3df237d6039816e47b8"
     },
     {
@@ -464,8 +464,8 @@
     },
     {
       "path": "blueprints/CURRENT_STATE.md",
-      "bytes": 29075,
-      "sha256": "e956f110c1bb74fafdd21d1f80960a2e833eeec9c07f377b70af32c1c3b93dac"
+      "bytes": 29871,
+      "sha256": "e752d9be4f9543cb26ea5448f186a7282103eee3029e7dc8d85fe6227fbf44ad"
     },
     {
       "path": "blueprints/FLUTTER_REFERENCE_BASELINE.md",
@@ -1884,7 +1884,7 @@
     },
     {
       "path": "packages/metadata_core/lib/metadata_core.dart",
-      "bytes": 434,
+      "bytes": 445,
       "sha256": "345bc0788f5100a353f4158af226da50b301011dd77306249f517bcf5b132319"
     },
     {
@@ -1896,6 +1896,11 @@
       "path": "packages/metadata_core/lib/src/fixtures.dart",
       "bytes": 4151,
       "sha256": "e2da30da0092c6bbf545ded8328dafc7d54eca508d16bd53342586412586777a"
+    },
+    {
+      "path": "packages/metadata_core/lib/src/iso6709.dart",
+      "bytes": 1853,
+      "sha256": "7c171ea85b20e59d769ebfb2be51baab360d01eb67f44349c3f4a0b61170ecb7"
     },
     {
       "path": "packages/metadata_core/lib/src/photo_meta.dart",
@@ -1943,6 +1948,11 @@
       "sha256": "e6334bc0edc3a69a3a553d396c2905be5f4408ffe402a986b79ad7b9a51425f0"
     },
     {
+      "path": "packages/metadata_core/test/iso6709_test.dart",
+      "bytes": 2111,
+      "sha256": "f7ac77f1c695de2480866a7b7d2fcd6fdc1b4985453ba981744d9a719c5bd3b8"
+    },
+    {
       "path": "packages/metadata_core/test/photo_meta_test.dart",
       "bytes": 2397,
       "sha256": "e7a70be3f1e53205ad4c70569309bc187c58301aff79ecc4987d24314a4f6bfa"
@@ -1966,6 +1976,11 @@
       "path": "packages/rename_core/lib/rename_core.dart",
       "bytes": 445,
       "sha256": "c139649b69059d7a63772ead172850bbaa27165d42eb1332f2dc1f8314edae41"
+    },
+    {
+      "path": "packages/rename_core/lib/src/atomic_io.dart",
+      "bytes": 1036,
+      "sha256": "72c8d729fafc9a81b007e7e5e21cb6b3d55329509b1496b0d91070530ce7f210"
     },
     {
       "path": "packages/rename_core/lib/src/execution_order.dart",
@@ -2001,6 +2016,11 @@
       "path": "packages/rename_core/pubspec.yaml",
       "bytes": 235,
       "sha256": "3ba9f7f711fb41c803666d48cd4f019872584f9ca75aacc2b363132c0441422c"
+    },
+    {
+      "path": "packages/rename_core/test/atomic_io_test.dart",
+      "bytes": 2036,
+      "sha256": "64188393080fe21aba8e23e7cd610fe4bc82f2b890cbe57a613ca2010b2f912d"
     },
     {
       "path": "packages/rename_core/test/execution_order_test.dart",
@@ -2139,7 +2159,7 @@
     }
   ],
   "counts": {
-    "files": 427,
-    "bytes": 34859707
+    "files": 431,
+    "bytes": 34868508
   }
 }

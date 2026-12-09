@@ -40,6 +40,15 @@ Conflict law: RULES.md > other docs; executable files (`*.py`, `pubspec.yaml`, `
   bypass, Python manifest-after-execute, native mid-batch undo truth,
   Dart ISO 6709, Dart atomic manifest), the `INTERNET` permission gap for
   cloud erase, then the P1–P3 list in the report.
+- **P0 remediation campaign 2026-12-08** (3 gated PRs, all merged):
+  #52 Python undo fallback jail + malformed-row refusal + pre-execute
+  checkpointed manifest (`bc7e911`); #53 native abort-safe undo truth +
+  Mutex run lock + cancellation rethrow (`1f6685d`); #54 ISO 6709 parser in
+  metadata_core (slash/altitude/range) + atomic manifest writer in
+  rename_core (`dfedc14`). Final-main gates: Python 47 passed/3 skipped,
+  parity GREEN, reference INTACT 431, rename_core 42/42, metadata_core
+  25/25, media_library 17/17, Flutter analyze clean + 86/86, native
+  `BUILD SUCCESSFUL`.
 - **Still open (decisions):** `INTERNET`/CV-D12 cloud erase, MP9 retirement,
   frozen-reference re-freeze vs retire (`flutter-final-v2` is local-only),
   OSS-D2 LICENSE, MM-D6 FFmpegKit, K2-3, D1/C9, D7; real-shot smoke
