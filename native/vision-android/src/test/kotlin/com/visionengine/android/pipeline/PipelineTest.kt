@@ -165,6 +165,22 @@ class PipelineTest {
         assertEquals(before, snapshot())
     }
 
+    @Test
+    fun oversizedSourceIsRejectedWithUnavailableThumb() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val bounded = MediaPipeline(
+            context.contentResolver,
+            maxSourceBytes = 16L,
+        )
+        val sources = listOf(
+            source("IMG_b.jpg", MediaKind.photo, "image/jpeg"),
+        )
+        val records = bounded.loadPage(sources, 0, 10)
+        val thumb = bounded.thumbnailFor(records.single())
+        assertEquals(ThumbStatus.unavailable, thumb.info.status)
+        assertNull(thumb.bytes)
+    }
+
     private fun source(name: String, kind: MediaKind, mime: String?): MediaSource {
         val file = File(dir, name)
         return MediaSource(
