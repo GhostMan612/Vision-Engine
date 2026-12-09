@@ -345,14 +345,24 @@ class ViewerViewModel(
             } else {
                 null
             }
-            if (bitmap != null) {
-                updateRecord(
-                    id,
-                    fetched.info.status,
-                    bitmap,
-                    fetched.info.reason,
-                )
+            // Never strand a record at ready + null bitmap (the grid
+            // would retry it forever): a failed restore records an
+            // honest terminal status instead.
+            val status = when {
+                bitmap != null -> fetched.info.status
+                fetched.info.status == ThumbStatus.ready -> ThumbStatus.failed
+                else -> fetched.info.status
             }
+            updateRecord(id, status, bitmap, fetched.info.reason)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            updateRecord(
+                id,
+                ThumbStatus.failed,
+                null,
+                "restore failed: ${e.message ?: e.javaClass.simpleName}",
+            )
         } finally {
             restoringThumbs.remove(id)
         }

@@ -409,6 +409,56 @@ class RenamerViewModelTest {
     }
 
     @Test
+    fun preflightAbortsBeforeAnyRenameWhenTargetAppears() = runBlocking {
+        val backend = backendFor("IMG_a.jpg")
+        val model = viewModel(
+            backend,
+            rows = listOf(
+                safDocRow(
+                    "primary:Pictures/IMG_a.jpg",
+                    "IMG_a.jpg",
+                    "image/jpeg",
+                ),
+            ),
+        )
+        model.selectGrant(
+            FolderState(grantEntry(), GrantState.HEALTHY, null, emptyList()),
+            context.contentResolver,
+        )
+        model.preview()
+        backend.liveUris.add(docUri("a.jpg"))
+        backend.names[docUri("a.jpg")] = "a.jpg"
+        model.execute(context.contentResolver)
+        assertTrue(backend.renameCalls.isEmpty())
+        assertTrue((model.error.value ?: "").contains("Preflight"))
+    }
+
+    @Test
+    fun grantLossDuringExecuteIsReportedInsteadOfThrown() = runBlocking {
+        val backend = backendFor("IMG_a.jpg")
+        backend.securityOn = setOf("a.jpg")
+        val model = viewModel(
+            backend,
+            rows = listOf(
+                safDocRow(
+                    "primary:Pictures/IMG_a.jpg",
+                    "IMG_a.jpg",
+                    "image/jpeg",
+                ),
+            ),
+        )
+        model.selectGrant(
+            FolderState(grantEntry(), GrantState.HEALTHY, null, emptyList()),
+            context.contentResolver,
+        )
+        model.preview()
+        model.execute(context.contentResolver)
+        assertTrue(model.grantLost.value)
+        assertTrue((model.error.value ?: "").contains("lost access"))
+        assertFalse(model.previewFresh.value)
+    }
+
+    @Test
     fun resumableManifestOfferedOnSelectAndResumed() = runBlocking {
         val backend = backendFor("a.jpg")
         val seeded = File(context.filesDir, "renames_earlier.csv")

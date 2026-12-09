@@ -15,6 +15,7 @@ class FakeRenameBackend(
     var appearAfterCalls: Int = -1,
     var appearing: Set<String> = emptySet(),
     var throwOnCheck: Set<String> = emptySet(),
+    var securityOn: Set<String> = emptySet(),
 ) : RenameBackend {
     val renameCalls: MutableList<Pair<String, String>> = mutableListOf()
     var destinationChecks: Int = 0
@@ -56,6 +57,9 @@ class FakeRenameBackend(
         if (name in throwOnCheck) {
             throw RuntimeException("check boom")
         }
+        if (name in securityOn) {
+            throw SecurityException("grant lost")
+        }
         if (appearAfterCalls >= 0 &&
             destinationChecks > appearAfterCalls &&
             name in appearing
@@ -63,5 +67,12 @@ class FakeRenameBackend(
             return true
         }
         return names.any { (uri, n) -> uri in liveUris && n == name }
+    }
+
+    override fun existingNames(
+        treeUri: String,
+        treeDocumentId: String,
+    ): Set<String> {
+        return names.filterKeys { it in liveUris }.values.toSet()
     }
 }
