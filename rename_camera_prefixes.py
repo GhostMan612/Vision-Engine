@@ -552,8 +552,21 @@ def setup_logging(verbose: bool, log_file: Optional[str]) -> logging.Logger:
 
 def main(argv: Optional[List[str]] = None) -> int:
     args = parse_args(argv)
-    logger = setup_logging(args.verbose, args.log_file)
     target = Path(args.directory)
+    if args.log_file and target.is_dir():
+        try:
+            Path(args.log_file).resolve().relative_to(target.resolve())
+            inside = True
+        except ValueError:
+            inside = False
+        if inside:
+            print(
+                "ERROR: --log-file must not be inside the scanned directory "
+                "(the log would be planned as media and block renames)",
+                file=sys.stderr,
+            )
+            return 2
+    logger = setup_logging(args.verbose, args.log_file)
 
     if not target.is_dir():
         logger.error(f"ERROR: not a directory: {target}")

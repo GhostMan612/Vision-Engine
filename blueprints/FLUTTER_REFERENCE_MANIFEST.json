@@ -1449,7 +1449,7 @@
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/meta/ExifReader.kt",
-      "bytes": 5422,
+      "bytes": 5571,
       "sha256": "76cf3b103316acc7e258654e60d40c2da25f388752b27828e9ee58f0e194dd9c"
     },
     {
@@ -2229,8 +2229,8 @@
     },
     {
       "path": "rename_camera_prefixes.py",
-      "bytes": 31290,
-      "sha256": "f40c109948c647d00caf1e4ba837fc8524f8235988e2414e3508e148a5962543"
+      "bytes": 31767,
+      "sha256": "eb92a356c24042f00428fccf35af7bffe6377bf9748bb915870ae14c202eba04"
     },
     {
       "path": "rename_min.py",
@@ -2264,8 +2264,8 @@
     },
     {
       "path": "tests/test_rename_safety.py",
-      "bytes": 20061,
-      "sha256": "81b6cc259dc747a20f4852bc0184363269a41d67195e7e3457c2f5932339483d"
+      "bytes": 20407,
+      "sha256": "8b909598c747c4a30b3d6a61d27d3a1f44cb85b4ce16b86ac443c50135c76405"
     },
     {
       "path": "tools/golden_cases.json",
@@ -2279,8 +2279,8 @@
     },
     {
       "path": "tools/make_reference_manifest.py",
-      "bytes": 4184,
-      "sha256": "d4cdb4656bba07f7d7c8297fe8e54242f2097fae6cd433a83cde80f06db14db5"
+      "bytes": 4275,
+      "sha256": "5cfd346cedb1373bc522841383a0b36285be430a40fc6e9852751bcce6806c11"
     },
     {
       "path": "tools/parity_probe.py",
@@ -2300,6 +2300,6 @@
   ],
   "counts": {
     "files": 459,
-    "bytes": 35038392
+    "bytes": 35039455
   }
 }

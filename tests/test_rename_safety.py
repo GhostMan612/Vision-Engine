@@ -289,9 +289,11 @@ def test_cli_prefixes_flag(tmp_path: Path) -> None:
 
 
 def test_cli_log_file_flag(tmp_path: Path) -> None:
-    seed(tmp_path, {"IMG_a.jpg": b"a"})
+    target = tmp_path / "dcim"
+    target.mkdir()
+    seed(target, {"IMG_a.jpg": b"a"})
     log = tmp_path / "run.log"
-    assert renamer.main([str(tmp_path), "--execute", "--log-file", str(log)]) == 0
+    assert renamer.main([str(target), "--execute", "--log-file", str(log)]) == 0
     text = log.read_text(encoding="utf-8")
     assert "Scanning:" in text
     assert "RENAMED: IMG_a.jpg -> a.jpg" in text
@@ -365,6 +367,15 @@ def test_undo_with_manifest_flag_warns_it_is_ignored(tmp_path: Path, capsys: pyt
     assert result == 0
     assert (tmp_path / "IMG_a.jpg").read_bytes() == b"a"
     assert "--manifest is ignored in --undo mode" in capsys.readouterr().out
+
+
+def test_log_file_inside_target_directory_is_refused(tmp_path: Path) -> None:
+    seed(tmp_path, {"IMG_a.jpg": b"a"})
+    result = renamer.main(
+        [str(tmp_path), "--log-file", str(tmp_path / "run.log")],
+    )
+    assert result == 2
+    assert not (tmp_path / "run.log").exists()
 
 
 def test_undo_fallback_name_cannot_escape_target_directory(tmp_path: Path) -> None:

@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -105,7 +106,9 @@ def main() -> int:
             return 1
         print(f"manifest up to date: {payload['counts']['files']} files")
         return 0
-    MANIFEST.write_text(dump(payload), encoding="utf-8")
+    tmp = MANIFEST.with_name(MANIFEST.name + ".tmp")
+    tmp.write_text(dump(payload), encoding="utf-8")
+    os.replace(tmp, MANIFEST)
     print(f"manifest refreshed: {payload['counts']['files']} files, {payload['counts']['bytes']} bytes")
     return 0
 
