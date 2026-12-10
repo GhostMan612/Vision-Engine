@@ -109,8 +109,8 @@
     },
     {
       "path": "app/android/app/build.gradle.kts",
-      "bytes": 2543,
-      "sha256": "9e089337965c825b413e8293effdf0a5e20089ad29e77883b2900211b3a985b3"
+      "bytes": 4534,
+      "sha256": "27090c267e416d9b4bfe4b98aaabb3f5927d15788e5a5b3cfa20135c37be6c17"
     },
     {
       "path": "app/android/app/src/debug/AndroidManifest.xml",
@@ -2300,6 +2300,6 @@
   ],
   "counts": {
     "files": 459,
-    "bytes": 35041125
+    "bytes": 35043116
   }
 }

@@ -40,9 +40,19 @@ android {
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
+            // Signing route is still OPEN (Glenn): debug keys until decided.
             signingConfig = signingConfigs.getByName("debug")
+            // Release gate (2026-12-10): R8 + resource shrinking ON.
+            // The mapping file is the upload symbol artifact:
+            // build/app/outputs/mapping/release/mapping.txt - archive it with
+            // every release build (Play Console upload once a signing route
+            // exists).
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
 }
@@ -63,4 +73,38 @@ dependencies {
     // 2025-04-23; needs compileSdk 34+, we pin 37; minSdk floor satisfied
     // by our minSdk 26). No Dart EXIF package by design (single path).
     implementation("androidx.exifinterface:exifinterface:1.4.1")
+}
+
+// 16 KB page-size gate (2026-12-10): Play requires 16 KB-aligned native
+// libraries. zipalign -c -P 16 4 verifies the packaged APK; run this task
+// as part of the release gate (needs ANDROID_HOME/ANDROID_SDK_ROOT).
+tasks.register("check16kb") {
+    dependsOn("assembleDebug")
+    doLast {
+        val apk = layout.buildDirectory
+            .file("outputs/apk/debug/app-debug.apk")
+            .get().asFile
+        if (!apk.isFile) {
+            throw GradleException("APK not found: $apk")
+        }
+        val sdk = System.getenv("ANDROID_HOME")
+            ?: System.getenv("ANDROID_SDK_ROOT")
+            ?: throw GradleException("ANDROID_HOME is not set")
+        val buildTools = File(sdk, "build-tools")
+            .listFiles { f -> f.isDirectory }
+            ?.maxByOrNull { it.name }
+            ?: throw GradleException("no build-tools under $sdk")
+        val exe = listOf("zipalign.exe", "zipalign")
+            .map { File(buildTools, it) }
+            .firstOrNull { it.isFile }
+            ?: throw GradleException("zipalign not found in $buildTools")
+        val process = ProcessBuilder(
+            exe.absolutePath, "-c", "-P", "16", "4", apk.absolutePath,
+        ).redirectErrorStream(true).start()
+        val output = process.inputStream.bufferedReader().readText()
+        if (process.waitFor() != 0) {
+            throw GradleException("16 KB alignment check failed: $output")
+        }
+        logger.lifecycle("16 KB alignment: OK (${apk.name})")
+    }
 }
