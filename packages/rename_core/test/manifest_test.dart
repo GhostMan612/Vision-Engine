@@ -81,5 +81,67 @@ void main() {
       expect(rows[0].status, 'renamed');
       expect(rows[1].status, 'skipped');
     });
+
+    test('quoted embedded newlines survive the round trip', () {
+      final List<RenameOp> ops = <RenameOp>[
+        const RenameOp(
+          srcPath: '/t/IMG_a\nb.jpg',
+          dstPath: '/t/a\nb.jpg',
+        ),
+        const RenameOp(srcPath: '/t/IMG_c.jpg', dstPath: '/t/c.jpg'),
+      ];
+      final List<ManifestRow> rows = parseManifestCsv(manifestToCsv(ops));
+      expect(rows.length, 2);
+      expect(rows[0].originalName, 'IMG_a\nb.jpg');
+      expect(rows[0].newPath, '/t/a\nb.jpg');
+      expect(rows[1].newName, 'c.jpg');
+    });
+
+    test('undoOrder restores a rename chain head first', () {
+      final List<ManifestRow> rows = <ManifestRow>[
+        const ManifestRow(
+          originalName: 'IMG_VID_a.jpg',
+          newName: 'VID_a.jpg',
+          originalPath: '/t/IMG_VID_a.jpg',
+          newPath: '/t/VID_a.jpg',
+          status: 'renamed',
+          contentUri: '',
+        ),
+        const ManifestRow(
+          originalName: 'VID_a.jpg',
+          newName: 'a.jpg',
+          originalPath: '/t/VID_a.jpg',
+          newPath: '/t/a.jpg',
+          status: 'renamed',
+          contentUri: '',
+        ),
+      ];
+      final List<ManifestRow> ordered = undoOrder(rows);
+      expect(ordered.length, 2);
+      expect(ordered[0].newName, 'VID_a.jpg');
+      expect(ordered[1].newName, 'a.jpg');
+    });
+
+    test('undoOrder never drops rows caught in a cycle', () {
+      final List<ManifestRow> rows = <ManifestRow>[
+        const ManifestRow(
+          originalName: 'a.jpg',
+          newName: 'b.jpg',
+          originalPath: '/t/a.jpg',
+          newPath: '/t/b.jpg',
+          status: 'renamed',
+          contentUri: '',
+        ),
+        const ManifestRow(
+          originalName: 'b.jpg',
+          newName: 'a.jpg',
+          originalPath: '/t/b.jpg',
+          newPath: '/t/a.jpg',
+          status: 'renamed',
+          contentUri: '',
+        ),
+      ];
+      expect(undoOrder(rows).length, 2);
+    });
   });
 }

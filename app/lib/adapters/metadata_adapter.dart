@@ -3,12 +3,12 @@
 // The Future Dictates the Past and the Past is Always Present.
 // ============================================================
 import 'package:flutter/services.dart';
+import 'package:media_library/media_library.dart' show MediaKind;
 import 'package:metadata_core/metadata_core.dart';
 import 'package:rename_core/rename_core.dart' show basenameOf;
 
+export 'package:media_library/media_library.dart' show MediaKind;
 export 'package:metadata_core/metadata_core.dart' show ExtractStatus;
-
-enum MediaKind { photo, video }
 
 class FrameFetch {
   const FrameFetch.ready(this.bytes, this.width, this.height)
