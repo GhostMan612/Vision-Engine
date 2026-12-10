@@ -124,8 +124,8 @@
     },
     {
       "path": "app/android/app/src/main/kotlin/com/visionengine/MainActivity.kt",
-      "bytes": 3741,
-      "sha256": "2cbe0fe790ffaf6564cd24539ef1a2193032c7584293b1cffa505448b9aed6a6"
+      "bytes": 4594,
+      "sha256": "13d94d9004039a28fd81d2ca53b85b1cd0239cc8a86c0b885f9dc63ada8942aa"
     },
     {
       "path": "app/android/app/src/main/kotlin/com/visionengine/MetadataBridge.kt",
@@ -344,8 +344,8 @@
     },
     {
       "path": "app/lib/features/slideshow/slideshow_service.dart",
-      "bytes": 8090,
-      "sha256": "60179ca6ce312ee9457dec0f0b8cae1db38d2847b017b5a217a2af1cc7f1521d"
+      "bytes": 8740,
+      "sha256": "5a5ccc325e24cf16423427fde8feb597fd0ebc6a3b98146a976f04c8b49aef51"
     },
     {
       "path": "app/lib/library/library_pipeline.dart",
@@ -429,8 +429,8 @@
     },
     {
       "path": "app/test/slideshow_service_test.dart",
-      "bytes": 5080,
-      "sha256": "2acd0f746a378315408122a6d63eccb74f06df337675d73499fd7d96ff8f0fd2"
+      "bytes": 5183,
+      "sha256": "af160b4f1036189f7290ab43178c4c2297fa2416d99091238b7061563aa6270b"
     },
     {
       "path": "app/test/thumb_store_test.dart",
@@ -1489,7 +1489,7 @@
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/saf/SafDiscovery.kt",
-      "bytes": 7401,
+      "bytes": 7604,
       "sha256": "58c68340e86594fc8eab7fb8ee3eab4a9829a5d861acd374677e5f2963342a84"
     },
     {
@@ -1554,7 +1554,7 @@
     },
     {
       "path": "native/vision-android/src/test/kotlin/com/visionengine/android/saf/DiscoveryTest.kt",
-      "bytes": 12062,
+      "bytes": 12418,
       "sha256": "e78ad00615ded1111c1ceb1db5c116f392808b3a5107271d1fec4deebd0e6bfc"
     },
     {
@@ -2300,6 +2300,6 @@
   ],
   "counts": {
     "files": 459,
-    "bytes": 35034175
+    "bytes": 35036340
   }
 }
