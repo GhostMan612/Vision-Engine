@@ -19,6 +19,24 @@
 
 Conflict law: RULES.md > other docs; executable files (`*.py`, `pubspec.yaml`, `build.gradle`) > prose.
 
+> ## Where we are (2026-12-10, decision lock executed)
+
+- **Six decisions locked (grill, Glenn) and implemented:** Apache-2.0
+  `LICENSE`; frozen reference RETIRED (local `flutter-final-v2` tag deleted,
+  never pushed); MP9 DEFERRED with trigger (native must cover
+  manip/erase/slideshow/DCIM); cloud erase CUT (ADR-012, no INTERNET);
+  timestamp templates WIRED into the rename UI + native ExifOps duplicate
+  dropped; release gate HARDENED (R8 + shrinking + mapping artifact + 16 KB
+  `check16kb` task, verified OK). MM-D6 and K2-3 closed.
+- Landed as PRs #68 (decision lock), #69 (cloud cut), #70 (templates /
+  ExifOps), #71 (release gate). Gates: Flutter analyze clean + 85/85,
+  native Gradle BUILD SUCCESSFUL, release APK built with R8 (254.1 MB),
+  16 KB alignment OK, parity GREEN, reference INTACT (460 files), pytest
+  57 passed / 3 skipped.
+- **Still open:** the release signing route (debug keys for now),
+  D1/C9 billing, D7 VLM; remaining P2/P3 audit tail (R-M12 sealed UiState,
+  package D plan, device legs G2/S3/S4).
+
 > ## Where we are (2026-12-08, all PRs reconciled; adversarial re-audit done)
 
 - **Code PR backlog CLEARED 2026-12-08 (laptop gates, Glenn machine):**

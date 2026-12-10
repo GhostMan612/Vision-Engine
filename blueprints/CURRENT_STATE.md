@@ -2,7 +2,19 @@
 
 > Updated every session per RULES.md §4.2. Evidence > status.
 
-## Implementation record (2026-12-08, main `8926e5f`, last verified 2026-12-08)
+## Implementation record (2026-12-10, main `0378ec0`, last verified 2026-12-10)
+
+- **Decision lock executed (PRs #68–#71):** Apache-2.0 LICENSE; frozen
+  reference retired (local v2 tag deleted); MP9 deferred with a trigger;
+  ADR-012 cloud-erase cut + DCIM path; templates wired into the rename UI;
+  native ExifOps deleted; release gate (R8 + shrink + mapping + 16 KB check).
+- **Gates:** Flutter analyze clean + 85/85; native Gradle BUILD SUCCESSFUL;
+  `flutter build apk --release` SUCCESS (R8, 254.1 MB APK, mapping.txt
+  7.3 MB at app/build/app/outputs/mapping/release/); `:app:check16kb`
+  BUILD SUCCESSFUL ('16 KB alignment: OK'); pytest 57 passed / 3 skipped;
+  parity GREEN; reference INTACT 460.
+
+## Implementation record (2026-12-08, main `14e15a0`, last verified 2026-12-08)
 
 - **P1 native hardening (2 PRs, merged 2026-12-08):** #55 synchronized
   `ThumbnailCache`, bounded photo reads on both file/SAF paths, guarded video

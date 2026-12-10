@@ -69,8 +69,8 @@
     },
     {
       "path": "SESSION_HANDOFF.md",
-      "bytes": 30046,
-      "sha256": "9cc3487f7f3df28322640333251b2ec1033aa51a3e89d8061680ad56347ca449"
+      "bytes": 31101,
+      "sha256": "f07685d690fe7ac14b176aa45d6d4d9755fd06e08245e3414591b9eb151217ab"
     },
     {
       "path": "VISION_ENGINE_OVERLAY_README.md",
@@ -114,7 +114,7 @@
     },
     {
       "path": "app/android/app/proguard-rules.pro",
-      "bytes": 592,
+      "bytes": 603,
       "sha256": "d6915a7134dd5d638c8c6b5ab36097a92ec911a7a193b00f4678ced4a1768cb0"
     },
     {
@@ -469,8 +469,8 @@
     },
     {
       "path": "blueprints/CURRENT_STATE.md",
-      "bytes": 30771,
-      "sha256": "d629c3ddc073ffa19b369083981018c623b630669fbac6826a087f93dc6d559b"
+      "bytes": 31493,
+      "sha256": "05ddb1208a594bd8221b4ad6f0b66b637d3db1426f7c699003ada5e118a371a5"
     },
     {
       "path": "blueprints/FLUTTER_REFERENCE_BASELINE.md",
@@ -2305,6 +2305,6 @@
   ],
   "counts": {
     "files": 460,
-    "bytes": 35043708
+    "bytes": 35045496
   }
 }
