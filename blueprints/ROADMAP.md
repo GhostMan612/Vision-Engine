@@ -87,16 +87,20 @@
 - Gate: G4 — ADR-006..011 on record; host gates green; B160V device suite 9/9
   PASS (2026-11-27).
 
-## S6 — MP8 parity + MP9 retirement [~] (MP8 done 2026-11-24; MP9 open — Glenn's decision)
+## S6 — MP8 parity + MP9 retirement [~] (MP8 done 2026-11-24; MP9 DEFERRED with a trigger, decided 2026-12-10)
 
 > MP8 ran 2026-11-24 (`docs/parity-mp8.md`): 9 goldens byte-identical,
 > parity probe green, FNV keys identical, native instrumented suites
 > 17/17 green on the BLU B160V + Flutter 2C 1/1 green, discrepancy
 > table empty, airplane-mode flow done. G2's only remaining item is
-> the real-shot smoke (Glenn-side, B160V). MP9 (delete `app/`) stands
-> UNRECONCILED against the active Flutter Phase 3/4/5 work on main —
-> an OPEN DECISION for Glenn: MP9 deferred, or still the plan with a
-> trigger. Do not decide it in a docs PR.
+> the real-shot smoke (Glenn-side, B160V).
+>
+> **MP9 DECIDED 2026-12-10 (Glenn): DEFER WITH A TRIGGER.** `app/` is
+> retired only after native `:vision-app` covers manip / erase /
+> slideshow / the DCIM leg. Until the trigger fires, the Flutter app
+> stays the product shell and the native app is the migration target.
+> The frozen-reference program is retired in the same decision
+> (Flutter is the active stack; no `flutter-final-v2` tag).
 
 ## Phase 5 — Android shell hardening [~] (shell + D2 done; DCIM round-trip done 2026-11-24)
 - [x] BP-05 shell: `com.visionengine`, minSdk 26, compileSdk 37 (device-proven), 64-bit ABIs, permissions, settings persist, probe screen

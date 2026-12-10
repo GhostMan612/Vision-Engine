@@ -1,6 +1,6 @@
 {
   "tag": "flutter-final-v2",
-  "scope": "all git-tracked files except this manifest; refreshed 2026-12-04 with line-ending-normalized SHA-256 (CRLF/LF-insensitive). Tag flutter-final-v2 not yet created — re-freeze pending (see vision-engine-adversarial-audit-2026-12-04.md).",
+  "scope": "all git-tracked files except this manifest; pinned with line-ending-normalized SHA-256 (CRLF/LF-insensitive). The frozen-reference program was RETIRED 2026-12-10 (Glenn): Flutter is the active stack, `flutter-final` remains as the historical tag, and no `flutter-final-v2` tag exists. This manifest is the chain check for the current tree.",
   "files": [
     {
       "path": ".github/workflows/python-app.yml",
@@ -51,6 +51,11 @@
       "path": "AGENTS.md",
       "bytes": 3852,
       "sha256": "58f93e3fd479810bc01ee533e041175b777173d3c0f12006d290a0eddf0a0892"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11341,
+      "sha256": "5ce2708049d0893fff3eae4f3aeaf9cf1537562c096864c1abb60f530cf57176"
     },
     {
       "path": "README.md",
@@ -484,8 +489,8 @@
     },
     {
       "path": "blueprints/ROADMAP.md",
-      "bytes": 8067,
-      "sha256": "09a34ae7ca2b174a8c4d687f4c84904169f5bc79c03b2c4bdd50d05d30e49ecb"
+      "bytes": 8279,
+      "sha256": "e94faf8674e370abe33aa3978a32ffd9521c0a25f7b1f2da8e3b03693c95be95"
     },
     {
       "path": "blueprints/VISION_ENGINE_MASTER_BLUEPRINT.md",
@@ -576,6 +581,11 @@
       "path": "blueprints/decisions/ADR-011-build-toolchain-fixes.md",
       "bytes": 1823,
       "sha256": "487e795a698b9363daa3c91f705c2121be7c18489a34ab0f5b8bd13030c551a7"
+    },
+    {
+      "path": "blueprints/decisions/ADR-012-cloud-erase-cut-dcim-path.md",
+      "bytes": 1381,
+      "sha256": "2d859dd91479dea536899bdcfe3f6e98835871e3c8e3c9fe8022c3b7bd171e67"
     },
     {
       "path": "blueprints/standalone-v1/CHECKLIST.md",
@@ -1259,13 +1269,13 @@
     },
     {
       "path": "intent.md",
-      "bytes": 5762,
-      "sha256": "bf8d008a2c676b7e5c9ad664e0dea7e4f180c2f2a35d1309d0c2c242bda2e83b"
+      "bytes": 6718,
+      "sha256": "dc522c36624c4719dc710b8d4a0121bc4a11b4111bcf13e8b669df7c8f67a66a"
     },
     {
       "path": "memory.md",
-      "bytes": 7197,
-      "sha256": "03952f0318b5cec725da377a924e82f1fee03b3a8fc6af7b3ccce068bf6c9dc9"
+      "bytes": 7145,
+      "sha256": "913405736d4fd3492243d1a8042035277188b3856043b6f860d7e190fdc24cb9"
     },
     {
       "path": "muse.md",
@@ -2279,8 +2289,8 @@
     },
     {
       "path": "tools/make_reference_manifest.py",
-      "bytes": 4275,
-      "sha256": "5cfd346cedb1373bc522841383a0b36285be430a40fc6e9852751bcce6806c11"
+      "bytes": 4411,
+      "sha256": "ef59aa8900f49583ebfbd40f719c6b4b305c6cbe6bf5517258046e0cff92cdcd"
     },
     {
       "path": "tools/parity_probe.py",
@@ -2299,7 +2309,7 @@
     }
   ],
   "counts": {
-    "files": 459,
-    "bytes": 35041801
+    "files": 461,
+    "bytes": 35055775
   }
 }

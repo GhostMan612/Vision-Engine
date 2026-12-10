@@ -53,6 +53,21 @@ Nothing ships on a claim the gates did not prove.
   Android platform, Phase 4 promotions, eraser/slideshow, on-device,
   build-toolchain fixes). A new ADR is written when a decision locks;
   a locked ADR is not re-argued in a PR body.
+- **Repo license: Apache-2.0** (Glenn, 2026-12-10; `LICENSE` at root).
+  The shipped APK remains GPL-affected through FFmpegKit.
+- **Cloud erase CUT** (Glenn, 2026-12-10; ADR-012) — no `INTERNET`
+  permission, offline-first erase only.
+- **Frozen reference RETIRED** (Glenn, 2026-12-10) — Flutter is the
+  active stack; no `flutter-final-v2` tag; the manifest is the chain
+  check.
+- **MP9 DEFERRED with a trigger** (Glenn, 2026-12-10) — retire `app/`
+  only after native `:vision-app` covers manip/erase/slideshow/DCIM.
+- **Orphaned code** (Glenn, 2026-12-10): wire rename templates, keep the
+  media_library pipeline, drop the native ExifOps duplicate.
+- **Release gate HARDENED now** (Glenn, 2026-12-10): R8 + shrinking +
+  symbols plan + 16 KB page check; signing route still open.
+- **MM-D6 CLOSED** (2026-12-10): `ffmpeg_kit_flutter_new` is the FFmpegKit
+  migration. **K2-3 CLOSED** (2026-12-10): filesystem scan stands for v1.
 
 ## Active milestone — reconciliation queue
 
