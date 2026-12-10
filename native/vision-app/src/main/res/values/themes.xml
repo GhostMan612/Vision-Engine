@@ -1,11 +1,3 @@
 <resources>
     <style name="Theme.VisionEngine" parent="android:Theme.Material.NoActionBar" />
-    <!-- Launcher theme: shown while the process starts. windowBackground is
-         the brand-teal splash drawable (light #009688) / dark teal (night,
-         via drawable-night). MainActivity switches to Theme.VisionEngine in
-         onCreate before super.onCreate(). -->
-    <style name="Theme.VisionEngine.Launcher" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">@drawable/splash_background</item>
-        <item name="android:windowNoTitle">true</item>
-    </style>
 </resources>
