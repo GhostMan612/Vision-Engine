@@ -11,7 +11,14 @@ import com.visionengine.core.Provenance
 import com.visionengine.core.VideoMeta
 import com.visionengine.core.videoStatus
 
-val iso6709 = Regex("^([+-]\\d+(?:\\.\\d+)?)([+-]\\d+(?:\\.\\d+)?)$")
+/**
+ * ISO 6709: signed latitude, signed longitude, optional signed altitude and
+ * an optional trailing `/` (the CRS marker Android's MediaMetadataRetriever
+ * emits). Variable decimal precision is allowed.
+ */
+val iso6709 = Regex(
+    "^([+-]\\d+(?:\\.\\d+)?)([+-]\\d+(?:\\.\\d+)?)([+-]\\d+(?:\\.\\d+)?)?/?$",
+)
 
 fun emptyVideo(): VideoMeta = VideoMeta(
     durationMs = MetaField(null, Provenance.unknown),
@@ -60,6 +67,11 @@ object VideoReader {
         val longitude = match?.groupValues?.get(2)?.toDoubleOrNull()
         if (latitude == null || longitude == null) {
             return Triple(null, null, "location value ignored: $raw")
+        }
+        if (latitude < -90 || latitude > 90 ||
+            longitude < -180 || longitude > 180
+        ) {
+            return Triple(null, null, "location out of range: $raw")
         }
         return Triple(latitude, longitude, null)
     }
