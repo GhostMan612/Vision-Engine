@@ -2269,8 +2269,8 @@
     },
     {
       "path": "tests/test_rename_safety.py",
-      "bytes": 20407,
-      "sha256": "8b909598c747c4a30b3d6a61d27d3a1f44cb85b4ce16b86ac443c50135c76405"
+      "bytes": 21286,
+      "sha256": "d0ceb2603799bc0b491fbe677bd1c1f52790e5cf7a60b69f18f5c48bb28cf6e4"
     },
     {
       "path": "tools/golden_cases.json",
@@ -2305,6 +2305,6 @@
   ],
   "counts": {
     "files": 460,
-    "bytes": 35045496
+    "bytes": 35046375
   }
 }

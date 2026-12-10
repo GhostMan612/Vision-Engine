@@ -369,6 +369,30 @@ def test_undo_with_manifest_flag_warns_it_is_ignored(tmp_path: Path, capsys: pyt
     assert "--manifest is ignored in --undo mode" in capsys.readouterr().out
 
 
+def test_cli_recursive_renames_nested_files(tmp_path: Path) -> None:
+    sub = tmp_path / "sub"
+    sub.mkdir()
+    seed(tmp_path, {"IMG_a.jpg": b"a"})
+    seed(sub, {"IMG_b.jpg": b"b"})
+    assert renamer.main([str(tmp_path), "--execute", "--recursive"]) == 0
+    assert (tmp_path / "a.jpg").read_bytes() == b"a"
+    assert (sub / "b.jpg").read_bytes() == b"b"
+
+
+def test_manifest_csv_is_exact_bytes(tmp_path: Path) -> None:
+    seed(tmp_path, {"IMG_a.jpg": b"a"})
+    manifest = tmp_path / "run.csv"
+    assert renamer.main(
+        [str(tmp_path), "--execute", "--manifest", str(manifest)],
+    ) == 0
+    expected = (
+        "original_name,new_name,original_path,new_path,status\r\n"
+        f"IMG_a.jpg,a.jpg,{tmp_path / 'IMG_a.jpg'},"
+        f"{tmp_path / 'a.jpg'},renamed\r\n"
+    )
+    assert manifest.read_bytes() == expected.encode("utf-8")
+
+
 def test_log_file_inside_target_directory_is_refused(tmp_path: Path) -> None:
     seed(tmp_path, {"IMG_a.jpg": b"a"})
     result = renamer.main(
