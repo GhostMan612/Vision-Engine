@@ -15,6 +15,8 @@ import com.visionengine.android.saf.SafDiscovery
 import com.visionengine.android.saf.grantFlags
 import com.visionengine.android.saf.persistedGrantUris
 import com.visionengine.android.saf.resolveFolderDisplayName
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -57,7 +59,9 @@ class MainViewModel(private val store: GrantStore) : ViewModel() {
             return
         }
         val (displayName, source) = resolveFolderDisplayName(resolver, treeUri)
-        val outcome = SafDiscovery.withResolver(resolver).discover(treeUri)
+        val outcome = withContext(Dispatchers.IO) {
+            SafDiscovery.withResolver(resolver).discover(treeUri)
+        }
         val healthy = outcome.warnings.isEmpty()
         val entry = GrantEntry(
             uri = treeUri.toString(),
@@ -93,7 +97,9 @@ class MainViewModel(private val store: GrantStore) : ViewModel() {
             return
         }
         val (displayName, source) = resolveFolderDisplayName(resolver, newUri)
-        val outcome = SafDiscovery.withResolver(resolver).discover(newUri)
+        val outcome = withContext(Dispatchers.IO) {
+            SafDiscovery.withResolver(resolver).discover(newUri)
+        }
         val healthy = outcome.warnings.isEmpty()
         val entry = GrantEntry(
             uri = newUri.toString(),

@@ -91,9 +91,11 @@ class SafDiscovery(
             val flagsIndex = active.getColumnIndex(
                 DocumentsContract.Document.COLUMN_FLAGS,
             )
-            if (idIndex < 0 || nameIndex < 0 || mimeIndex < 0 ||
-                sizeIndex < 0 || modifiedIndex < 0 || flagsIndex < 0
-            ) {
+            // Only id/name/mime are essential: without them a row cannot
+            // be identified or classified. size/modified/flags are
+            // documented as optional provider columns - a provider that
+            // omits them must degrade those fields, not kill discovery.
+            if (idIndex < 0 || nameIndex < 0 || mimeIndex < 0) {
                 return DiscoveryOutcome(
                     emptyList(),
                     0,
@@ -136,17 +138,19 @@ class SafDiscovery(
                         skippedDirs += 1
                         continue
                     }
-                    val flags = if (active.isNull(flagsIndex)) {
+                    val flags = if (flagsIndex < 0 || active.isNull(flagsIndex)) {
                         0
                     } else {
                         active.getInt(flagsIndex)
                     }
-                    val size = if (active.isNull(sizeIndex)) {
+                    val size = if (sizeIndex < 0 || active.isNull(sizeIndex)) {
                         null
                     } else {
                         active.getLong(sizeIndex)
                     }
-                    val modified = if (active.isNull(modifiedIndex)) {
+                    val modified = if (modifiedIndex < 0 ||
+                        active.isNull(modifiedIndex)
+                    ) {
                         null
                     } else {
                         active.getLong(modifiedIndex)

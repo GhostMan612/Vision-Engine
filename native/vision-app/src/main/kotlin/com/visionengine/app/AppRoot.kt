@@ -25,6 +25,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -117,8 +118,8 @@ fun AppRoot(
     val lastDiscovery by viewModel.lastDiscovery.collectAsStateWithLifecycle()
     val pickFailure by viewModel.pickFailure.collectAsStateWithLifecycle()
     val folders = deriveFolderStates(entries, persistedUris, lastDiscovery)
-    var repickTarget by remember { mutableStateOf<String?>(null) }
-    var tab by remember { mutableStateOf(0) }
+    var repickTarget by rememberSaveable { mutableStateOf<String?>(null) }
+    var tab by rememberSaveable { mutableStateOf(0) }
     fun selectTab(next: Int) {
         if (tab == 2 && next != 2) {
             viewer.onViewerHidden()

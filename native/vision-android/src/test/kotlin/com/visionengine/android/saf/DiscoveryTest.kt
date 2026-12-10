@@ -294,6 +294,24 @@ class DiscoveryTest {
     }
 
     @Test
+    fun missingOptionalColumnsDegradeInsteadOfKillingDiscovery() {
+        source.columnsOverride = arrayOf(
+            DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+            DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+            DocumentsContract.Document.COLUMN_MIME_TYPE,
+        )
+        source.rows = listOf(
+            docRow("doc:1", "IMG_a.jpg", "image/jpeg"),
+            docRow("doc:2", "VID_b.mp4", "video/mp4"),
+        )
+        val outcome = discovery.discover(treeUri())
+        assertEquals(2, outcome.sources.size)
+        assertNull(outcome.sources[0].sizeBytes)
+        assertNull(outcome.sources[0].modifiedMs)
+        assertTrue(outcome.warnings.isEmpty())
+    }
+
+    @Test
     fun invalidTreeUriYieldsWarning() {
         val outcome = discovery.discover(
             Uri.parse("content://com.example.docs/document/doc%3A1"),
