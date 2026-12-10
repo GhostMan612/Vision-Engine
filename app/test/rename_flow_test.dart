@@ -19,6 +19,23 @@ List<String> _names(Directory dir) {
 }
 
 void main() {
+  test('template preview renames to a timestamp with the original extension', () {
+    final Directory dir = Directory.systemTemp.createTempSync('ve-templates-');
+    try {
+      File('${dir.path}${Platform.pathSeparator}IMG_a.jpg')
+          .writeAsBytesSync(<int>[1]);
+      final LocalRenameAdapter adapter = LocalRenameAdapter(dir);
+      final RenameReport plan = adapter.previewTemplates(
+        recursive: false,
+        now: DateTime(2026, 12, 10, 8, 30, 5),
+      );
+      expect(plan.planned.length, 1);
+      expect(plan.planned.single.newName, '20261210_083005.jpg');
+    } finally {
+      dir.deleteSync(recursive: true);
+    }
+  });
+
   test('preview-execute-manifest-undo round trip preserves bytes', () {
     final Directory dir = Directory.systemTemp.createTempSync('ve-flow-');
     try {

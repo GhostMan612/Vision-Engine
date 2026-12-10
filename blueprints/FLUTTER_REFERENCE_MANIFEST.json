@@ -249,7 +249,7 @@
     },
     {
       "path": "app/integration_test/on_device_erase_device_test.dart",
-      "bytes": 1634,
+      "bytes": 1674,
       "sha256": "165b0dd7e5d2e2466009d46d9eb63dc148fd21298511ad03474a43e8bf65771f"
     },
     {
@@ -259,8 +259,8 @@
     },
     {
       "path": "app/lib/adapters/local_rename_adapter.dart",
-      "bytes": 6355,
-      "sha256": "ba7df23c517dede2ca010529cd1e97d26cd0986cbf36f641ea8fc6cf6f38a3ec"
+      "bytes": 6896,
+      "sha256": "c9eec47539216517910c2244b6e0e74f3256556e4ead75a8817f58e1f6c333e4"
     },
     {
       "path": "app/lib/adapters/manip_adapter.dart",
@@ -284,12 +284,12 @@
     },
     {
       "path": "app/lib/features/erase/erase_screen.dart",
-      "bytes": 3079,
+      "bytes": 3181,
       "sha256": "43119900549925d4e40cd7e4096f52ab2950c911fe732a82b33c2141918bac05"
     },
     {
       "path": "app/lib/features/erase/erase_service.dart",
-      "bytes": 4134,
+      "bytes": 4271,
       "sha256": "f1f686e8c7d21df7f256d9c05a2f0de8a81c95d28e23317cac4ec2a53e772ea9"
     },
     {
@@ -329,8 +329,8 @@
     },
     {
       "path": "app/lib/features/rename/rename_screen.dart",
-      "bytes": 4937,
-      "sha256": "8f6c7604a220279132fb08c552809a6c1365caf6de357426f4a17638d72710b3"
+      "bytes": 6249,
+      "sha256": "1bd2be8ef5c53d374aceb36c4cc05089ea9ae427ffdb6aa57f8b9e1ac986b3e1"
     },
     {
       "path": "app/lib/features/settings/settings_screen.dart",
@@ -374,7 +374,7 @@
     },
     {
       "path": "app/lib/settings_store.dart",
-      "bytes": 1467,
+      "bytes": 1515,
       "sha256": "50da73dff57b286124267765b04fb8dc3202f0967b0502b60fd0490d8b300397"
     },
     {
@@ -394,7 +394,7 @@
     },
     {
       "path": "app/test/erase_service_test.dart",
-      "bytes": 2775,
+      "bytes": 2848,
       "sha256": "e0ee29e9c9f0e4dcafdcd08aa62a1ff72dd187ac03971c11ceadf8fb011d6304"
     },
     {
@@ -429,8 +429,8 @@
     },
     {
       "path": "app/test/rename_flow_test.dart",
-      "bytes": 9873,
-      "sha256": "31eb5fb9bb8a9d8a19911f970665110e702ae77cbcfad17c9cad102ae5cdd0d5"
+      "bytes": 10540,
+      "sha256": "8f3d9e30126387acce31d6f8fa744834076776c289730d525bd38c00ec5ce458"
     },
     {
       "path": "app/test/slideshow_service_test.dart",
@@ -444,8 +444,8 @@
     },
     {
       "path": "app/test/widget_test.dart",
-      "bytes": 2113,
-      "sha256": "838ced2e324ec5b332c10c39e2b2e8a2a38fb8a69c33cac6edb1f8e8c927f1ae"
+      "bytes": 2247,
+      "sha256": "1e5cb1356a270ba7c1e30209cbc5f109065423228c84185732346f104248b0bf"
     },
     {
       "path": "blueprints/ARCHITECTURE.md",
@@ -1453,11 +1453,6 @@
       "sha256": "c4c715e136a44d4efef34cca23449e33b25cbb73df4f042e10a8ca617cbfaa19"
     },
     {
-      "path": "native/vision-android/src/main/kotlin/com/visionengine/android/meta/ExifOps.kt",
-      "bytes": 5019,
-      "sha256": "0e2c9aef0667a77c073b3737fcb831851e9335d021d55b00efc34647b6747353"
-    },
-    {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/meta/ExifReader.kt",
       "bytes": 5571,
       "sha256": "76cf3b103316acc7e258654e60d40c2da25f388752b27828e9ee58f0e194dd9c"
@@ -1521,11 +1516,6 @@
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/tracing/TraceSection.kt",
       "bytes": 796,
       "sha256": "7c4d9a40099615ff0a28c67af38b371533e80643e3e25a15d13c566fc55f8aae"
-    },
-    {
-      "path": "native/vision-android/src/test/kotlin/com/visionengine/android/meta/ExifOpsTest.kt",
-      "bytes": 4047,
-      "sha256": "452644607d142cde8cae1fd65f8c7eea53f3aa7baf4cdd886dbdec081de2745f"
     },
     {
       "path": "native/vision-android/src/test/kotlin/com/visionengine/android/meta/ExifReaderTest.kt",
@@ -2309,7 +2299,7 @@
     }
   ],
   "counts": {
-    "files": 461,
-    "bytes": 35047137
+    "files": 459,
+    "bytes": 35041125
   }
 }
