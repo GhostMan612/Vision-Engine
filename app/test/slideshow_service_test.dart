@@ -31,6 +31,8 @@ void main() {
       expect(r.verified, isTrue);
       expect(r.frames, 3);
       expect(await out.exists(), isTrue);
+      final Image decoded = decodeGif(await out.readAsBytes())!;
+      expect(decoded.numFrames, 3);
     } finally {
       await dir.delete(recursive: true);
     }

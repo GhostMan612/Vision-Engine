@@ -5,6 +5,7 @@
 export 'slideshow_models.dart';
 
 import 'dart:io';
+import 'dart:isolate';
 import 'dart:typed_data';
 
 import 'package:ffmpeg_kit_flutter_new/ffmpeg_kit.dart';
@@ -29,39 +30,9 @@ class SlideshowService {
       );
     }
     try {
-      final List<Image> frames = <Image>[];
-      int width = 0;
-      int height = 0;
-      for (final String path in paths) {
-        final Uint8List bytes = await File(path).readAsBytes();
-        final Image? decoded = _decode(bytes);
-        if (decoded == null) {
-          continue;
-        }
-        width = width == 0 ? decoded.width : max(width, decoded.width);
-        height = height == 0 ? decoded.height : max(height, decoded.height);
-        frames.add(decoded);
-      }
-      if (frames.isEmpty || width == 0) {
-        return const SlideshowReceipt(
-          changed: false,
-          verified: false,
-          warnings: <String>['no decodable photos'],
-        );
-      }
-      final Image timeline = Image(width: width, height: height);
-      timeline.loopCount = 0;
-      timeline.frameDuration = durationMs;
-      timeline.frames
-        ..clear()
-        ..addAll(frames.map((Image f) => copyResize(f, width: width)));
-      final Uint8List out = encodeGif(timeline);
-      File(outPath).writeAsBytesSync(out);
-      return SlideshowReceipt(
-        changed: out.isNotEmpty,
-        verified: File(outPath).existsSync() && File(outPath).lengthSync() > 0,
-        outPath: outPath,
-        frames: frames.length,
+      // Decode + encode are CPU-heavy: keep them off the UI isolate.
+      return await Isolate.run(
+        () => _buildSlideshowSync(paths, outPath, durationMs),
       );
     } catch (e) {
       return SlideshowReceipt(
@@ -162,6 +133,65 @@ class SlideshowService {
 }
 
 int max(int a, int b) => a > b ? a : b;
+
+/// Builds the GIF synchronously (runs inside [Isolate.run]).
+///
+/// Two passes, so memory stays bounded: the first pass measures the common
+/// frame size, the second decodes one photo at a time, resizes it and hands
+/// it straight to the streaming [GifEncoder]. The old version held every
+/// full-resolution frame in memory before encoding.
+SlideshowReceipt _buildSlideshowSync(
+  List<String> paths,
+  String outPath,
+  int durationMs,
+) {
+  int width = 0;
+  for (final String path in paths) {
+    final Image? decoded = _decode(File(path).readAsBytesSync());
+    if (decoded == null) {
+      continue;
+    }
+    width = width == 0 ? decoded.width : max(width, decoded.width);
+  }
+  if (width == 0) {
+    return const SlideshowReceipt(
+      changed: false,
+      verified: false,
+      warnings: <String>['no decodable photos'],
+    );
+  }
+  final GifEncoder encoder = GifEncoder(
+    delay: durationMs ~/ 10,
+    repeat: 0,
+  );
+  int frames = 0;
+  for (final String path in paths) {
+    final Image? decoded = _decode(File(path).readAsBytesSync());
+    if (decoded == null) {
+      continue;
+    }
+    encoder.addFrame(
+      copyResize(decoded, width: width),
+      duration: durationMs ~/ 10,
+    );
+    frames += 1;
+  }
+  final Uint8List? out = encoder.finish();
+  if (out == null || out.isEmpty) {
+    return const SlideshowReceipt(
+      changed: false,
+      verified: false,
+      warnings: <String>['encoder returned no bytes'],
+    );
+  }
+  File(outPath).writeAsBytesSync(out);
+  return SlideshowReceipt(
+    changed: true,
+    verified: File(outPath).existsSync() && File(outPath).lengthSync() > 0,
+    outPath: outPath,
+    frames: frames,
+  );
+}
 
 /// Framerate for the MP4 image sequence, as an exact rational "num/den".
 /// The old code used `1000 ~/ durationMs`, which is 0 for the 3000 ms
