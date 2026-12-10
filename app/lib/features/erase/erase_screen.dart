@@ -5,41 +5,21 @@
 import 'package:file_picker_platform_interface/file_picker_platform_interface.dart';
 import 'package:flutter/material.dart';
 
-import '../../settings_store.dart';
 import 'erase_service.dart';
 
 class EraseScreen extends StatefulWidget {
-  const EraseScreen({required this.settings, super.key});
-
-  final SettingsStore settings;
+  const EraseScreen({super.key});
 
   @override
   State<EraseScreen> createState() => _EraseScreenState();
 }
 
 class _EraseScreenState extends State<EraseScreen> {
-  late EraseService _service;
-  late TextEditingController _endpointCtrl;
+  final EraseService _service = EraseService();
   final List<String> _log = <String>[];
   String _path = '';
-  bool _consent = false;
-  EraseEngine _engine = EraseEngine.onDevice;
   EraseReceipt? _receipt;
   bool _running = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _service = EraseService(settings: widget.settings);
-    _endpointCtrl = TextEditingController(text: widget.settings.eraserEndpoint);
-    _consent = widget.settings.eraserConsent;
-  }
-
-  @override
-  void dispose() {
-    _endpointCtrl.dispose();
-    super.dispose();
-  }
 
   Future<void> _pick() async {
     final List<PlatformFile> result =
@@ -47,13 +27,12 @@ class _EraseScreenState extends State<EraseScreen> {
     if (result.isEmpty || result.first.path == null) {
       return;
     }
-    setState(() {
-      _path = result.first.path!;
-    });
     if (!mounted) {
       return;
     }
-    setState(() {});
+    setState(() {
+      _path = result.first.path!;
+    });
   }
 
   Future<void> _run() async {
@@ -63,11 +42,7 @@ class _EraseScreenState extends State<EraseScreen> {
     setState(() {
       _running = true;
     });
-    final EraseReceipt receipt = await _service.eraseBackground(
-      _path,
-      consent: _consent,
-      engine: _engine,
-    );
+    final EraseReceipt receipt = await _service.eraseBackground(_path);
     if (!mounted) {
       return;
     }
@@ -75,19 +50,10 @@ class _EraseScreenState extends State<EraseScreen> {
       _receipt = receipt;
       _log.insert(
         0,
-        '${_engine.name}: ${receipt.changed ? 'changed' : 'no change'}',
+        'on-device: ${receipt.changed ? 'changed' : 'no change'}',
       );
       _running = false;
     });
-  }
-
-  Future<void> _saveSettings() async {
-    await widget.settings.setEraserEndpoint(_endpointCtrl.text.trim());
-    await widget.settings.setEraserConsent(_consent);
-    if (!mounted) {
-      return;
-    }
-    setState(() {});
   }
 
   @override
@@ -98,8 +64,9 @@ class _EraseScreenState extends State<EraseScreen> {
         padding: const EdgeInsets.all(16),
         children: <Widget>[
           const Text(
-            'Consent-gated eraser (ADR-007). The source is never modified: '
-            'the result is written as an `_edit` copy beside it.',
+            'On-device eraser (ADR-010; cloud path cut per ADR-012). '
+            'The source is never modified: the result is written as an '
+            '`_edit` copy beside it.',
             style: TextStyle(fontStyle: FontStyle.italic),
           ),
           const SizedBox(height: 8),
@@ -110,44 +77,13 @@ class _EraseScreenState extends State<EraseScreen> {
             onTap: _pick,
           ),
           const SizedBox(height: 8),
-          DropdownButtonFormField<EraseEngine>(
-            initialValue: _engine,
-            decoration: const InputDecoration(labelText: 'Engine'),
-            items: const <DropdownMenuItem<EraseEngine>>[
-              DropdownMenuItem(
-                value: EraseEngine.onDevice,
-                child: Text('On-device (TFLite / local fallback)'),
-              ),
-              DropdownMenuItem(
-                value: EraseEngine.cloud,
-                child: Text('Cloud endpoint (requires consent)'),
-              ),
-            ],
-            onChanged: (EraseEngine? v) =>
-                setState(() => _engine = v ?? EraseEngine.onDevice),
-          ),
-          if (_engine == EraseEngine.cloud) ...<Widget>[
-            TextField(
-              decoration: const InputDecoration(
-                labelText: 'Endpoint URL (device settings only)',
-              ),
-              controller: _endpointCtrl,
-            ),
-            const SizedBox(height: 8),
-            SwitchListTile(
-              title: const Text(
-                'I consent to sending this image to the endpoint',
-              ),
-              value: _consent,
-              onChanged: (bool? v) => setState(() => _consent = v ?? false),
-            ),
-          ],
           FilledButton.icon(
             onPressed: _run,
             icon: const Icon(Icons.auto_fix_high),
             label: const Text('Erase background'),
           ),
           const Divider(),
+          if (_log.isNotEmpty) Text(_log.first),
           if (_receipt != null)
             ListTile(
               title: Text('Result: ${_receipt!.changed ? 'changed' : 'no change'}'),
@@ -159,8 +95,6 @@ class _EraseScreenState extends State<EraseScreen> {
                 ],
               ),
             ),
-          const Divider(),
-          FilledButton(onPressed: _saveSettings, child: const Text('Save endpoint + consent')),
         ],
       ),
     );
