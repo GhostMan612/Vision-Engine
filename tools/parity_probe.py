@@ -310,9 +310,10 @@ def main() -> int:
         )
         print(f"[golden] wrote {golden_path} ({len(golden)} cases)")
 
-    print(f"parity: {'GREEN' if failures == 0 else 'RED'} "
-          f"({len(CASES)} plan cases + byte proof)")
-    return 0 if failures == 0 else 1
+    print(f"parity: {'GREEN' if failures == 0 and skipped_dart == 0 else ('RED' if failures else 'INCOMPLETE')} "
+          f"({len(CASES)} plan cases + byte proof"
+          f"{f', {skipped_dart} dart case(s) skipped' if skipped_dart else ''})")
+    return 0 if failures == 0 and skipped_dart == 0 else 1
 
 
 if __name__ == "__main__":

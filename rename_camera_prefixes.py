@@ -484,7 +484,7 @@ def undo_from_manifest(manifest_path: Path, logger: logging.Logger, dry_run: boo
                 if not src.exists():
                     errors.append(f"SKIP (not found): {row['new_name']}")
                     continue
-                if orig_path.exists() and str(orig_path) not in vacated:
+                if os.path.lexists(orig_path) and str(orig_path) not in vacated:
                     errors.append(f"SKIP (original already exists): {row['original_name']}")
                     continue
                 if dry_run:
@@ -691,6 +691,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         and not report.skipped_collision
         and not report.skipped_empty_result
         and not report.skipped_symlink
+        and not report.skipped_outside_jail
         and report.renamed == report.to_rename
     )
     return 0 if complete else 2
