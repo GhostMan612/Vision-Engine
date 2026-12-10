@@ -253,6 +253,10 @@ List<String> mp4Command({
     'libx264',
     '-pix_fmt',
     'yuv420p',
+    // The output is written to a sibling ".tmp" first (atomic publish), so
+    // the muxer cannot be inferred from the extension - name it explicitly.
+    '-f',
+    'mp4',
     outPath,
   ];
 }

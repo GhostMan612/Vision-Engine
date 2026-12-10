@@ -113,6 +113,7 @@ void main() {
       );
       expect(args.first, '-y');
       expect(args.last, '/tmp/out.mp4');
+      expect(args[args.indexOf('-f') + 1], 'mp4');
       expect(args[args.indexOf('-framerate') + 1], '1/3');
       expect(args[args.indexOf('-i') + 1], '/tmp/f%03d.jpg');
       expect(
