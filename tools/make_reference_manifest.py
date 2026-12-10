@@ -60,10 +60,12 @@ def build_payload() -> dict:
     return {
         "tag": "flutter-final-v2",
         "scope": (
-            "all git-tracked files except this manifest; refreshed 2026-12-04 "
-            "with line-ending-normalized SHA-256 (CRLF/LF-insensitive). Tag "
-            "flutter-final-v2 not yet created — re-freeze pending (see "
-            "vision-engine-adversarial-audit-2026-12-04.md)."
+            "all git-tracked files except this manifest; pinned with "
+            "line-ending-normalized SHA-256 (CRLF/LF-insensitive). The "
+            "frozen-reference program was RETIRED 2026-12-10 (Glenn): "
+            "Flutter is the active stack, `flutter-final` remains as the "
+            "historical tag, and no `flutter-final-v2` tag exists. This "
+            "manifest is the chain check for the current tree."
         ),
         "files": entries,
         "counts": {"files": len(entries), "bytes": total},

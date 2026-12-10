@@ -112,15 +112,14 @@ the slow-moving facts.
 
 ## Decisions still Glenn's (do not settle in a PR body)
 
-- **OSS-D2** — no LICENSE file on main. Gates every REA copy.
-- **MM-D6** — FFmpegKit migration (3 options; LGPL `full` 8.1.9 +
-  `h264_mediacodec` recommended, encoder presence untested).
-- **CV-D12** — keep or cut cloud erase. **K2-3** — Room index vs
-  filesystem scan. **D1/C9** — which Flutter apps, if any, to
-  monetize. **Frozen re-freeze vs retire.** **MP9 / delete `app/`**
-  + S6 nod. **Pilot go/no-go** after two full turns.
+- **ALL LOCKED 2026-12-10 except signing:** OSS-D2 = Apache-2.0;
+  CV-D12 = cut cloud erase (ADR-012); frozen reference = retired;
+  MP9 = deferred with a trigger; templates = wire, pipeline = keep,
+  native ExifOps = drop; release gate = harden now; MM-D6 = closed
+  (`ffmpeg_kit_flutter_new` is the migration); K2-3 = closed (filesystem
+  scan for v1). Still open: the release signing route, D1/C9, D7.
 - Full list with options: `docs/state/specs/` reconciliation spec
-  pack, packages A–R (PR #46).
+  pack, packages A–R.
 
 ## Standing rules (pointers, not copies)
 
