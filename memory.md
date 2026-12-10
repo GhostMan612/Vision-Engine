@@ -70,8 +70,12 @@ the slow-moving facts.
   far is B160V. S1 MP6 re-run accepted for B160V scope (13/13
   instrumented tests). S4 stage (b) copied/quarantined DCIM run and
   stage (c) live DCIM still unverified; G2 real-shot smoke outstanding.
-- **Moto G 5G (2025, Android 16)** — the S1 requirement device. Zero
-  device evidence on it yet. Do not claim Moto G coverage.
+- **Moto G 5G (2025, Android 16), serial `ZT4222BMWN`** — the S1
+  requirement device. First device evidence 2026-12-10: the full Flutter
+  integration suite on main `420bc4e` ran 8/9 green; the one failure was a
+  real regression (atomic MP4 output named `.mp4.tmp`, no muxer inferable),
+  fixed in #73 and re-run GREEN on the same device. Native Kotlin
+  instrumented suites are NOT claimed on it.
 - **Glenn's laptop local main is diverged at `59b21eec`.** Never reset,
   merge, or pull into it. Fresh worktrees only. No laptop work is
   pushed to the remote (checked 7 Dec ~17:42 CST); laptop work merges

@@ -2,6 +2,16 @@
 
 > Updated every session per RULES.md §4.2. Evidence > status.
 
+## Implementation record (2026-12-10, main `1d713ed`, last verified 2026-12-10)
+
+- **Moto G 5G (`ZT4222BMWN`) device evidence:** full Flutter integration suite
+  at `420bc4e` → 8/9 green; the MP4 encode failure was a real regression from
+  FF10-1 (`.mp4.tmp` output, muxer not inferable), fixed by explicit `-f mp4`
+  in #73 and re-run GREEN on the device.
+- Since the decision lock: #72 Python test gaps (recursive CLI + exact-bytes
+  golden), #73 MP4 muxer. Gates: pytest 59 passed / 3 skipped, parity GREEN,
+  reference INTACT 460.
+
 ## Implementation record (2026-12-10, main `0378ec0`, last verified 2026-12-10)
 
 - **Decision lock executed (PRs #68–#71):** Apache-2.0 LICENSE; frozen
