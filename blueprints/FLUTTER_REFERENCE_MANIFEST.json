@@ -54,7 +54,7 @@
     },
     {
       "path": "LICENSE",
-      "bytes": 11341,
+      "bytes": 11542,
       "sha256": "5ce2708049d0893fff3eae4f3aeaf9cf1537562c096864c1abb60f530cf57176"
     },
     {
@@ -249,8 +249,8 @@
     },
     {
       "path": "app/integration_test/on_device_erase_device_test.dart",
-      "bytes": 1769,
-      "sha256": "00e7a320d342755b219a8f5d15c1ce6ee17e7d75688f1ecb65fa5cb7077eafe9"
+      "bytes": 1634,
+      "sha256": "165b0dd7e5d2e2466009d46d9eb63dc148fd21298511ad03474a43e8bf65771f"
     },
     {
       "path": "app/integration_test/pipeline_device_test.dart",
@@ -284,13 +284,13 @@
     },
     {
       "path": "app/lib/features/erase/erase_screen.dart",
-      "bytes": 5377,
-      "sha256": "38563941753e78c07253f76be12f7ad8514cadfdb277ed4cb6217fb89f27cf6e"
+      "bytes": 3079,
+      "sha256": "43119900549925d4e40cd7e4096f52ab2950c911fe732a82b33c2141918bac05"
     },
     {
       "path": "app/lib/features/erase/erase_service.dart",
-      "bytes": 7052,
-      "sha256": "177830c72cc7032eb15ed24ae5af6cb12a498e4c56a650b786ece4b833eed7e4"
+      "bytes": 4134,
+      "sha256": "f1f686e8c7d21df7f256d9c05a2f0de8a81c95d28e23317cac4ec2a53e772ea9"
     },
     {
       "path": "app/lib/features/erase/tflite_mask.dart",
@@ -369,13 +369,13 @@
     },
     {
       "path": "app/lib/main.dart",
-      "bytes": 5172,
-      "sha256": "d68e6892e4234ea4228d94f3318f88d8460d3c76bbf29833e79e882f435e8c29"
+      "bytes": 5155,
+      "sha256": "ffc5ed9804a3a9c1cb71d787b62b542dd6be09428669ae5a280754489a6eb46a"
     },
     {
       "path": "app/lib/settings_store.dart",
-      "bytes": 1946,
-      "sha256": "63c3967ee0c6d84b17ca45976581ab854b3cc39a77bbc55d531c18b7d8154805"
+      "bytes": 1467,
+      "sha256": "50da73dff57b286124267765b04fb8dc3202f0967b0502b60fd0490d8b300397"
     },
     {
       "path": "app/pubspec.lock",
@@ -394,8 +394,8 @@
     },
     {
       "path": "app/test/erase_service_test.dart",
-      "bytes": 5826,
-      "sha256": "28566a77de68802346cf866527c9142b20e4997d0f075c7d3cce1dc628bbc214"
+      "bytes": 2775,
+      "sha256": "e0ee29e9c9f0e4dcafdcd08aa62a1ff72dd187ac03971c11ceadf8fb011d6304"
     },
     {
       "path": "app/test/lister_test.dart",
@@ -559,8 +559,8 @@
     },
     {
       "path": "blueprints/decisions/ADR-007-phase4-4a-eraser.md",
-      "bytes": 1462,
-      "sha256": "ef1d2aa397408a0fa8e3b118d0d9d630c99806e89394cbe2b058a6164215a997"
+      "bytes": 1495,
+      "sha256": "d070f661a2828799819fe97d91e97373eaa8f82588ac34ed3a9002db803ee425"
     },
     {
       "path": "blueprints/decisions/ADR-008-phase4-4c-slideshow.md",
@@ -584,7 +584,7 @@
     },
     {
       "path": "blueprints/decisions/ADR-012-cloud-erase-cut-dcim-path.md",
-      "bytes": 1381,
+      "bytes": 1407,
       "sha256": "2d859dd91479dea536899bdcfe3f6e98835871e3c8e3c9fe8022c3b7bd171e67"
     },
     {
@@ -2310,6 +2310,6 @@
   ],
   "counts": {
     "files": 461,
-    "bytes": 35055775
+    "bytes": 35047137
   }
 }

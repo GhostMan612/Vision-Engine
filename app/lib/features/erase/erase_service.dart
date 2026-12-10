@@ -7,70 +7,20 @@ import 'dart:typed_data';
 
 import 'package:image/image.dart';
 
-import '../../settings_store.dart';
 import 'erase_models.dart';
 import 'tflite_mask.dart';
 
 export 'erase_models.dart';
 export 'tflite_mask.dart';
 
-typedef EraseFn = Future<Uint8List?> Function(String endpoint, Uint8List inBytes);
-
-enum EraseEngine { onDevice, cloud }
-
 class EraseService {
-  EraseService({
-    required this.settings,
-    EraseFn? eraseFn,
-    MaskFn? maskFn,
-    this.engine = EraseEngine.onDevice,
-    this.modelSide = 256,
-  })  : _eraseFn = eraseFn ?? _defaultErase,
-        _maskFn = maskFn ?? tfliteMask;
+  EraseService({MaskFn? maskFn, this.modelSide = 256})
+      : _maskFn = maskFn ?? tfliteMask;
 
-  final SettingsStore settings;
-  final EraseFn _eraseFn;
   final MaskFn _maskFn;
-  final EraseEngine engine;
   final int modelSide;
 
-  static Future<Uint8List?> _defaultErase(
-    String endpoint,
-    Uint8List bytes,
-  ) async {
-    final HttpClient client = HttpClient();
-    try {
-      final HttpClientRequest request =
-          await client.postUrl(Uri.parse(endpoint));
-      request.headers.set(HttpHeaders.contentTypeHeader, ContentType.binary.toString());
-      request.add(bytes);
-      final HttpClientResponse response = await request.close();
-      if (response.statusCode != HttpStatus.ok) {
-        return null;
-      }
-      final List<int> out = await response.fold<List<int>>(
-        <int>[],
-        (List<int> a, List<int> b) => a..addAll(b),
-      );
-      return Uint8List.fromList(out);
-    } finally {
-      client.close();
-    }
-  }
-
-  Future<EraseReceipt> eraseBackground(
-    String path, {
-    bool? consent,
-    EraseEngine? engine,
-  }) async {
-    final EraseEngine selected = engine ?? this.engine;
-    if (selected == EraseEngine.cloud) {
-      return _eraseCloud(path, consent);
-    }
-    return _eraseOnDevice(path);
-  }
-
-  Future<EraseReceipt> _eraseOnDevice(String path) async {
+  Future<EraseReceipt> eraseBackground(String path) async {
     try {
       final Uint8List sourceBytes = await File(path).readAsBytes();
       final Image? original = _decodeImage(sourceBytes);
@@ -147,52 +97,6 @@ class EraseService {
         changed: false,
         verified: false,
         warnings: <String>['on-device erase failed: $e'],
-      );
-    }
-  }
-
-  Future<EraseReceipt> _eraseCloud(String path, bool? consent) async {
-    final File source = File(path);
-    final String endpoint = settings.eraserEndpoint.trim();
-    if (endpoint.isEmpty) {
-      return const EraseReceipt(
-        changed: false,
-        verified: false,
-        warnings: <String>['no endpoint configured — set one in Settings'],
-      );
-    }
-    final bool allowed = consent ?? settings.eraserConsent;
-    if (!allowed) {
-      return const EraseReceipt(
-        changed: false,
-        verified: false,
-        warnings: <String>['consent required — enable Eraser in Settings'],
-      );
-    }
-    try {
-      final Uint8List inBytes = await source.readAsBytes();
-      final Uint8List? out = await _eraseFn(endpoint, inBytes);
-      if (out == null || out.isEmpty) {
-        return const EraseReceipt(
-          changed: false,
-          verified: false,
-          warnings: <String>['endpoint returned no image; source untouched'],
-        );
-      }
-      final int dot = path.lastIndexOf('.');
-      final String ext = dot < 0 ? '' : path.substring(dot);
-      final String target = _editPath(path, ext);
-      File(target).writeAsBytesSync(out);
-      return EraseReceipt(
-        changed: true,
-        verified: File(target).existsSync(),
-        outPath: target,
-      );
-    } catch (_) {
-      return const EraseReceipt(
-        changed: false,
-        verified: false,
-        warnings: <String>['offline or request failed; source untouched'],
       );
     }
   }
