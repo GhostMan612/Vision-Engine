@@ -28,6 +28,14 @@ class _RenameScreenState extends State<RenameScreen> {
   RenameReport? _plan;
   String _log = 'Dry-run is the default. Nothing changes until Execute.';
   String? _manifestPath;
+  String _mode = 'prefixes';
+  final TextEditingController _suffixCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _suffixCtrl.dispose();
+    super.dispose();
+  }
 
   void _seed() {
     final Map<String, List<int>> seeds = <String, List<int>>{
@@ -51,11 +59,16 @@ class _RenameScreenState extends State<RenameScreen> {
   }
 
   void _preview() {
-    final RenameReport plan = widget.adapter.preview(
-      prefixes: widget.settings.prefixes,
-      caseSensitive: widget.settings.caseSensitive,
-      recursive: widget.settings.recursive,
-    );
+    final RenameReport plan = _mode == 'templates'
+        ? widget.adapter.previewTemplates(
+            recursive: widget.settings.recursive,
+            suffix: _suffixCtrl.text.trim(),
+          )
+        : widget.adapter.preview(
+            prefixes: widget.settings.prefixes,
+            caseSensitive: widget.settings.caseSensitive,
+            recursive: widget.settings.recursive,
+          );
     setState(() {
       _plan = plan;
       _log = 'Scanned=${plan.scanned} to_rename=${plan.toRename} '
@@ -116,6 +129,30 @@ class _RenameScreenState extends State<RenameScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
+          DropdownButtonFormField<String>(
+            initialValue: _mode,
+            decoration: const InputDecoration(labelText: 'Plan mode'),
+            items: const <DropdownMenuItem<String>>[
+              DropdownMenuItem(
+                value: 'prefixes',
+                child: Text('Strip camera prefixes'),
+              ),
+              DropdownMenuItem(
+                value: 'templates',
+                child: Text('Timestamp template (yyyyMMdd_HHmmss)'),
+              ),
+            ],
+            onChanged: (String? v) =>
+                setState(() => _mode = v ?? 'prefixes'),
+          ),
+          if (_mode == 'templates')
+            TextField(
+              controller: _suffixCtrl,
+              decoration: const InputDecoration(
+                labelText: 'Template suffix (optional)',
+              ),
+            ),
+          const SizedBox(height: 8),
           Wrap(
             spacing: 8,
             runSpacing: 8,

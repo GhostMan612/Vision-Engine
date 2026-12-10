@@ -119,6 +119,26 @@ class LocalRenameAdapter {
     );
   }
 
+  RenameReport previewTemplates({
+    required bool recursive,
+    String suffix = '',
+    DateTime? now,
+  }) {
+    final List<RenameEntry> entries = listEntries(recursive: recursive);
+    final Set<String> existing = <String>{};
+    for (final RenameEntry entry in entries) {
+      if (!entry.isDir && (entry.isFile || entry.isSymlink)) {
+        existing.add(entry.path);
+      }
+    }
+    return buildTemplates(
+      entries: entries,
+      existingPaths: existing,
+      now: now,
+      suffix: suffix,
+    );
+  }
+
   ExecuteResult execute(RenameReport report) {
     int renamed = 0;
     int skipped = 0;

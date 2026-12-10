@@ -26,12 +26,16 @@ void main() {
     try {
       await tester.pumpWidget(
         MaterialApp(
-          home: RenameScreen(
-            adapter: LocalRenameAdapter(dir),
-            settings: settings,
+          home: Scaffold(
+            body: RenameScreen(
+              adapter: LocalRenameAdapter(dir),
+              settings: settings,
+            ),
           ),
         ),
       );
+      await tester.ensureVisible(find.text('Preview'));
+      await tester.pump();
       await tester.tap(find.text('Preview'));
       await tester.pump();
       expect(find.text('IMG_demo_a.jpg -> demo_a.jpg'), findsOneWidget);
