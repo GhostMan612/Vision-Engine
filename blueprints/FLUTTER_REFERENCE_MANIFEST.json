@@ -279,8 +279,8 @@
     },
     {
       "path": "app/lib/features/erase/erase_screen.dart",
-      "bytes": 5248,
-      "sha256": "db769bbfc7a367b4115bd26c778796aabac915f24870abdff4725e9b2045017d"
+      "bytes": 5209,
+      "sha256": "38563941753e78c07253f76be12f7ad8514cadfdb277ed4cb6217fb89f27cf6e"
     },
     {
       "path": "app/lib/features/erase/erase_service.dart",
@@ -339,8 +339,8 @@
     },
     {
       "path": "app/lib/features/slideshow/slideshow_screen.dart",
-      "bytes": 6609,
-      "sha256": "0e444375ef77402c2cb524d668d6d29450aaf9fc436fb45c2eab264d5c1832f9"
+      "bytes": 6849,
+      "sha256": "2e52205624facbda24b2c9c924be87b6aa062551796d58b4c10042b656b7d00c"
     },
     {
       "path": "app/lib/features/slideshow/slideshow_service.dart",
@@ -364,8 +364,8 @@
     },
     {
       "path": "app/lib/main.dart",
-      "bytes": 4010,
-      "sha256": "7c4fb24e9b08e019304b88c9c3cec271fe14392d5cec91530d62813503a2ab4c"
+      "bytes": 5172,
+      "sha256": "d68e6892e4234ea4228d94f3318f88d8460d3c76bbf29833e79e882f435e8c29"
     },
     {
       "path": "app/lib/settings_store.dart",
@@ -439,8 +439,8 @@
     },
     {
       "path": "app/test/widget_test.dart",
-      "bytes": 1486,
-      "sha256": "1a1342a90fe015b4983a661a69852297bf109f225dff5bb06b6b8dbf080f57ff"
+      "bytes": 2053,
+      "sha256": "838ced2e324ec5b332c10c39e2b2e8a2a38fb8a69c33cac6edb1f8e8c927f1ae"
     },
     {
       "path": "blueprints/ARCHITECTURE.md",
@@ -2249,7 +2249,7 @@
     },
     {
       "path": "tests/test_parity.py",
-      "bytes": 2788,
+      "bytes": 2867,
       "sha256": "08bbe517541c230158044f100cdc14e96c0edf554ca657024a521104d62da70c"
     },
     {
@@ -2300,6 +2300,6 @@
   ],
   "counts": {
     "files": 459,
-    "bytes": 35030300
+    "bytes": 35032309
   }
 }

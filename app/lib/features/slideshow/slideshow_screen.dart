@@ -60,7 +60,18 @@ class _SlideshowScreenState extends State<SlideshowScreen> {
         outPath: out,
         durationMs: _durationMs,
       );
-      final String reRead = await MetadataAdapter().probePhoto(r.outPath).then((PhotoResult p) => p.status.name);
+      String reRead = 'n/a';
+      if (r.outPath.isNotEmpty && File(r.outPath).existsSync()) {
+        try {
+          final PhotoResult p = await MetadataAdapter().probePhoto(r.outPath);
+          reRead = p.status.name;
+        } catch (_) {
+          reRead = 'probe failed';
+        }
+      }
+      if (!mounted) {
+        return;
+      }
       setState(() {
         _receipt = r;
         _log.insert(

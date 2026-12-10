@@ -98,9 +98,8 @@ class _EraseScreenState extends State<EraseScreen> {
         padding: const EdgeInsets.all(16),
         children: <Widget>[
           const Text(
-            'Consent-gated eraser (ADR-007). Writes an `_edit` copy beside '
-            'the source by default; the source is untouched unless you '
-            'replace in place.',
+            'Consent-gated eraser (ADR-007). The source is never modified: '
+            'the result is written as an `_edit` copy beside it.',
             style: TextStyle(fontStyle: FontStyle.italic),
           ),
           const SizedBox(height: 8),
