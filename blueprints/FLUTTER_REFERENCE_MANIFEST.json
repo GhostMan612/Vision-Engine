@@ -1444,8 +1444,8 @@
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/meta/ExifOps.kt",
-      "bytes": 4862,
-      "sha256": "fee6afe7e7fff9c16d50d0474d89799d4fb791dd2dc6206350dd776eb0dda0b9"
+      "bytes": 4888,
+      "sha256": "0e2c9aef0667a77c073b3737fcb831851e9335d021d55b00efc34647b6747353"
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/meta/ExifReader.kt",
@@ -1454,8 +1454,8 @@
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/meta/VideoReader.kt",
-      "bytes": 5245,
-      "sha256": "ce02ce00ec98c3eee6baf8fdaf1f1e84fe970281cc7335a53e7ef61c76cf92b6"
+      "bytes": 5675,
+      "sha256": "9826a54b04df9be4fd93cbcd73e64eb8e52f3ddafbd5ddadfb6a961b0d41286b"
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/pipeline/MediaPipeline.kt",
@@ -1514,8 +1514,8 @@
     },
     {
       "path": "native/vision-android/src/test/kotlin/com/visionengine/android/meta/ExifOpsTest.kt",
-      "bytes": 3267,
-      "sha256": "9c7bd27970064ff20c371da4c955ffe6ea058a17a845caad8e3e697dd5f2a85e"
+      "bytes": 3939,
+      "sha256": "452644607d142cde8cae1fd65f8c7eea53f3aa7baf4cdd886dbdec081de2745f"
     },
     {
       "path": "native/vision-android/src/test/kotlin/com/visionengine/android/meta/ExifReaderTest.kt",
@@ -1534,8 +1534,8 @@
     },
     {
       "path": "native/vision-android/src/test/kotlin/com/visionengine/android/meta/VideoReaderTest.kt",
-      "bytes": 4909,
-      "sha256": "dce8f9cc673b7b56c9daf14e34539e6ce383b71d3aca34254aa26c3b28321ba3"
+      "bytes": 5974,
+      "sha256": "73ce3a21f2b16d3d1aa650243d27c44361dd8f16767cb756875081746ffae5f6"
     },
     {
       "path": "native/vision-android/src/test/kotlin/com/visionengine/android/pipeline/CorruptImageStrictLegacyGraphicsTest.kt",
@@ -2295,6 +2295,6 @@
   ],
   "counts": {
     "files": 458,
-    "bytes": 35020841
+    "bytes": 35023034
   }
 }

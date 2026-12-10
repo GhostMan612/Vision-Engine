@@ -72,6 +72,27 @@ class ExifOpsTest {
         assertEquals("6", exif.getAttribute(ExifInterface.TAG_ORIENTATION))
     }
 
+    @Test
+    fun unparseableDateTimeReturnsNullInsteadOfCrashing() {
+        assertNull(ExifOps.shiftTimestamp("not a date", 90))
+        assertNull(ExifOps.shiftTimestamp("", 90))
+        assertEquals(
+            "2026:09:14 14:05:23",
+            ExifOps.shiftTimestamp("2026:09:14 12:35:23", 90),
+        )
+    }
+
+    @Test
+    fun failedSaveReportsNoChange() {
+        val file = stage()
+        val exif = ExifInterface(file.absolutePath)
+        file.delete()
+        val result = ExifOps.setOrientation(exif, 6)
+        assertFalse(result.changed)
+        assertFalse(result.verified)
+        assertTrue(result.warnings.any { it.contains("save failed") })
+    }
+
     private fun shiftExpected(raw: String?, minutes: Long): String {
         val date = SimpleDateFormat("yyyy:MM:dd HH:mm:ss", Locale.US).parse(raw!!)
         return SimpleDateFormat("yyyy:MM:dd HH:mm:ss", Locale.US).format(

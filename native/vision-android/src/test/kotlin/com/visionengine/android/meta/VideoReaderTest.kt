@@ -86,6 +86,36 @@ class VideoReaderTest {
     }
 
     @Test
+    fun androidTrailingSlashAndAltitudeLocationParses() {
+        val result = VideoReader.readVideo(
+            scripted(
+                MediaMetadataRetriever.METADATA_KEY_DURATION to "1000",
+                MediaMetadataRetriever.METADATA_KEY_LOCATION to
+                    "+37.7749-122.4194+0123/",
+            ),
+            10L,
+            "video/mp4",
+        )
+        assertTrue(result.warnings.isEmpty())
+        assertEquals(37.7749, result.meta.locationLatitude.value!!, 1e-9)
+        assertEquals(-122.4194, result.meta.locationLongitude.value!!, 1e-9)
+    }
+
+    @Test
+    fun outOfRangeLocationWarnsInsteadOfLying() {
+        val result = VideoReader.readVideo(
+            scripted(
+                MediaMetadataRetriever.METADATA_KEY_DURATION to "1000",
+                MediaMetadataRetriever.METADATA_KEY_LOCATION to "+200.0+0.0",
+            ),
+            10L,
+            "video/mp4",
+        )
+        assertNull(result.meta.locationLatitude.value)
+        assertTrue(result.warnings.any { it.contains("out of range") })
+    }
+
+    @Test
     fun junkDurationAndRotationWarn() {
         val result = VideoReader.readVideo(
             scripted(

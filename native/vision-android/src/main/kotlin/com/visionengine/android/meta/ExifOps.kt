@@ -62,8 +62,7 @@ object ExifOps {
             ExifInterface.TAG_DATETIME_DIGITIZED
         }
         exif.setAttribute(tag, shifted)
-        val result = writeAndVerify(exif, tag, shifted)
-        return result.copy(changed = true)
+        return writeAndVerify(exif, tag, shifted)
     }
 
     fun stripGps(exif: ExifInterface): ExifWriteResult {
@@ -93,8 +92,12 @@ object ExifOps {
         return writeAndVerify(exif, ExifInterface.TAG_ORIENTATION, orientation.toString())
     }
 
-    private fun shiftTimestamp(raw: String, minutes: Long): String? {
-        val date = SimpleDateFormat(DATE_FORMAT, Locale.US).parse(raw) ?: return null
+    internal fun shiftTimestamp(raw: String, minutes: Long): String? {
+        val date = try {
+            SimpleDateFormat(DATE_FORMAT, Locale.US).parse(raw)
+        } catch (e: java.text.ParseException) {
+            null
+        } ?: return null
         val shifted = date.time + minutes * MINUTES_PER_HOUR * 1000L
         return SimpleDateFormat(DATE_FORMAT, Locale.US).format(java.util.Date(shifted))
     }
@@ -109,7 +112,7 @@ object ExifOps {
             exif.saveAttributes()
         } catch (e: IOException) {
             return ExifWriteResult(
-                changed = expected != null,
+                changed = false,
                 verified = false,
                 warnings = listOf("save failed: ${e.message}"),
             )
@@ -123,6 +126,6 @@ object ExifOps {
         if (!verified) {
             warnings.add("read-back mismatch on $tag: expected=$expected actual=$actual")
         }
-        return ExifWriteResult(changed = expected != null, verified = verified, warnings = warnings)
+        return ExifWriteResult(changed = verified, verified = verified, warnings = warnings)
     }
 }
