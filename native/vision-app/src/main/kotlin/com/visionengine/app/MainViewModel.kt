@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import java.io.IOException
 
 data class AppUiState(
@@ -28,7 +29,11 @@ data class AppUiState(
     val ready: Boolean = true,
 )
 
-class MainViewModel(private val store: GrantStore) : ViewModel() {
+class MainViewModel(
+    private val store: GrantStore,
+    private val discoveryFactory: (ContentResolver) -> SafDiscovery =
+        { resolver -> SafDiscovery.withResolver(resolver) },
+) : ViewModel() {
     private val _uiState = MutableStateFlow(AppUiState())
     val uiState: StateFlow<AppUiState> = _uiState.asStateFlow()
 
@@ -45,8 +50,26 @@ class MainViewModel(private val store: GrantStore) : ViewModel() {
     private val _pickFailure = MutableStateFlow<String?>(null)
     val pickFailure: StateFlow<String?> = _pickFailure.asStateFlow()
 
-    fun refreshHealth(resolver: ContentResolver) {
+    suspend fun refreshHealth(resolver: ContentResolver) {
         _persistedUris.value = persistedGrantUris(resolver)
+        val nowMs = System.currentTimeMillis()
+        for (entry in store.entries.first()) {
+            if (entry.uri !in _persistedUris.value) {
+                continue
+            }
+            val healthy = try {
+                withContext(Dispatchers.IO) {
+                    discoveryFactory(resolver).discover(Uri.parse(entry.uri))
+                }.warnings.isEmpty()
+            } catch (e: Exception) {
+                false
+            }
+            if (healthy) {
+                store.markHealthy(entry.uri, nowMs)
+            } else {
+                store.markUnhealthy(entry.uri)
+            }
+        }
     }
 
     suspend fun handlePickedFolder(treeUri: Uri, resolver: ContentResolver) {
