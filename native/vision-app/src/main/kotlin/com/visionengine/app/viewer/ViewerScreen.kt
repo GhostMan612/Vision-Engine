@@ -138,6 +138,12 @@ fun ViewerScreen(
                         "  Videos: " + currentCounts.videos +
                         "  Unsupported: " + currentCounts.unsupported,
                 )
+                for (warning in currentCounts.warnings) {
+                    Text(
+                        text = warning,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
             }
             if (loading && records.isEmpty()) {
                 Text(text = "Loading...")

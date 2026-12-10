@@ -221,7 +221,10 @@ class RenamerViewModel(
             return false
         }
         treeDocumentId = docId
-        val outcome = discoveryFactory(resolver).discover(treeUri)
+        // ContentResolver queries are blocking binder I/O - never on Main.
+        val outcome = withContext(Dispatchers.IO) {
+            discoveryFactory(resolver).discover(treeUri)
+        }
         lastOutcome = outcome
         val photos = outcome.sources.count { it.kind == MediaKind.photo }
         val videos = outcome.sources.count { it.kind == MediaKind.video }
