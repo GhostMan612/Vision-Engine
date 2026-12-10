@@ -39,53 +39,66 @@ class ThumbnailCache(
     val maxEntries: Int = 100,
     val maxBytes: Long = 32L * 1024L * 1024L,
 ) {
+    private val lock = Any()
     private val entries = HashMap<String, CachedThumb>()
     private val order = mutableListOf<String>()
-    var hits: Int = 0
-        private set
-    var misses: Int = 0
-        private set
-    var evictions: Int = 0
-        private set
+    private var hitCount: Int = 0
+    private var missCount: Int = 0
+    private var evictionCount: Int = 0
+
+    val hits: Int
+        get() = synchronized(lock) { hitCount }
+
+    val misses: Int
+        get() = synchronized(lock) { missCount }
+
+    val evictions: Int
+        get() = synchronized(lock) { evictionCount }
 
     val length: Int
-        get() = entries.size
+        get() = synchronized(lock) { entries.size }
 
     val currentBytes: Long
-        get() {
-            var total = 0L
-            for (entry in entries.values) {
-                total += entry.byteSize
-            }
-            return total
-        }
+        get() = synchronized(lock) { bytesLocked() }
 
-    fun get(key: String): CachedThumb? {
+    private fun bytesLocked(): Long {
+        var total = 0L
+        for (entry in entries.values) {
+            total += entry.byteSize
+        }
+        return total
+    }
+
+    fun get(key: String): CachedThumb? = synchronized(lock) {
         val hit = entries[key]
         if (hit == null) {
-            misses += 1
-            return null
+            missCount += 1
+            return@synchronized null
         }
-        hits += 1
+        hitCount += 1
         order.remove(key)
         order.add(key)
-        return hit
+        hit
     }
 
     fun put(thumb: CachedThumb) {
-        order.remove(thumb.key)
-        entries.remove(thumb.key)
-        entries[thumb.key] = thumb
-        order.add(thumb.key)
-        while (entries.size > maxEntries || currentBytes > maxBytes) {
-            val oldest = order.removeAt(0)
-            entries.remove(oldest)
-            evictions += 1
+        synchronized(lock) {
+            order.remove(thumb.key)
+            entries.remove(thumb.key)
+            entries[thumb.key] = thumb
+            order.add(thumb.key)
+            while (entries.size > maxEntries || bytesLocked() > maxBytes) {
+                val oldest = order.removeAt(0)
+                entries.remove(oldest)
+                evictionCount += 1
+            }
         }
     }
 
     fun clear() {
-        entries.clear()
-        order.clear()
+        synchronized(lock) {
+            entries.clear()
+            order.clear()
+        }
     }
 }

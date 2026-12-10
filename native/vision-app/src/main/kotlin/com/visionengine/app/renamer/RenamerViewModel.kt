@@ -152,7 +152,14 @@ class RenamerViewModel(
             return
         }
         _grantLost.value = false
-        if (discoverGrant(folder, resolver)) {
+        val discovered = try {
+            discoverGrant(folder, resolver)
+        } catch (e: SecurityException) {
+            _grantLost.value = true
+            _error.value = "Vision lost access to this folder."
+            false
+        }
+        if (discovered) {
             scanResumableManifests()
         }
     }
@@ -182,7 +189,14 @@ class RenamerViewModel(
         _skippedRows.value = emptyList()
         _previewFresh.value = false
         val folder = FolderState(grant, GrantState.HEALTHY, null, emptyList())
-        if (discoverGrant(folder, resolver)) {
+        val discovered = try {
+            discoverGrant(folder, resolver)
+        } catch (e: SecurityException) {
+            _grantLost.value = true
+            _error.value = "Vision lost access to this folder."
+            false
+        }
+        if (discovered) {
             scanResumableManifests()
         }
     }
@@ -301,6 +315,11 @@ class RenamerViewModel(
             _error.value = "Nothing to execute."
             return
         }
+        if (_grantLost.value) {
+            _error.value =
+                "Vision lost access to this folder. Re-pick it first."
+            return
+        }
         if (!finalRunLock.tryLock()) {
             return
         }
@@ -322,6 +341,30 @@ class RenamerViewModel(
     ) {
         val backend = backendFactory(resolver)
         val (ordered, cyclic) = executionOrder(report.planned)
+        // Preflight BEFORE any mutation: one enumeration up front turns a
+        // half-executed batch into an actionable refusal. Chain destinations
+        // that another pending op vacates are not conflicts.
+        val existingNames = try {
+            withContext(Dispatchers.IO) {
+                backend.existingNames(grant.uri, docId)
+            }
+        } catch (e: SecurityException) {
+            _grantLost.value = true
+            _error.value =
+                "Vision lost access to this folder. Re-pick it to restore access."
+            return
+        } catch (e: Exception) {
+            null
+        }
+        if (existingNames != null) {
+            val conflicts = preflightConflicts(ordered + cyclic, existingNames)
+            if (conflicts.isNotEmpty()) {
+                _error.value =
+                    "Preflight: cannot start, target name(s) already exist: " +
+                        conflicts.joinToString("; ")
+                return
+            }
+        }
         // The manifest is written BEFORE any rename, with every row
         // `planned`, so a crash mid-batch still leaves a manifest
         // that names what was attempted. If even the planned manifest
@@ -397,6 +440,12 @@ class RenamerViewModel(
             }
             _previewFresh.value = false
             invalidateSnapshot()
+            if (e is SecurityException) {
+                _grantLost.value = true
+                _error.value =
+                    "Vision lost access to this folder. Re-pick it to restore access."
+                return
+            }
             _error.value =
                 "Batch interrupted — completed renames stay in the " +
                     "manifest for undo."
@@ -486,6 +535,11 @@ class RenamerViewModel(
         val docId = treeDocumentId
         if (file == null || grant == null || docId == null) {
             _error.value = "No manifest — nothing to undo."
+            return
+        }
+        if (_grantLost.value) {
+            _error.value =
+                "Vision lost access to this folder. Re-pick it first."
             return
         }
         if (_executing.value) {

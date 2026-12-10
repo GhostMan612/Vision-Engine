@@ -12,6 +12,7 @@ import androidx.exifinterface.media.ExifInterface
 import com.visionengine.core.ExtractStatus
 import java.io.File
 import java.io.FileInputStream
+import kotlin.coroutines.cancellation.CancellationException
 
 class AndroidMetadataExtractor(
     private val resolver: ContentResolver,
@@ -30,6 +31,8 @@ class AndroidMetadataExtractor(
         return try {
             val exif = ExifInterface(path)
             ExifReader.readPhoto(exif, file.length(), mime)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             PhotoResult(
                 emptyPhoto(),
@@ -51,6 +54,8 @@ class AndroidMetadataExtractor(
                 ExtractStatus.unreadable,
                 listOf("UNREADABLE: no descriptor"),
             )
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             PhotoResult(
                 emptyPhoto(),
@@ -73,6 +78,8 @@ class AndroidMetadataExtractor(
         return try {
             try {
                 retriever.setDataSource(path)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 return VideoResult(
                     emptyVideo(),
@@ -80,11 +87,13 @@ class AndroidMetadataExtractor(
                     listOf("UNREADABLE"),
                 )
             }
-            VideoReader.readVideo(
-                { key -> retriever.extractMetadata(key) },
-                file.length(),
-                mime,
-            )
+            guardedVideoRead {
+                VideoReader.readVideo(
+                    { key -> retriever.extractMetadata(key) },
+                    file.length(),
+                    mime,
+                )
+            }
         } finally {
             try {
                 retriever.release()
@@ -104,6 +113,8 @@ class AndroidMetadataExtractor(
     ): VideoResult {
         val descriptor = try {
             openDescriptor(uri)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             null
         } ?: return VideoResult(
@@ -115,6 +126,8 @@ class AndroidMetadataExtractor(
         return try {
             try {
                 retriever.setDataSource(descriptor.fileDescriptor)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 return VideoResult(
                     emptyVideo(),
@@ -122,11 +135,13 @@ class AndroidMetadataExtractor(
                     listOf("UNREADABLE"),
                 )
             }
-            VideoReader.readVideo(
-                { key -> retriever.extractMetadata(key) },
-                sizeBytes,
-                mime,
-            )
+            guardedVideoRead {
+                VideoReader.readVideo(
+                    { key -> retriever.extractMetadata(key) },
+                    sizeBytes,
+                    mime,
+                )
+            }
         } finally {
             try {
                 retriever.release()
@@ -145,5 +160,19 @@ class AndroidMetadataExtractor(
                 )
             }
         }
+    }
+}
+
+internal fun guardedVideoRead(block: () -> VideoResult): VideoResult {
+    return try {
+        block()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        VideoResult(
+            emptyVideo(),
+            ExtractStatus.unreadable,
+            listOf("UNREADABLE: ${e.message ?: e.javaClass.simpleName}"),
+        )
     }
 }

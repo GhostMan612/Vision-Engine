@@ -2,6 +2,20 @@
 
 > Updated every session per RULES.md §4.2. Evidence > status.
 
+## Implementation record (2026-12-08, main `8926e5f`, last verified 2026-12-08)
+
+- **P1 native hardening (2 PRs, merged 2026-12-08):** #55 synchronized
+  `ThumbnailCache`, bounded photo reads on both file/SAF paths, guarded video
+  metadata reads (page no longer aborts) + cancellation rethrow; #57 batch
+  preflight before mutation, grant-loss guards (execute/undo/preflight/
+  discovery -> `grantLost`, never an uncaught SecurityException), viewer
+  restore records a terminal status instead of stranding ready+null, and a
+  pre-existing flaky viewer test made deterministic.
+- **Final-main gates after P1:** Python 47 passed / 3 skipped; parity GREEN;
+  reference INTACT 432 (`--check` exit 0); rename_core 42/42; metadata_core
+  25/25; media_library 17/17; `flutter analyze` clean, `flutter test` 86/86;
+  native JVM 282 tests / 40 suites + `:vision-app:assembleDebug` SUCCESSFUL.
+
 ## Implementation record (2026-12-08, main `dfedc14`, last verified 2026-12-08)
 
 - **P0 remediation campaign (3 PRs, merged 2026-12-08):** #52 Python undo

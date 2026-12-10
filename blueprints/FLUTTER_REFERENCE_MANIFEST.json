@@ -64,8 +64,8 @@
     },
     {
       "path": "SESSION_HANDOFF.md",
-      "bytes": 29568,
-      "sha256": "95349448e0a3fc9d60d8ec1d77428f1cab43a84f53ae18dd7f72930551543c0d"
+      "bytes": 30046,
+      "sha256": "9cc3487f7f3df28322640333251b2ec1033aa51a3e89d8061680ad56347ca449"
     },
     {
       "path": "VISION_ENGINE_OVERLAY_README.md",
@@ -464,8 +464,8 @@
     },
     {
       "path": "blueprints/CURRENT_STATE.md",
-      "bytes": 29871,
-      "sha256": "e752d9be4f9543cb26ea5448f186a7282103eee3029e7dc8d85fe6227fbf44ad"
+      "bytes": 30771,
+      "sha256": "d629c3ddc073ffa19b369083981018c623b630669fbac6826a087f93dc6d559b"
     },
     {
       "path": "blueprints/FLUTTER_REFERENCE_BASELINE.md",
@@ -791,156 +791,6 @@
       "path": "docs/parity-mp8.md",
       "bytes": 11505,
       "sha256": "7bd6acc2cbb029f53181deae7135c6c3389b82db09f1e412b7c1e5730c5e6941"
-    },
-    {
-      "path": "docs/rea/README.md",
-      "bytes": 17536,
-      "sha256": "5be4769dfd7b62f59cd963eb0e12c697837274a202905c1b76ab1321db6621d9"
-    },
-    {
-      "path": "docs/rea/specs/a1-rename-truth-saf-rename.md",
-      "bytes": 6586,
-      "sha256": "4fcb905b6bcf1dfd8140ebd9af569925b798079d6fc3dff8161f80dbbcb928f2"
-    },
-    {
-      "path": "docs/rea/specs/a10-api-level-storage-adaptation.md",
-      "bytes": 3408,
-      "sha256": "da3cf1873d1de057382d3fd442f5db4ca25af09e575473fedd7376ba62d74990"
-    },
-    {
-      "path": "docs/rea/specs/a11-metadata-stack-safe-wrappers.md",
-      "bytes": 3974,
-      "sha256": "f0f5fcea8ff66f3631c815750be546e5cfac1debe3e036dd31501ed97e165de2"
-    },
-    {
-      "path": "docs/rea/specs/a12-grant-flow-hardening.md",
-      "bytes": 3162,
-      "sha256": "5662bbd5faa58cf236c2ba2aac187b35ce206e3ea3b5cc88cd3e3c74977fa6a8"
-    },
-    {
-      "path": "docs/rea/specs/a13-move-ladder-deferred.md",
-      "bytes": 2921,
-      "sha256": "53f8361850e9a7e68910594b058841935c9a15a4a7f24f3062bcf37a02a4cedc"
-    },
-    {
-      "path": "docs/rea/specs/a14-undo-verbs-shared-filename-flow.md",
-      "bytes": 2637,
-      "sha256": "99a428c534b8379691fe1e75d3fea6848434461d4e5b7002dbfdbe4198bddba3"
-    },
-    {
-      "path": "docs/rea/specs/a15-ffmpegkit-migration-decision.md",
-      "bytes": 4133,
-      "sha256": "93d3e3bd5824fab086eff3278b91addd86ad2b1a5a3c524987ad4a77df24d3d7"
-    },
-    {
-      "path": "docs/rea/specs/a16-cloud-erase-hardening.md",
-      "bytes": 3562,
-      "sha256": "d8c565faba41018eb6f79be7892f6bf18147f35100916626d461f9ac6a27bbf0"
-    },
-    {
-      "path": "docs/rea/specs/a19-collection-index-decision.md",
-      "bytes": 2860,
-      "sha256": "92b21791b50e84e51008d1f48c1383822bda86943ce6e0fc25900c4b406d639e"
-    },
-    {
-      "path": "docs/rea/specs/a2-saf-rename-architecture.md",
-      "bytes": 3785,
-      "sha256": "84c38ccc1de69d02bb8581f4f77bb08f03c5f5acfea47858a0907ccdf5d248fc"
-    },
-    {
-      "path": "docs/rea/specs/a3-bulk-rename-pattern-language.md",
-      "bytes": 6239,
-      "sha256": "e87101c4ae7d8142e3461d69fbb86d730d1f71ea2e17f9991dbb049417182340"
-    },
-    {
-      "path": "docs/rea/specs/a4-conflict-handling-name-validation.md",
-      "bytes": 4783,
-      "sha256": "22cdb4ff71ab35e47f555404f51ff44411eda9ee1a11a0becb2b61fb99350374"
-    },
-    {
-      "path": "docs/rea/specs/a5-exif-gps-strip-full.md",
-      "bytes": 9320,
-      "sha256": "b45cfdb5e06d542edd474da68c5262ff9895a5df6c8f121662e98bfb1510637a"
-    },
-    {
-      "path": "docs/rea/specs/a6-atomic-exif-writes.md",
-      "bytes": 4170,
-      "sha256": "87e4977ae63cb22d2f8ba99ffa4afdfa3fa5bcb065b02d58d318f68fd899af7f"
-    },
-    {
-      "path": "docs/rea/specs/a7-a8-slideshow-mp4-export.md",
-      "bytes": 3138,
-      "sha256": "bbdc2907134748c471cea11b947b817f23b209bb62890b1db08ec95a312fc0dc"
-    },
-    {
-      "path": "docs/rea/specs/a9-mp4-computed-edits.md",
-      "bytes": 3342,
-      "sha256": "6e7a4a8ca79efd5a9ef56be2b7229b177a5ac3c7fdaa61bba2b169ca33f5c29c"
-    },
-    {
-      "path": "docs/rea/specs/b1-pinch-zoom-pan.md",
-      "bytes": 5862,
-      "sha256": "ea31361ba75134b770152fa379e1a16b229178d722141b5bc786a61bffc62d50"
-    },
-    {
-      "path": "docs/rea/specs/b2-coil-loader-stack.md",
-      "bytes": 3690,
-      "sha256": "03b368d9758d2d9353a32fed3b632369b325d40c31c4acb4b22422bd36f744e7"
-    },
-    {
-      "path": "docs/rea/specs/b3-video-thumbnail-rotation.md",
-      "bytes": 3160,
-      "sha256": "34004e68e9e7dce59eef7741cd17ea725e925500347f873082db02c4f4781e96"
-    },
-    {
-      "path": "docs/rea/specs/b4-thumbnail-cache-identity.md",
-      "bytes": 3244,
-      "sha256": "5dcf96b07715aedccc90a5afe6890343522b2088e12513c4362e7d3dfadb4259"
-    },
-    {
-      "path": "docs/rea/specs/b5-dart-isolate-decode.md",
-      "bytes": 2946,
-      "sha256": "4fc17a7a1b7d3ce3a206db33881f617fadb27317900e2a0adf77e63efff91766"
-    },
-    {
-      "path": "docs/rea/specs/b6-gif-streaming-downsampled-decode.md",
-      "bytes": 3378,
-      "sha256": "4036a22db112b3c87efb7fe5950f68595a4acda2d01ebdf59bb014068e59fc6c"
-    },
-    {
-      "path": "docs/rea/specs/b7-editor-save-as-default.md",
-      "bytes": 2222,
-      "sha256": "5979793d179210ef258d800c762081ed8cc879c10a3e3bcc0454ea6ec821da47"
-    },
-    {
-      "path": "docs/rea/specs/b8-gallery-strip-folder-slideshow.md",
-      "bytes": 3082,
-      "sha256": "50a6d8bdeba46b62608b814cd9976177d02c856ba71b6796dcac8b35af8829ca"
-    },
-    {
-      "path": "docs/rea/specs/cv11-1-tflite-session-reuse.md",
-      "bytes": 5265,
-      "sha256": "fd4f10e913079d79d43d9241d6c7f00a4aa2fa4002287a14bf639c6acd1cc9c1"
-    },
-    {
-      "path": "docs/rea/specs/df1-atomic-dart-manifest-writes.md",
-      "bytes": 6800,
-      "sha256": "1bfd0caaedd2004920fd6922839dbf10f13e2445b282959965c3bb578cfb716e"
-    },
-    {
-      "path": "docs/rea/specs/g10-1-jankstats-frame-measurement.md",
-      "bytes": 3750,
-      "sha256": "7728af3f6d298c275eddc50386b630c0376f358f4de3cd300d2db6e13819c5cc"
-    },
-    {
-      "path": "docs/rea/specs/perf-1-device-performance-baseline.md",
-      "bytes": 4172,
-      "sha256": "eee879423e52314214cf2fac11b7dfa3b566898fcb9fc5d5b19dd98a492f2da5"
-    },
-    {
-      "path": "docs/rea/specs/qa10-2-eraser-output-quality.md",
-      "bytes": 7047,
-      "sha256": "9ebc4fdfa691dfdb2d3f71b6e89bd2d6c3c482d27faf0aaa51fe5c1a9c56c878"
     },
     {
       "path": "docs/state/README.md",
@@ -1444,8 +1294,8 @@
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/meta/AndroidMetadataExtractor.kt",
-      "bytes": 4843,
-      "sha256": "961404565677ab522b491e99129b60a55b9191e7bfe1408c43fc358dd1ffb284"
+      "bytes": 5771,
+      "sha256": "c4c715e136a44d4efef34cca23449e33b25cbb73df4f042e10a8ca617cbfaa19"
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/meta/ExifOps.kt",
@@ -1464,8 +1314,8 @@
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/pipeline/MediaPipeline.kt",
-      "bytes": 12588,
-      "sha256": "b6a67897e22dfeb002cdfe33c5ad114a6f4d0ddf4a56b493498e2cde8e951604"
+      "bytes": 12682,
+      "sha256": "6c06c0417237e4d47abb791048d15149e2e9f1e93dd7c398c92097c3442e9c1f"
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/pipeline/ViewerPipeline.kt",
@@ -1533,6 +1383,11 @@
       "sha256": "f63643f43cbf8992e6af1ce6532af73d4546274d1c801fa82ffd052bb6929a35"
     },
     {
+      "path": "native/vision-android/src/test/kotlin/com/visionengine/android/meta/VideoGuardTest.kt",
+      "bytes": 1175,
+      "sha256": "5616717d28a1a8f69c93f9b7ce6905f95bc73decc3f9c1e14f1a497efc7e4043"
+    },
+    {
       "path": "native/vision-android/src/test/kotlin/com/visionengine/android/meta/VideoReaderTest.kt",
       "bytes": 4909,
       "sha256": "dce8f9cc673b7b56c9daf14e34539e6ce383b71d3aca34254aa26c3b28321ba3"
@@ -1544,8 +1399,8 @@
     },
     {
       "path": "native/vision-android/src/test/kotlin/com/visionengine/android/pipeline/PipelineTest.kt",
-      "bytes": 7768,
-      "sha256": "3edf870473217b8723046fc1fe7b52d9412c014af916c5bf9f30178f09f8e6f2"
+      "bytes": 8367,
+      "sha256": "e51565b6688b48bee48955d5ca373df2e25b7481e41683250c17ec946e499f3b"
     },
     {
       "path": "native/vision-android/src/test/kotlin/com/visionengine/android/pipeline/UriPipelineTest.kt",
@@ -1624,8 +1479,8 @@
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/renamer/RenameExecution.kt",
-      "bytes": 17101,
-      "sha256": "99100cc8d2864113e054e7fa1342fde7ac45ddc2b8e9c1961a528d117b2d77be"
+      "bytes": 17934,
+      "sha256": "4460852ec195e135f0006f4d2d7b1bbdd72f769cd0359078f6fad0bfbda28a58"
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/renamer/RenamerScreen.kt",
@@ -1634,13 +1489,13 @@
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/renamer/RenamerViewModel.kt",
-      "bytes": 26706,
-      "sha256": "9531ed32df10bb1ef4c8bcc6d6de73295fe75e67d3d7f04833b32ca1f3e2a59a"
+      "bytes": 28758,
+      "sha256": "62d3c6ef99c8c2d128799ed05c75487caf61ed9e4d11456d4c01c1467ba75c66"
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/renamer/SafRenameBackend.kt",
-      "bytes": 2896,
-      "sha256": "066ec0a1513e846eca6263167ef77c951aa0a544990c313e2bb5c1649e750953"
+      "bytes": 4031,
+      "sha256": "8ac4bc71afdec20c9b6921dec1878ff98c410955154d7464e687ad975021a7e5"
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/viewer/ViewerScreen.kt",
@@ -1649,8 +1504,8 @@
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/viewer/ViewerViewModel.kt",
-      "bytes": 15234,
-      "sha256": "2b8636e41319caf745f2ca836ed276dfaa43d643c9c032e8035c9047c49b8f39"
+      "bytes": 15778,
+      "sha256": "e96ebf8a7d152bed8d1c022749668e7428b38b0c0beda7e13f99b6283fd9d014"
     },
     {
       "path": "native/vision-app/src/main/res/drawable-night/splash_background.xml",
@@ -1679,23 +1534,23 @@
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/renamer/FakeRenameBackend.kt",
-      "bytes": 2322,
-      "sha256": "a8c3cfaeea0ba519bdc145cab12070875f10dc59e225007d06a3c19764d07507"
+      "bytes": 2656,
+      "sha256": "abadd16c2a029a8de3fee8002d40bb0a51a15606616ee7cfe05228f87d6e0f35"
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/renamer/RenameExecutionTest.kt",
-      "bytes": 25595,
-      "sha256": "7a66f26def4f47d461e45b3cd55c9d61c7ee8f591c19e07178d959adf13382e1"
+      "bytes": 26204,
+      "sha256": "7fb9f6c44caef4b6de1b1a23b9e34d4f7b08d4d9e2ea0b0eaf04e8f7c03e49ec"
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/renamer/RenamerScreenTest.kt",
-      "bytes": 8256,
-      "sha256": "a4ef78c37774fda9b8043aa1ba8eac22e6925dd75b7fbc5fae4a812b992cdb50"
+      "bytes": 8518,
+      "sha256": "0719624d8c973ea4c32b3476ff699b283a3d8b4f0e10821f00e3fdf89c44624d"
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/renamer/RenamerViewModelTest.kt",
-      "bytes": 17961,
-      "sha256": "31e5a27bd2410aab00189823abfd73fc40d1958432b0e3e30588ad0f9390ac31"
+      "bytes": 19680,
+      "sha256": "c237c726f5833dea09afcbfab29c33e4fec8833ed1601e6299f73d4442369f41"
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/renamer/SafRenameBackendTest.kt",
@@ -1714,8 +1569,8 @@
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/viewer/ViewerViewModelTest.kt",
-      "bytes": 25193,
-      "sha256": "bdc1472604dc57eeff995ab5d36e4ad03b83cc7b148795491d712d50f61cf42f"
+      "bytes": 27157,
+      "sha256": "d4744781cece7d95126efac4b0287516ca75be8a8b7c2367a8f048b5b2a71b4b"
     },
     {
       "path": "native/vision-app/src/test/resources/fixtures/ve_minimal.mp4",
@@ -1744,8 +1599,8 @@
     },
     {
       "path": "native/vision-core/src/main/kotlin/com/visionengine/core/Cache.kt",
-      "bytes": 2287,
-      "sha256": "d36b8e510ff45cb9b45761b673b9fc8ce29ccf47a96c2bfa6729b27e25205b0d"
+      "bytes": 2845,
+      "sha256": "19288424f10d6a2c88b9f774f4900190c94d3ed3a7a5614b8e4514ad9d6e9887"
     },
     {
       "path": "native/vision-core/src/main/kotlin/com/visionengine/core/DetailFields.kt",
@@ -1849,8 +1704,8 @@
     },
     {
       "path": "native/vision-core/src/test/kotlin/com/visionengine/core/CacheTest.kt",
-      "bytes": 6375,
-      "sha256": "54c1b41aa95b97ffcaf25bfef752f31995273674ef80d2a98c290d51fe5bacff"
+      "bytes": 7379,
+      "sha256": "a348323ce60739a7980323b807f5a5c2958423355b86072545b4d4457c28e35b"
     },
     {
       "path": "native/vision-core/src/test/kotlin/com/visionengine/core/DetailFieldsTest.kt",
@@ -2309,7 +2164,7 @@
     }
   ],
   "counts": {
-    "files": 461,
-    "bytes": 35008682
+    "files": 432,
+    "bytes": 34883696
   }
 }

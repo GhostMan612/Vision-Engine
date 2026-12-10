@@ -61,6 +61,9 @@ interface RenameBackend {
         treeDocumentId: String,
         name: String,
     ): Boolean
+
+    fun existingNames(treeUri: String, treeDocumentId: String): Set<String>? =
+        null
 }
 
 private fun messageOf(e: Exception): String =
@@ -101,8 +104,24 @@ private fun readVerifiedName(
     return lastSeen
 }
 
-fun executePlan(
-    ordered: List<RenameOp>,
+/**
+ * Up-front batch validation: planned destinations that already exist and
+ * are not vacated by another pending op (chain renames). Empty = safe to
+ * start. Advisory only - the per-op check at execution time stays the
+ * authoritative TOCTOU guard.
+ */
+fun preflightConflicts(
+    planned: List<RenameOp>,
+    existingNames: Set<String>,
+): List<String> {
+    val vacated = planned.map { it.oldName }.toSet()
+    return planned
+        .filter { it.newName in existingNames && it.newName !in vacated }
+        .map { "${it.oldName} -> ${it.newName} (target exists)" }
+        .distinct()
+}
+
+fun executePlan(    ordered: List<RenameOp>,
     cyclic: List<RenameOp>,
     sourceUriOf: (RenameOp) -> String,
     treeUri: String,
@@ -116,6 +135,8 @@ fun executePlan(
         val occupied = try {
             backend.destinationExists(treeUri, treeDocumentId, op.newName)
         } catch (e: CancellationException) {
+            throw e
+        } catch (e: SecurityException) {
             throw e
         } catch (e: Exception) {
             return OpResult(
@@ -131,6 +152,8 @@ fun executePlan(
         val newUri = try {
             backend.rename(sourceUri, op.newName)
         } catch (e: CancellationException) {
+            throw e
+        } catch (e: SecurityException) {
             throw e
         } catch (e: Exception) {
             return OpResult(

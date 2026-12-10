@@ -49,6 +49,13 @@ Conflict law: RULES.md > other docs; executable files (`*.py`, `pubspec.yaml`, `
   parity GREEN, reference INTACT 431, rename_core 42/42, metadata_core
   25/25, media_library 17/17, Flutter analyze clean + 86/86, native
   `BUILD SUCCESSFUL`.
+- **P1 native hardening 2026-12-08** (2 gated PRs, merged): #55 cache
+  thread-safety + bounded reads + guarded video probes (`4c09230`);
+  #57 batch preflight + grant-loss guards + viewer restore path
+  (`8926e5f`). Final-main gates: Python 47 passed/3 skipped, parity GREEN,
+  reference INTACT 432, rename_core 42/42, metadata_core 25/25,
+  media_library 17/17, Flutter analyze clean + 86/86, native JVM 282
+  tests across 40 suites + `assembleDebug` BUILD SUCCESSFUL.
 - **Still open (decisions):** `INTERNET`/CV-D12 cloud erase, MP9 retirement,
   frozen-reference re-freeze vs retire (`flutter-final-v2` is local-only),
   OSS-D2 LICENSE, MM-D6 FFmpegKit, K2-3, D1/C9, D7; real-shot smoke
