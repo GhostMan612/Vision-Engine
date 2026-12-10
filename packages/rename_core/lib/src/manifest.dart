@@ -44,16 +44,17 @@ String manifestToCsv(
   return sb.toString();
 }
 
-List<String> _splitCsvLine(String line) {
+List<List<String>> _parseCsvRecords(String csv) {
+  final List<List<String>> records = <List<String>>[];
   final List<String> fields = <String>[];
   final StringBuffer current = StringBuffer();
   bool inQuotes = false;
   int i = 0;
-  while (i < line.length) {
-    final String ch = line[i];
+  while (i < csv.length) {
+    final String ch = csv[i];
     if (inQuotes) {
       if (ch == '"') {
-        if (i + 1 < line.length && line[i + 1] == '"') {
+        if (i + 1 < csv.length && csv[i + 1] == '"') {
           current.write('"');
           i += 2;
         } else {
@@ -64,37 +65,44 @@ List<String> _splitCsvLine(String line) {
         current.write(ch);
         i += 1;
       }
-    } else {
-      if (ch == '"') {
-        inQuotes = true;
-        i += 1;
-      } else if (ch == ',') {
-        fields.add(current.toString());
-        current.clear();
-        i += 1;
-      } else {
-        current.write(ch);
+    } else if (ch == '"') {
+      inQuotes = true;
+      i += 1;
+    } else if (ch == ',') {
+      fields.add(current.toString());
+      current.clear();
+      i += 1;
+    } else if (ch == '\n' || ch == '\r') {
+      if (ch == '\r' && i + 1 < csv.length && csv[i + 1] == '\n') {
         i += 1;
       }
+      fields.add(current.toString());
+      current.clear();
+      records.add(List<String>.from(fields));
+      fields.clear();
+      i += 1;
+    } else {
+      current.write(ch);
+      i += 1;
     }
   }
-  fields.add(current.toString());
-  return fields;
+  if (current.isNotEmpty || fields.isNotEmpty) {
+    fields.add(current.toString());
+    records.add(List<String>.from(fields));
+  }
+  return records;
 }
 
 List<ManifestRow> parseManifestCsv(String csv) {
-  final List<String> lines = csv
-      .replaceAll('\r\n', '\n')
-      .split('\n')
-      .where((String line) => line.isNotEmpty)
+  final List<List<String>> records = _parseCsvRecords(csv)
+      .where((List<String> r) => !(r.length == 1 && r.first.isEmpty))
       .toList();
-  if (lines.isEmpty) {
+  if (records.isEmpty) {
     return <ManifestRow>[];
   }
-  final List<String> header = _splitCsvLine(lines.first);
+  final List<String> header = records.first;
   final List<ManifestRow> rows = <ManifestRow>[];
-  for (final String line in lines.skip(1)) {
-    final List<String> fields = _splitCsvLine(line);
+  for (final List<String> fields in records.skip(1)) {
     final Map<String, String> byName = <String, String>{};
     for (int i = 0; i < header.length && i < fields.length; i++) {
       byName[header[i]] = fields[i];
@@ -111,6 +119,28 @@ List<ManifestRow> parseManifestCsv(String csv) {
   return rows;
 }
 
+/// Rows in a safe undo order: a row is only offered once every pending row
+/// that still occupies its original name has been restored first.
+///
+/// Plain reversal restores only one row of a rename chain (the first hit
+/// reports the original as already existing). Rows caught in a cycle are
+/// appended after the resolvable ones, in reverse manifest order, so no row
+/// is ever dropped.
 List<ManifestRow> undoOrder(List<ManifestRow> rows) {
-  return rows.reversed.toList();
+  final List<ManifestRow> pending = rows.reversed.toList();
+  final List<ManifestRow> ordered = <ManifestRow>[];
+  while (pending.isNotEmpty) {
+    final Set<String> pendingNew =
+        pending.map((ManifestRow r) => r.newPath).toSet();
+    final List<ManifestRow> ready = pending
+        .where((ManifestRow r) => !pendingNew.contains(r.originalPath))
+        .toList();
+    if (ready.isEmpty) {
+      break;
+    }
+    ordered.addAll(ready);
+    pending.removeWhere(ready.contains);
+  }
+  ordered.addAll(pending);
+  return ordered;
 }
