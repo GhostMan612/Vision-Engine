@@ -4,6 +4,7 @@
 // ============================================================
 package com.visionengine.app.renamer
 
+import com.visionengine.core.rename.CollisionReason
 import com.visionengine.core.rename.ManifestRow
 import com.visionengine.core.rename.RenameEntry
 import com.visionengine.core.rename.RenameOp
@@ -415,38 +416,26 @@ fun skippedRowsFor(
         .filter { it.isFile && stripLeadingPrefix(it.name) == null }
         .map { it.path }
         .toSet()
-    val collisionByName = mutableMapOf<String, Pair<String, String>>()
-    for (line in report.skippedCollision) {
-        val name = line.substringBefore(" -> ", "")
-        val stripped = line.substringAfter(" -> ", "")
-            .substringBeforeLast(" (", "")
-        val reason = line.substringAfterLast("(", "").removeSuffix(")")
-        if (name.isNotEmpty() && stripped.isNotEmpty() &&
-            reason.isNotEmpty()
-        ) {
-            collisionByName[name] = stripped to reason
-        }
-    }
+    val collisionByName = report.skippedCollisionInfo
+        .associateBy { it.oldName }
     for (entry in entries) {
         if (entry.name in plannedOld) {
             continue
         }
         val collision = collisionByName[entry.name]
         if (collision != null) {
-            val (stripped, reason) = collision
-            val display = when (reason) {
-                "target exists" -> {
+            val display = when (collision.reason) {
+                CollisionReason.TARGET_EXISTS -> {
                     val destination = entry.path
-                        .dropLast(entry.name.length) + stripped
+                        .dropLast(entry.name.length) + collision.newName
                     if (destination in stayingPaths) {
                         "target is a file staying put"
                     } else {
                         "target already exists"
                     }
                 }
-                "duplicate target in batch" ->
+                CollisionReason.DUPLICATE_TARGET ->
                     "duplicate target in this batch"
-                else -> reason
             }
             rows.add(SkippedRow(entry.name, display))
             continue

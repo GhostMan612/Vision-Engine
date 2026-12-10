@@ -85,11 +85,13 @@ object ExifReader {
         )
         warnings.addNotNull(orientation.second)
         val width = dimensionField(
-            exif.getAttribute(ExifInterface.TAG_IMAGE_WIDTH),
+            exif.getAttribute(ExifInterface.TAG_IMAGE_WIDTH)
+                ?: exif.getAttribute(ExifInterface.TAG_PIXEL_X_DIMENSION),
         )
         warnings.addNotNull(width.second)
         val height = dimensionField(
-            exif.getAttribute(ExifInterface.TAG_IMAGE_LENGTH),
+            exif.getAttribute(ExifInterface.TAG_IMAGE_LENGTH)
+                ?: exif.getAttribute(ExifInterface.TAG_PIXEL_Y_DIMENSION),
         )
         warnings.addNotNull(height.second)
         val latitude: Double?
@@ -104,7 +106,8 @@ object ExifReader {
         }
         val meta = PhotoMeta(
             datetimeOriginal = exifString(
-                exif.getAttribute(ExifInterface.TAG_DATETIME_ORIGINAL),
+                exif.getAttribute(ExifInterface.TAG_DATETIME_ORIGINAL)
+                    ?: exif.getAttribute(ExifInterface.TAG_DATETIME_DIGITIZED),
             ),
             gpsLatitude = if (latitude == null) {
                 MetaField(null, Provenance.unknown)

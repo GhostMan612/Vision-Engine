@@ -94,17 +94,38 @@ fun buildPlan(
             report.skippedCollision.add(
                 "${candidate.entry.name} -> ${candidate.stripped} (target exists)",
             )
+            report.skippedCollisionInfo.add(
+                CollisionInfo(
+                    candidate.entry.name,
+                    candidate.stripped,
+                    CollisionReason.TARGET_EXISTS,
+                ),
+            )
             continue
         }
         if (dst in stayingPaths) {
             report.skippedCollision.add(
                 "${candidate.entry.name} -> ${candidate.stripped} (target exists)",
             )
+            report.skippedCollisionInfo.add(
+                CollisionInfo(
+                    candidate.entry.name,
+                    candidate.stripped,
+                    CollisionReason.TARGET_EXISTS,
+                ),
+            )
             continue
         }
         if (dst in seenDestinations) {
             report.skippedCollision.add(
                 "${candidate.entry.name} -> ${candidate.stripped} (duplicate target in batch)",
+            )
+            report.skippedCollisionInfo.add(
+                CollisionInfo(
+                    candidate.entry.name,
+                    candidate.stripped,
+                    CollisionReason.DUPLICATE_TARGET,
+                ),
             )
             continue
         }
@@ -124,6 +145,13 @@ fun buildPlan(
                 iterator.remove()
                 report.skippedCollision.add(
                     "${op.oldName} -> ${op.newName} (target exists)",
+                )
+                report.skippedCollisionInfo.add(
+                    CollisionInfo(
+                        op.oldName,
+                        op.newName,
+                        CollisionReason.TARGET_EXISTS,
+                    ),
                 )
                 skippedSources.add(op.srcPath)
                 demoted = true
