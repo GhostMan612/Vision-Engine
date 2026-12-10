@@ -374,7 +374,7 @@
     },
     {
       "path": "app/pubspec.lock",
-      "bytes": 21698,
+      "bytes": 22440,
       "sha256": "4c10dc024d7f07414e135f4a7f8cd1345349b7c52f750c8ac970ed4b41507aa2"
     },
     {
@@ -2229,8 +2229,8 @@
     },
     {
       "path": "rename_camera_prefixes.py",
-      "bytes": 31237,
-      "sha256": "b857b61723fa7ff40a3b4b0bcce150dff43d05b5146b324e66968ce538f593d8"
+      "bytes": 31290,
+      "sha256": "f40c109948c647d00caf1e4ba837fc8524f8235988e2414e3508e148a5962543"
     },
     {
       "path": "rename_min.py",
@@ -2279,8 +2279,8 @@
     },
     {
       "path": "tools/parity_probe.py",
-      "bytes": 12335,
-      "sha256": "fed2ee9120c4a4460e01e6f81eb5454e9801e1fe4d1377c57de9301126158d1b"
+      "bytes": 12492,
+      "sha256": "876511f431f6b78ce3d59ab87dfa7b1e2b54b6c921b7509903caedb7541720b2"
     },
     {
       "path": "tools/smoke_checklist.ps1",
@@ -2295,6 +2295,6 @@
   ],
   "counts": {
     "files": 458,
-    "bytes": 35026560
+    "bytes": 35027512
   }
 }
