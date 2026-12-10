@@ -1484,8 +1484,8 @@
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/saf/GrantStore.kt",
-      "bytes": 4294,
-      "sha256": "28c41c17db2702824340791c701cb3fb36eedfe14f6f8c50fa89a967a79468bd"
+      "bytes": 4448,
+      "sha256": "86609d4ba83103fe825defa55ceb6851c57b8463de39f80afb9499289e20f0ba"
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/saf/SafDiscovery.kt",
@@ -1614,8 +1614,8 @@
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/MainViewModel.kt",
-      "bytes": 6130,
-      "sha256": "8e96b06210062e91a33aff4712131bf4b879dbbc4b894ec58164b267cb02222f"
+      "bytes": 6960,
+      "sha256": "d316bfc624e6d47b9d4dea78f6ed4cd7d4fcef13bf47d40734cdc9cd7c80fee2"
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/renamer/RenameExecution.kt",
@@ -1659,8 +1659,8 @@
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/MainViewModelTest.kt",
-      "bytes": 1041,
-      "sha256": "56e67df53dbb4f8c59d3aa76c366e37801fe53d36d395d7f99d4950a9c022f44"
+      "bytes": 2403,
+      "sha256": "2c05cdb61dd4dae49b3c17a76a4faecf974bcfd18fff1b00116250650ecb3e56"
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/renamer/FakeRenameBackend.kt",
@@ -2300,6 +2300,6 @@
   ],
   "counts": {
     "files": 459,
-    "bytes": 35039455
+    "bytes": 35041801
   }
 }

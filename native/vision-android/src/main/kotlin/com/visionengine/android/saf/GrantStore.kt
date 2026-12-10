@@ -116,4 +116,10 @@ class GrantStore(context: Context) {
             }
         }
     }
+
+    suspend fun markUnhealthy(uri: String) {
+        dataStore.edit { prefs ->
+            prefs.remove(lastSeenHealthyMsKey(uri))
+        }
+    }
 }
