@@ -1504,8 +1504,8 @@
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/saf/SafPicker.kt",
-      "bytes": 1004,
-      "sha256": "0b69ae331827a5078a03f81acb1beca9c23d242dadf91e1f1b3c5c87b3527739"
+      "bytes": 2125,
+      "sha256": "78b55caed88298a5a40b4fcc7470a33ab2ff38f6a40952d6cc1c8a3f67ade318"
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/thumbs/PhotoThumbs.kt",
@@ -1568,6 +1568,11 @@
       "sha256": "758230c975aed6833ae75dc001b77d239201a68a3e3c07cb9b6c31aee4c0d994"
     },
     {
+      "path": "native/vision-android/src/test/kotlin/com/visionengine/android/saf/SafPickerTest.kt",
+      "bytes": 1623,
+      "sha256": "9cdbb410a5007fc4b0224b3b0f6d90e007299444ce64c66addd9646dc2a7eeda"
+    },
+    {
       "path": "native/vision-android/src/test/kotlin/com/visionengine/android/thumbs/PhotoThumbsTest.kt",
       "bytes": 4026,
       "sha256": "d0ad5ebb4b32ad43f16121f5480eea6834333fc0563572a7cfbb876539517506"
@@ -1609,8 +1614,8 @@
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/AppRoot.kt",
-      "bytes": 9619,
-      "sha256": "3c2c38982101973c0fd063bf5f1f1546bca808edd3f03a403e70226749b66227"
+      "bytes": 9670,
+      "sha256": "4748083e1b30b6449816afd933e31d0b092735a96c49cbca5ad341b805482e67"
     },
     {
       "path": "native/vision-app/src/main/kotlin/com/visionengine/app/MainActivity.kt",
@@ -2304,7 +2309,7 @@
     }
   ],
   "counts": {
-    "files": 460,
-    "bytes": 35047429
+    "files": 461,
+    "bytes": 35050224
   }
 }

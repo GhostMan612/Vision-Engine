@@ -4,15 +4,52 @@
 // ============================================================
 package com.visionengine.android.saf
 
+import android.content.ContentResolver
 import android.content.Intent
+import android.database.Cursor
 import android.net.Uri
 import android.provider.DocumentsContract
 
+const val EXTERNAL_STORAGE_AUTHORITY: String = "com.android.externalstorage.documents"
+
 fun picturesTreeUri(): Uri {
     return DocumentsContract.buildTreeDocumentUri(
-        "com.android.externalstorage.documents",
+        EXTERNAL_STORAGE_AUTHORITY,
         "primary:Pictures",
     )
+}
+
+/**
+ * Initial folder for the picker: DCIM/Camera when it has entries (that
+ * is where camera files live), else Pictures.
+ */
+fun defaultPickerTreeUri(resolver: ContentResolver): Uri {
+    return defaultPickerTreeUri { uri ->
+        resolver.query(
+            uri,
+            arrayOf(DocumentsContract.Document.COLUMN_DOCUMENT_ID),
+            null,
+            null,
+            null,
+        )
+    }
+}
+
+internal fun defaultPickerTreeUri(query: (Uri) -> Cursor?): Uri {
+    val camera = DocumentsContract.buildTreeDocumentUri(
+        EXTERNAL_STORAGE_AUTHORITY,
+        "primary:DCIM/Camera",
+    )
+    val children = DocumentsContract.buildChildDocumentsUriUsingTree(
+        camera,
+        DocumentsContract.getTreeDocumentId(camera),
+    )
+    val hasCamera = try {
+        query(children)?.use { it.count > 0 } ?: false
+    } catch (e: Exception) {
+        false
+    }
+    return if (hasCamera) camera else picturesTreeUri()
 }
 
 fun buildTreePickerIntent(initialUri: Uri?): Intent {

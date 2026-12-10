@@ -37,7 +37,7 @@ import com.visionengine.android.saf.GrantState
 import com.visionengine.android.saf.GrantStore
 import com.visionengine.android.saf.buildTreePickerIntent
 import com.visionengine.android.saf.deriveFolderStates
-import com.visionengine.android.saf.picturesTreeUri
+import com.visionengine.android.saf.defaultPickerTreeUri
 import com.visionengine.app.renamer.RenamerScreen
 import com.visionengine.app.renamer.RenamerViewModel
 import com.visionengine.app.renamer.RenamerViewModelFactory
@@ -145,7 +145,9 @@ fun AppRoot(
     }
     fun launchPicker() {
         try {
-            pickerLauncher.launch(buildTreePickerIntent(picturesTreeUri()))
+            pickerLauncher.launch(
+                buildTreePickerIntent(defaultPickerTreeUri(resolver)),
+            )
         } catch (e: Exception) {
             pickerLauncher.launch(buildTreePickerIntent(null))
         }
