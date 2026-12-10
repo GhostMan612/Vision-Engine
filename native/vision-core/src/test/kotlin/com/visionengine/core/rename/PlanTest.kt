@@ -89,6 +89,26 @@ class PlanTest {
             listOf("VID_B.jpg -> B.jpg (duplicate target in batch)"),
             report.skippedCollision,
         )
+        assertEquals(
+            listOf(
+                CollisionInfo(
+                    "VID_B.jpg",
+                    "B.jpg",
+                    CollisionReason.DUPLICATE_TARGET,
+                ),
+            ),
+            report.skippedCollisionInfo,
+        )
+    }
+
+    @Test
+    fun collisionInfoMirrorsTheHumanReadableStrings() {
+        val report = planOf("/t/IMG_A.jpg", "/t/A.jpg")
+        assertEquals(report.skippedCollision.size, report.skippedCollisionInfo.size)
+        assertEquals(
+            CollisionInfo("IMG_A.jpg", "A.jpg", CollisionReason.TARGET_EXISTS),
+            report.skippedCollisionInfo.single(),
+        )
     }
 
     @Test

@@ -64,10 +64,27 @@ class RenameReport {
     var skippedEmptyResult: Int = 0
     var skippedSymlink: Int = 0
     var skippedCollision: MutableList<String> = mutableListOf()
+    var skippedCollisionInfo: MutableList<CollisionInfo> = mutableListOf()
 
     val toRename: Int get() = planned.size
     val collisionCount: Int get() = skippedCollision.size
 }
+
+enum class CollisionReason {
+    TARGET_EXISTS,
+    DUPLICATE_TARGET,
+}
+
+/**
+ * Structured form of a collision skip: the UI reads these fields
+ * instead of re-parsing the human-readable [RenameReport.skippedCollision]
+ * strings.
+ */
+data class CollisionInfo(
+    val oldName: String,
+    val newName: String,
+    val reason: CollisionReason,
+)
 
 /**
  * One row of a rename manifest CSV. Six columns — the Dart form
