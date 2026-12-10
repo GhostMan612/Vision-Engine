@@ -793,6 +793,156 @@
       "sha256": "7bd6acc2cbb029f53181deae7135c6c3389b82db09f1e412b7c1e5730c5e6941"
     },
     {
+      "path": "docs/rea/README.md",
+      "bytes": 17751,
+      "sha256": "5be4769dfd7b62f59cd963eb0e12c697837274a202905c1b76ab1321db6621d9"
+    },
+    {
+      "path": "docs/rea/specs/a1-rename-truth-saf-rename.md",
+      "bytes": 6715,
+      "sha256": "4fcb905b6bcf1dfd8140ebd9af569925b798079d6fc3dff8161f80dbbcb928f2"
+    },
+    {
+      "path": "docs/rea/specs/a10-api-level-storage-adaptation.md",
+      "bytes": 3487,
+      "sha256": "da3cf1873d1de057382d3fd442f5db4ca25af09e575473fedd7376ba62d74990"
+    },
+    {
+      "path": "docs/rea/specs/a11-metadata-stack-safe-wrappers.md",
+      "bytes": 4064,
+      "sha256": "f0f5fcea8ff66f3631c815750be546e5cfac1debe3e036dd31501ed97e165de2"
+    },
+    {
+      "path": "docs/rea/specs/a12-grant-flow-hardening.md",
+      "bytes": 3238,
+      "sha256": "5662bbd5faa58cf236c2ba2aac187b35ce206e3ea3b5cc88cd3e3c74977fa6a8"
+    },
+    {
+      "path": "docs/rea/specs/a13-move-ladder-deferred.md",
+      "bytes": 2983,
+      "sha256": "53f8361850e9a7e68910594b058841935c9a15a4a7f24f3062bcf37a02a4cedc"
+    },
+    {
+      "path": "docs/rea/specs/a14-undo-verbs-shared-filename-flow.md",
+      "bytes": 2689,
+      "sha256": "99a428c534b8379691fe1e75d3fea6848434461d4e5b7002dbfdbe4198bddba3"
+    },
+    {
+      "path": "docs/rea/specs/a15-ffmpegkit-migration-decision.md",
+      "bytes": 4213,
+      "sha256": "93d3e3bd5824fab086eff3278b91addd86ad2b1a5a3c524987ad4a77df24d3d7"
+    },
+    {
+      "path": "docs/rea/specs/a16-cloud-erase-hardening.md",
+      "bytes": 3644,
+      "sha256": "d8c565faba41018eb6f79be7892f6bf18147f35100916626d461f9ac6a27bbf0"
+    },
+    {
+      "path": "docs/rea/specs/a19-collection-index-decision.md",
+      "bytes": 2919,
+      "sha256": "92b21791b50e84e51008d1f48c1383822bda86943ce6e0fc25900c4b406d639e"
+    },
+    {
+      "path": "docs/rea/specs/a2-saf-rename-architecture.md",
+      "bytes": 3870,
+      "sha256": "84c38ccc1de69d02bb8581f4f77bb08f03c5f5acfea47858a0907ccdf5d248fc"
+    },
+    {
+      "path": "docs/rea/specs/a3-bulk-rename-pattern-language.md",
+      "bytes": 6363,
+      "sha256": "e87101c4ae7d8142e3461d69fbb86d730d1f71ea2e17f9991dbb049417182340"
+    },
+    {
+      "path": "docs/rea/specs/a4-conflict-handling-name-validation.md",
+      "bytes": 4883,
+      "sha256": "22cdb4ff71ab35e47f555404f51ff44411eda9ee1a11a0becb2b61fb99350374"
+    },
+    {
+      "path": "docs/rea/specs/a5-exif-gps-strip-full.md",
+      "bytes": 9493,
+      "sha256": "b45cfdb5e06d542edd474da68c5262ff9895a5df6c8f121662e98bfb1510637a"
+    },
+    {
+      "path": "docs/rea/specs/a6-atomic-exif-writes.md",
+      "bytes": 4265,
+      "sha256": "87e4977ae63cb22d2f8ba99ffa4afdfa3fa5bcb065b02d58d318f68fd899af7f"
+    },
+    {
+      "path": "docs/rea/specs/a7-a8-slideshow-mp4-export.md",
+      "bytes": 3218,
+      "sha256": "bbdc2907134748c471cea11b947b817f23b209bb62890b1db08ec95a312fc0dc"
+    },
+    {
+      "path": "docs/rea/specs/a9-mp4-computed-edits.md",
+      "bytes": 3420,
+      "sha256": "6e7a4a8ca79efd5a9ef56be2b7229b177a5ac3c7fdaa61bba2b169ca33f5c29c"
+    },
+    {
+      "path": "docs/rea/specs/b1-pinch-zoom-pan.md",
+      "bytes": 5982,
+      "sha256": "ea31361ba75134b770152fa379e1a16b229178d722141b5bc786a61bffc62d50"
+    },
+    {
+      "path": "docs/rea/specs/b2-coil-loader-stack.md",
+      "bytes": 3777,
+      "sha256": "03b368d9758d2d9353a32fed3b632369b325d40c31c4acb4b22422bd36f744e7"
+    },
+    {
+      "path": "docs/rea/specs/b3-video-thumbnail-rotation.md",
+      "bytes": 3237,
+      "sha256": "34004e68e9e7dce59eef7741cd17ea725e925500347f873082db02c4f4781e96"
+    },
+    {
+      "path": "docs/rea/specs/b4-thumbnail-cache-identity.md",
+      "bytes": 3320,
+      "sha256": "5dcf96b07715aedccc90a5afe6890343522b2088e12513c4362e7d3dfadb4259"
+    },
+    {
+      "path": "docs/rea/specs/b5-dart-isolate-decode.md",
+      "bytes": 3016,
+      "sha256": "4fc17a7a1b7d3ce3a206db33881f617fadb27317900e2a0adf77e63efff91766"
+    },
+    {
+      "path": "docs/rea/specs/b6-gif-streaming-downsampled-decode.md",
+      "bytes": 3455,
+      "sha256": "4036a22db112b3c87efb7fe5950f68595a4acda2d01ebdf59bb014068e59fc6c"
+    },
+    {
+      "path": "docs/rea/specs/b7-editor-save-as-default.md",
+      "bytes": 2284,
+      "sha256": "5979793d179210ef258d800c762081ed8cc879c10a3e3bcc0454ea6ec821da47"
+    },
+    {
+      "path": "docs/rea/specs/b8-gallery-strip-folder-slideshow.md",
+      "bytes": 3158,
+      "sha256": "50a6d8bdeba46b62608b814cd9976177d02c856ba71b6796dcac8b35af8829ca"
+    },
+    {
+      "path": "docs/rea/specs/cv11-1-tflite-session-reuse.md",
+      "bytes": 5377,
+      "sha256": "fd4f10e913079d79d43d9241d6c7f00a4aa2fa4002287a14bf639c6acd1cc9c1"
+    },
+    {
+      "path": "docs/rea/specs/df1-atomic-dart-manifest-writes.md",
+      "bytes": 6937,
+      "sha256": "1bfd0caaedd2004920fd6922839dbf10f13e2445b282959965c3bb578cfb716e"
+    },
+    {
+      "path": "docs/rea/specs/g10-1-jankstats-frame-measurement.md",
+      "bytes": 3836,
+      "sha256": "7728af3f6d298c275eddc50386b630c0376f358f4de3cd300d2db6e13819c5cc"
+    },
+    {
+      "path": "docs/rea/specs/perf-1-device-performance-baseline.md",
+      "bytes": 4265,
+      "sha256": "eee879423e52314214cf2fac11b7dfa3b566898fcb9fc5d5b19dd98a492f2da5"
+    },
+    {
+      "path": "docs/rea/specs/qa10-2-eraser-output-quality.md",
+      "bytes": 7184,
+      "sha256": "9ebc4fdfa691dfdb2d3f71b6e89bd2d6c3c482d27faf0aaa51fe5c1a9c56c878"
+    },
+    {
       "path": "docs/state/README.md",
       "bytes": 14942,
       "sha256": "6c1dab56120bec05fd32970bf26c496cccf6facf3f00c6be6eb23a7d16276e6b"
@@ -2164,7 +2314,7 @@
     }
   ],
   "counts": {
-    "files": 432,
-    "bytes": 34883696
+    "files": 462,
+    "bytes": 35026739
   }
 }
