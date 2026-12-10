@@ -55,6 +55,7 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
   _Boot? _boot;
+  String? _bootError;
 
   @override
   void initState() {
@@ -63,26 +64,40 @@ class _HomeShellState extends State<HomeShell> {
   }
 
   Future<void> _start() async {
-    final Directory docs = await getApplicationDocumentsDirectory();
-    final Directory demo = Directory(
-      '${docs.path}${Platform.pathSeparator}vision_demo',
-    );
-    if (!demo.existsSync()) {
-      demo.createSync(recursive: true);
+    _bootError = null;
+    try {
+      final Directory docs = await getApplicationDocumentsDirectory();
+      final Directory demo = Directory(
+        '${docs.path}${Platform.pathSeparator}vision_demo',
+      );
+      if (!demo.existsSync()) {
+        demo.createSync(recursive: true);
+      }
+      final SettingsStore settings = await SettingsStore.load();
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _boot = _Boot(docs, LocalRenameAdapter(demo), settings);
+      });
+    } catch (e) {
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _bootError = 'Startup failed: $e';
+      });
     }
-    final SettingsStore settings = await SettingsStore.load();
-    if (!mounted) {
-      return;
-    }
-    setState(() {
-      _boot = _Boot(docs, LocalRenameAdapter(demo), settings);
-    });
   }
 
   @override
   Widget build(BuildContext context) {
     final _Boot? boot = _boot;
     if (boot == null) {
+      final String? error = _bootError;
+      if (error != null) {
+        return BootErrorView(message: error, onRetry: _start);
+      }
       return const Scaffold(
         body: Center(child: CircularProgressIndicator()),
       );
@@ -136,6 +151,39 @@ class _HomeShellState extends State<HomeShell> {
             label: 'Settings',
           ),
         ],
+      ),
+    );
+  }
+}
+
+class BootErrorView extends StatelessWidget {
+  const BootErrorView({
+    required this.message,
+    required this.onRetry,
+    super.key,
+  });
+
+  final String message;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Text(message, textAlign: TextAlign.center),
+              const SizedBox(height: 12),
+              FilledButton(
+                onPressed: onRetry,
+                child: const Text('Retry'),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vision_engine/adapters/local_rename_adapter.dart';
+import 'package:vision_engine/main.dart';
 import 'package:vision_engine/features/rename/rename_screen.dart';
 import 'package:vision_engine/settings_store.dart';
 
@@ -37,5 +38,23 @@ void main() {
     } finally {
       dir.deleteSync(recursive: true);
     }
+  });
+
+  testWidgets('boot error shows the failure and a retry action', (
+    WidgetTester tester,
+  ) async {
+    int retries = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: BootErrorView(
+          message: 'Startup failed: no storage',
+          onRetry: () => retries += 1,
+        ),
+      ),
+    );
+    expect(find.text('Startup failed: no storage'), findsOneWidget);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    await tester.tap(find.text('Retry'));
+    expect(retries, 1);
   });
 }
