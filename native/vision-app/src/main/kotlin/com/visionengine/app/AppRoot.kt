@@ -111,13 +111,18 @@ fun AppRoot(
         factory = ViewerViewModelFactory(),
     )
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val entries by viewModel.entries.collectAsStateWithLifecycle(
-        initialValue = emptyList(),
+    val foldersState by viewModel.foldersUiState.collectAsStateWithLifecycle(
+        initialValue = FoldersUiState.Loading,
     )
-    val persistedUris by viewModel.persistedUris.collectAsStateWithLifecycle()
-    val lastDiscovery by viewModel.lastDiscovery.collectAsStateWithLifecycle()
-    val pickFailure by viewModel.pickFailure.collectAsStateWithLifecycle()
-    val folders = deriveFolderStates(entries, persistedUris, lastDiscovery)
+    val folders = when (val snapshot = foldersState) {
+        is FoldersUiState.Loading -> emptyList()
+        is FoldersUiState.Loaded -> deriveFolderStates(
+            snapshot.entries,
+            snapshot.persistedUris,
+            snapshot.lastDiscovery,
+        )
+    }
+    val pickFailure = (foldersState as? FoldersUiState.Loaded)?.pickFailure
     var repickTarget by rememberSaveable { mutableStateOf<String?>(null) }
     var tab by rememberSaveable { mutableStateOf(0) }
     fun selectTab(next: Int) {

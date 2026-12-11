@@ -23,12 +23,14 @@ import org.robolectric.RobolectricTestRunner
 @RunWith(RobolectricTestRunner::class)
 class MainViewModelTest {
     @Test
-    fun initialState() {
+    fun initialState() = runBlocking {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val viewModel = MainViewModel(GrantStore(context))
         assertEquals("Vision Engine", viewModel.uiState.value.appName)
         assertTrue(viewModel.uiState.value.ready)
-        assertNull(viewModel.pickFailure.value)
+        val folders =
+            viewModel.foldersUiState.first() as FoldersUiState.Loaded
+        assertNull(folders.pickFailure)
     }
 
     @Test
