@@ -37,6 +37,7 @@ fun <T> pageOf(ordered: List<T>, offset: Int, limit: Int): List<T> {
     if (offset < 0 || limit <= 0 || offset >= ordered.size) {
         return emptyList()
     }
-    val end = if (offset + limit > ordered.size) ordered.size else offset + limit
-    return ordered.subList(offset, end)
+    // Long math: offset + limit overflows Int near the top of the range.
+    val end = minOf(offset.toLong() + limit.toLong(), ordered.size.toLong())
+    return ordered.subList(offset, end.toInt())
 }

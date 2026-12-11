@@ -38,12 +38,22 @@ fun formatFileSize(sizeBytes: Long): String {
             "$whole.$tenth KB"
         }
     }
-    val whole = sizeBytes / (1024L * 1024L)
-    val tenth = ((sizeBytes % (1024L * 1024L)) * 10L) / (1024L * 1024L)
+    if (sizeBytes < 1024L * 1024L * 1024L) {
+        val whole = sizeBytes / (1024L * 1024L)
+        val tenth = ((sizeBytes % (1024L * 1024L)) * 10L) / (1024L * 1024L)
+        return if (tenth == 0L) {
+            "$whole MB"
+        } else {
+            "$whole.$tenth MB"
+        }
+    }
+    val whole = sizeBytes / (1024L * 1024L * 1024L)
+    val tenth = ((sizeBytes % (1024L * 1024L * 1024L)) * 10L) /
+        (1024L * 1024L * 1024L)
     return if (tenth == 0L) {
-        "$whole MB"
+        "$whole GB"
     } else {
-        "$whole.$tenth MB"
+        "$whole.$tenth GB"
     }
 }
 

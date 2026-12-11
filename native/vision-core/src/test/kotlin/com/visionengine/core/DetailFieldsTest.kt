@@ -218,5 +218,10 @@ class DetailFieldsTest {
         assertEquals("1.5 KB", formatFileSize(1536L))
         assertEquals("41.5 MB", formatFileSize(43515904L))
         assertEquals("1 MB", formatFileSize(1048576L))
+        assertEquals("1 GB", formatFileSize(1024L * 1024L * 1024L))
+        assertEquals(
+            "1.5 GB",
+            formatFileSize(1024L * 1024L * 1024L * 3L / 2L),
+        )
     }
 }

@@ -106,36 +106,42 @@ object PhotoThumbs {
         } catch (e: Exception) {
             null
         } ?: return null
+        var rotated: Bitmap? = null
+        var scaled: Bitmap? = null
         try {
-            val rotated = applyOrientation(decoded, orientation)
-            if (rotated !== decoded) {
+            val r = applyOrientation(decoded, orientation)
+            rotated = r
+            if (r !== decoded) {
                 decoded.recycle()
             }
             val (targetW, targetH) = targetSize(
-                rotated.width,
-                rotated.height,
+                r.width,
+                r.height,
                 targetWidth,
             )
-            val scaled = Bitmap.createScaledBitmap(
-                rotated,
+            val s = Bitmap.createScaledBitmap(
+                r,
                 targetW,
                 targetH,
                 true,
             )
-            if (scaled !== rotated) {
-                rotated.recycle()
+            scaled = s
+            if (s !== r) {
+                r.recycle()
+                rotated = null
             }
             val out = ByteArrayOutputStream()
-            if (!scaled.compress(Bitmap.CompressFormat.JPEG, 85, out)) {
-                scaled.recycle()
+            if (!s.compress(Bitmap.CompressFormat.JPEG, 85, out)) {
                 return null
             }
-            val encoded = out.toByteArray()
-            val result = DecodedThumb(encoded, scaled.width, scaled.height)
-            scaled.recycle()
-            return result
+            return DecodedThumb(out.toByteArray(), s.width, s.height)
         } catch (e: Exception) {
             return null
+        } finally {
+            scaled?.recycle()
+            if (rotated != null && rotated !== scaled) {
+                rotated.recycle()
+            }
         }
     }
 

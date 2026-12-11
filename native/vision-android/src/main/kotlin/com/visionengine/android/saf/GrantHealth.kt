@@ -8,8 +8,11 @@ import android.content.ContentResolver
 import android.content.Intent
 
 fun persistedGrantUris(resolver: ContentResolver): Set<String> {
+    // Read access is what "still persisted" means: a read-only grant is
+    // still usable for the viewer and must not be reported LOST. Rename
+    // paths fail honestly (grant-loss handling) if write is missing.
     return resolver.persistedUriPermissions
-        .filter { it.isReadPermission && it.isWritePermission }
+        .filter { it.isReadPermission }
         .map { it.uri.toString() }
         .toSet()
 }
