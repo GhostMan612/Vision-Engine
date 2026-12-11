@@ -32,12 +32,13 @@ void main() {
               mask[y * w + x] = x < w ~/ 2 ? 255 : 0;
             }
           }
-          return mask;
+          return MaskOutcome(mask, fromModel: true);
         },
       );
       final EraseReceipt r = await service.eraseBackground(source.path);
       expect(r.changed, isTrue);
       expect(r.verified, isTrue);
+      expect(r.usedFallback, isFalse);
       expect(r.outPath, endsWith('local_a_edit.png'));
       final Image out = decodePng(
         await File(r.outPath).readAsBytes(),
@@ -60,10 +61,12 @@ void main() {
       await source.writeAsBytes(encodePng(Image(width: 4, height: 4)));
       final Uint8List before = await source.readAsBytes();
       final EraseService service = EraseService(
-        maskFn: (Float32List rgb, int w, int h) async => null,
+        maskFn: (Float32List rgb, int w, int h) async =>
+            const MaskOutcome(null, fromModel: false),
       );
       final EraseReceipt r = await service.eraseBackground(source.path);
       expect(r.changed, isFalse);
+      expect(r.usedFallback, isTrue);
       expect(r.warnings, anyElement(contains('model unavailable')));
       expect(await source.readAsBytes(), before);
     } finally {

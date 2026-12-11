@@ -50,7 +50,8 @@ class _EraseScreenState extends State<EraseScreen> {
       _receipt = receipt;
       _log.insert(
         0,
-        'on-device: ${receipt.changed ? 'changed' : 'no change'}',
+        '${receipt.usedFallback ? 'local fallback' : 'on-device model'}: '
+        '${receipt.changed ? 'changed' : 'no change'}',
       );
       _running = false;
     });
