@@ -284,23 +284,23 @@
     },
     {
       "path": "app/lib/features/erase/erase_models.dart",
-      "bytes": 507,
-      "sha256": "449a43c6465237cf1ed26de1d963d24ea403f3b551cd5ec12794f4b69b288c9d"
+      "bytes": 565,
+      "sha256": "a7f68fb70749f5cc6dd9f6d64bf5c4ce11e69feb7e67027984dfc2f1869ccd50"
     },
     {
       "path": "app/lib/features/erase/erase_screen.dart",
-      "bytes": 3181,
-      "sha256": "43119900549925d4e40cd7e4096f52ab2950c911fe732a82b33c2141918bac05"
+      "bytes": 3246,
+      "sha256": "b388c99fd144e0f180e39b4b40634cbb00e1a4700264152f43e873235a6542c9"
     },
     {
       "path": "app/lib/features/erase/erase_service.dart",
-      "bytes": 4271,
-      "sha256": "f1f686e8c7d21df7f256d9c05a2f0de8a81c95d28e23317cac4ec2a53e772ea9"
+      "bytes": 4424,
+      "sha256": "746b577a80bd2e74387c77997573e722ff39e09b67b2daeed277a801b334e3af"
     },
     {
       "path": "app/lib/features/erase/tflite_mask.dart",
-      "bytes": 4141,
-      "sha256": "4500d88ea9a6966f9759bcd15d078c99c5113c1fee8323d8fd67cc5b46aca9cb"
+      "bytes": 4718,
+      "sha256": "bdbe5c47bcf82a78db31bfaa4c9f693a29eb5610684db47a667c8f8354e19292"
     },
     {
       "path": "app/lib/features/manip/manip_models.dart",
@@ -399,8 +399,8 @@
     },
     {
       "path": "app/test/erase_service_test.dart",
-      "bytes": 2848,
-      "sha256": "e0ee29e9c9f0e4dcafdcd08aa62a1ff72dd187ac03971c11ceadf8fb011d6304"
+      "bytes": 3007,
+      "sha256": "6155a79f7bd0e301ef7165a7b8e833a8916d40de53780ee4d0fef690ed1296e6"
     },
     {
       "path": "app/test/lister_test.dart",
@@ -1319,7 +1319,7 @@
     },
     {
       "path": "native/debug_overlay/src/main/kotlin/com/visionengine/debugoverlay/AutoChecks.kt",
-      "bytes": 4267,
+      "bytes": 4381,
       "sha256": "161e5440c3446e7e822f5d0bc1a809e9722baa16b6ea65a19152b65b06fa7855"
     },
     {
@@ -1344,7 +1344,7 @@
     },
     {
       "path": "native/debug_overlay/src/main/kotlin/com/visionengine/debugoverlay/MainActivity.kt",
-      "bytes": 6304,
+      "bytes": 6469,
       "sha256": "310a9775bd370fc7287fb899f34bd541f814ba909ed756d00866b5517256c95f"
     },
     {
@@ -2310,6 +2310,6 @@
   ],
   "counts": {
     "files": 461,
-    "bytes": 35051428
+    "bytes": 35052719
   }
 }

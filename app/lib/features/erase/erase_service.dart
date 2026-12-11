@@ -42,13 +42,15 @@ class EraseService {
       for (int i = 0; i < rgbBytes.length; i++) {
         modelInput[i] = rgbBytes[i] / 255;
       }
-      final Uint8List? mask =
+      final MaskOutcome maskOutcome =
           await _maskFn(modelInput, modelSide, modelSide);
+      final Uint8List? mask = maskOutcome.mask;
       if (mask == null || mask.length != modelSide * modelSide) {
-        return const EraseReceipt(
+        return EraseReceipt(
           changed: false,
           verified: false,
-          warnings: <String>[
+          usedFallback: !maskOutcome.fromModel,
+          warnings: const <String>[
             'on-device model unavailable; source untouched (no upload)'
           ],
         );
@@ -88,6 +90,7 @@ class EraseService {
             File(target).existsSync() &&
             File(target).lengthSync() == png.length,
         outPath: target,
+        usedFallback: !maskOutcome.fromModel,
         warnings: sourceIntact
             ? const <String>[]
             : const <String>['WARNING: source bytes changed'],

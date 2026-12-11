@@ -8,10 +8,12 @@ class EraseReceipt {
     required this.verified,
     this.outPath = '',
     this.warnings = const <String>[],
+    this.usedFallback = false,
   });
 
   final bool changed;
   final bool verified;
   final String outPath;
   final List<String> warnings;
+  final bool usedFallback;
 }

@@ -8,30 +8,49 @@ import 'dart:typed_data';
 import 'package:flutter/services.dart';
 import 'package:tflite_flutter/tflite_flutter.dart';
 
-typedef MaskFn = Future<Uint8List?> Function(
+/// What the mask step produced, and whether the on-device model
+/// actually ran: `fromModel=false` means the deterministic local
+/// fallback was used instead, which the receipt must say.
+class MaskOutcome {
+  const MaskOutcome(this.mask, {required this.fromModel});
+
+  final Uint8List? mask;
+  final bool fromModel;
+}
+
+typedef MaskFn = Future<MaskOutcome> Function(
   Float32List rgb,
   int width,
   int height,
 );
 
-Future<Uint8List?> tfliteMask(
+Future<MaskOutcome> tfliteMask(
   Float32List rgb,
   int width,
   int height,
 ) async {
   final Interpreter? interpreter = await _createInterpreter();
   if (interpreter == null) {
-    return heuristicMask(rgb, width, height);
+    return MaskOutcome(
+      heuristicMask(rgb, width, height),
+      fromModel: false,
+    );
   }
   try {
     final List<int> inShape = interpreter.getInputTensor(0).shape;
     final List<int> outShape = interpreter.getOutputTensor(0).shape;
     if (inShape.length != 4 || outShape.length != 4) {
-      return heuristicMask(rgb, width, height);
+      return MaskOutcome(
+        heuristicMask(rgb, width, height),
+        fromModel: false,
+      );
     }
     final int inLen = inShape[1] * inShape[2] * inShape[3];
     if (inLen != rgb.length) {
-      return heuristicMask(rgb, width, height);
+      return MaskOutcome(
+        heuristicMask(rgb, width, height),
+        fromModel: false,
+      );
     }
     final int outLen = outShape[1] * outShape[2] * outShape[3];
     final Float32List raw = Float32List(outLen);
@@ -56,7 +75,7 @@ Future<Uint8List?> tfliteMask(
       mask[i] = (confidence.clamp(0.0, 1.0) * 255).round();
     }
     if (maskW == width && maskH == height) {
-      return mask;
+      return MaskOutcome(mask, fromModel: true);
     }
     final Uint8List resized = Uint8List(width * height);
     for (int y = 0; y < height; y++) {
@@ -66,9 +85,9 @@ Future<Uint8List?> tfliteMask(
         resized[y * width + x] = mask[sy * maskW + sx];
       }
     }
-    return resized;
+    return MaskOutcome(resized, fromModel: true);
   } catch (_) {
-    return heuristicMask(rgb, width, height);
+    return MaskOutcome(heuristicMask(rgb, width, height), fromModel: false);
   } finally {
     interpreter.close();
   }
