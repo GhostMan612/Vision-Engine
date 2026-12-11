@@ -21,6 +21,11 @@ Conflict law: RULES.md > other docs; executable files (`*.py`, `pubspec.yaml`, `
 
 > ## Where we are (2026-12-10, decision lock executed)
 
+- **Device evidence 2026-12-10:** Moto G (`ZT4222BMWN`) Flutter integration
+  suite 8/9 then MP4 retest GREEN after #73; BLU B160V native instrumented
+  suite 17/17 PASS (Extractor 6, Thumbs 6, Pipeline 1, UriPipeline 4) at
+  main `4f541bf`.
+
 - **Six decisions locked (grill, Glenn) and implemented:** Apache-2.0
   `LICENSE`; frozen reference RETIRED (local `flutter-final-v2` tag deleted,
   never pushed); MP9 DEFERRED with trigger (native must cover

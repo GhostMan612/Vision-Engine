@@ -68,7 +68,9 @@ the slow-moving facts.
 - **BLU B160V (BLU View 5), serial `7040016025040287`, Android 14 /
   API 34** — USB-connected to Glenn's laptop. All device evidence so
   far is B160V. S1 MP6 re-run accepted for B160V scope (13/13
-  instrumented tests). S4 stage (b) copied/quarantined DCIM run and
+  instrumented tests). **Native instrumented suite re-run 2026-12-10:
+  17/17 PASS** (Extractor 6, Thumbs 6, Pipeline 1, UriPipeline 4) on
+  main `4f541bf`. S4 stage (b) copied/quarantined DCIM run and
   stage (c) live DCIM still unverified; G2 real-shot smoke outstanding.
 - **Moto G 5G (2025, Android 16), serial `ZT4222BMWN`** — the S1
   requirement device. First device evidence 2026-12-10: the full Flutter
