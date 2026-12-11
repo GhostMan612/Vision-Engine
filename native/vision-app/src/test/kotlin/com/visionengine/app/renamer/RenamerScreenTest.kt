@@ -207,7 +207,15 @@ class RenamerScreenTest {
         // Robolectric's manual frame pumping disposes nodes mid-scroll
         // ("measure is called on a deactivated node"). Undo itself is
         // covered by undoRewritesManifestWithRestoredStatus; here we
-        // prove the execute click published the post-run state.
+        // prove the execute click published the post-run state. The
+        // execute result is published before the manifest finalize, so
+        // wait on the final state, not on executeResult alone.
+        composeRule.waitUntil(5_000) {
+            model.undoRemaining.value.isNotEmpty()
+        }
+        composeRule.waitUntil(5_000) {
+            model.reportText.value.contains("renamed=")
+        }
         assertTrue(model.undoRemaining.value.isNotEmpty())
         assertTrue(model.reportText.value.contains("renamed="))
     }

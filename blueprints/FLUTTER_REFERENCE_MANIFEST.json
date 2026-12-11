@@ -1784,7 +1784,7 @@
     },
     {
       "path": "native/vision-core/src/main/kotlin/com/visionengine/core/Ordering.kt",
-      "bytes": 1441,
+      "bytes": 1484,
       "sha256": "26f8c77ef3b08024452f91a3e48d9131e439b91d935a59e314e8f6b33cbe0370"
     },
     {
@@ -1869,7 +1869,7 @@
     },
     {
       "path": "native/vision-core/src/test/kotlin/com/visionengine/core/LibraryTest.kt",
-      "bytes": 6713,
+      "bytes": 6925,
       "sha256": "56c5f496458a0641d958d7777a835be397fe6f95e45e0ec2ae6e4bf472e179bb"
     },
     {
@@ -2310,6 +2310,6 @@
   ],
   "counts": {
     "files": 461,
-    "bytes": 35054383
+    "bytes": 35054638
   }
 }
