@@ -1319,8 +1319,8 @@
     },
     {
       "path": "native/debug_overlay/src/main/kotlin/com/visionengine/debugoverlay/AutoChecks.kt",
-      "bytes": 3263,
-      "sha256": "b61067b3ce9acd1395d3d5e0008fc1386c8911287a3db2b403859ee86003ef02"
+      "bytes": 4267,
+      "sha256": "161e5440c3446e7e822f5d0bc1a809e9722baa16b6ea65a19152b65b06fa7855"
     },
     {
       "path": "native/debug_overlay/src/main/kotlin/com/visionengine/debugoverlay/ChecklistItem.kt",
@@ -1344,8 +1344,8 @@
     },
     {
       "path": "native/debug_overlay/src/main/kotlin/com/visionengine/debugoverlay/MainActivity.kt",
-      "bytes": 5374,
-      "sha256": "18533a9598957472628e3111252fcb39796639c9a9839dd2d82ec4df100cfbaa"
+      "bytes": 6304,
+      "sha256": "310a9775bd370fc7287fb899f34bd541f814ba909ed756d00866b5517256c95f"
     },
     {
       "path": "native/debug_overlay/src/main/kotlin/com/visionengine/debugoverlay/OverlayConfig.kt",
@@ -1569,7 +1569,7 @@
     },
     {
       "path": "native/vision-android/src/test/kotlin/com/visionengine/android/saf/SafPickerTest.kt",
-      "bytes": 1623,
+      "bytes": 1672,
       "sha256": "9cdbb410a5007fc4b0224b3b0f6d90e007299444ce64c66addd9646dc2a7eeda"
     },
     {
@@ -1684,8 +1684,8 @@
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/renamer/RenamerScreenTest.kt",
-      "bytes": 8518,
-      "sha256": "0719624d8c973ea4c32b3476ff699b283a3d8b4f0e10821f00e3fdf89c44624d"
+      "bytes": 7739,
+      "sha256": "597d5142627044e6e02603e137eb98344999ea9d64dbf1e64304ed8bf52bba18"
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/renamer/RenamerViewModelTest.kt",
@@ -2310,6 +2310,6 @@
   ],
   "counts": {
     "files": 461,
-    "bytes": 35050224
+    "bytes": 35051428
   }
 }
