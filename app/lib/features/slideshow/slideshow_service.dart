@@ -184,7 +184,15 @@ SlideshowReceipt _buildSlideshowSync(
       warnings: <String>['encoder returned no bytes'],
     );
   }
-  File(outPath).writeAsBytesSync(out);
+  final File tmp = File('$outPath.tmp');
+  try {
+    tmp.writeAsBytesSync(out);
+    tmp.renameSync(outPath);
+  } finally {
+    if (tmp.existsSync()) {
+      tmp.deleteSync();
+    }
+  }
   return SlideshowReceipt(
     changed: true,
     verified: File(outPath).existsSync() && File(outPath).lengthSync() > 0,
