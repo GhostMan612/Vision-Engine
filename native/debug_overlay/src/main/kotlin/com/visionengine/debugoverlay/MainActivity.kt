@@ -25,6 +25,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -34,11 +35,15 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.withContext
 
 /** MainActivity — the reusable smoke-checklist screen. */
 class MainActivity : ComponentActivity() {
 
     private val store by lazy { ChecklistStore(this) }
+    private val autoCheckLock = Mutex()
+    private var refresh by mutableIntStateOf(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,27 +57,49 @@ class MainActivity : ComponentActivity() {
             ) {
                 SmokeChecklistScreen(
                     store,
-                    onRunAutoChecks = { lifecycleScope.launch(Dispatchers.IO) { runAutoChecks() } },
+                    refreshKey = refresh,
+                    onRunAutoChecks = {
+                        lifecycleScope.launch {
+                            withContext(Dispatchers.IO) { runAutoChecks() }
+                            refresh += 1
+                        }
+                    },
                 )
             }
         }
-        lifecycleScope.launch { runAutoChecks() }
+        lifecycleScope.launch {
+            withContext(Dispatchers.IO) { runAutoChecks() }
+            refresh += 1
+        }
     }
 
-    /** Runs the automated legs ([AutoChecks]) for all `auto` items. */
+    /**
+     * Runs the automated legs ([AutoChecks]) for all `auto` items.
+     *
+     * Single-flight: the lifecycle launch and the button can fire
+     * together, and two concurrent runs used to clobber each other's
+     * results. A second caller returns immediately.
+     */
     private suspend fun runAutoChecks() {
-        for (item in store.load().filter { it.auto }) {
-            val (status, detail) = when (item.id) {
-                "launch_offline" -> AutoChecks.launchOffline(store.context, OverlayConfig.MAIN_APP_PACKAGE)
-                "focus_offline" -> AutoChecks.focusOffline(store.context, OverlayConfig.MAIN_APP_PACKAGE)
-                else -> ItemStatus.OPEN to ""
+        if (!autoCheckLock.tryLock()) {
+            return
+        }
+        try {
+            for (item in store.load().filter { it.auto }) {
+                val (status, detail) = when (item.id) {
+                    "launch_offline" -> AutoChecks.launchOffline(store.context, OverlayConfig.MAIN_APP_PACKAGE)
+                    "focus_offline" -> AutoChecks.focusOffline(store.context, OverlayConfig.MAIN_APP_PACKAGE)
+                    else -> ItemStatus.OPEN to ""
+                }
+                val updated = item.copy(status = status)
+                store.save(updated)
+                if (detail.isNotBlank()) {
+                    val appended = (updated.notes + if (updated.notes.isBlank()) "" else "; " + detail).trim()
+                    store.setNotes(item.id, appended)
+                }
             }
-            val updated = item.copy(status = status)
-            store.save(updated)
-            if (detail.isNotBlank()) {
-                val appended = (updated.notes + if (updated.notes.isBlank()) "" else "; " + detail).trim()
-                store.setNotes(item.id, appended)
-            }
+        } finally {
+            autoCheckLock.unlock()
         }
     }
 }
@@ -81,8 +108,9 @@ class MainActivity : ComponentActivity() {
 fun SmokeChecklistScreen(
     store: ChecklistStore,
     onRunAutoChecks: () -> Unit,
+    refreshKey: Int = 0,
 ) {
-    var items by remember { mutableStateOf(store.load()) }
+    var items by remember(refreshKey) { mutableStateOf(store.load()) }
 
     fun save(item: ChecklistItem) {
         store.save(item)

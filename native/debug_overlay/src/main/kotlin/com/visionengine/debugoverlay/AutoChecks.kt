@@ -7,6 +7,7 @@ package com.visionengine.debugoverlay
 import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
+import android.provider.Settings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -27,6 +28,12 @@ object AutoChecks {
         context: Context,
         mainAppPackage: String,
     ): Pair<ItemStatus, String> {
+        // The item is specifically about an OFFLINE launch: passing just
+        // because the app starts while online would be a false positive.
+        if (!airplaneModeOn(context)) {
+            return ItemStatus.OPEN to
+                "airplane mode is OFF - enable it, then rerun"
+        }
         val launched = withContext(Dispatchers.Main.immediate) {
             val intent = Intent(Intent.ACTION_MAIN).apply {
                 addCategory(Intent.CATEGORY_LAUNCHER)
@@ -50,18 +57,36 @@ object AutoChecks {
         }
     }
 
-    /** "App has foreground focus": the main app is in the running app processes. */
+    /** "App has foreground focus": the main app's process is in the foreground. */
     suspend fun focusOffline(
         context: Context,
         mainAppPackage: String,
     ): Pair<ItemStatus, String> {
         return withContext(Dispatchers.IO) {
-            val running = runningAppProcesses(context)
-            if (running.contains(mainAppPackage)) {
-                ItemStatus.PASS to "$mainAppPackage is running: $running"
-            } else {
-                ItemStatus.FAIL to "$mainAppPackage not in running app processes: $running"
+            val process = runningAppProcesses(context)
+                .firstOrNull { it.processName == mainAppPackage }
+            when {
+                process == null -> ItemStatus.FAIL to
+                    "$mainAppPackage is not running"
+                process.importance ==
+                    ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND ->
+                    ItemStatus.PASS to "$mainAppPackage is foreground"
+                else -> ItemStatus.FAIL to
+                    "$mainAppPackage is not foreground " +
+                    "(importance=${process.importance})"
             }
+        }
+    }
+
+    private fun airplaneModeOn(context: Context): Boolean {
+        return try {
+            Settings.Global.getInt(
+                context.contentResolver,
+                Settings.Global.AIRPLANE_MODE_ON,
+                0,
+            ) == 1
+        } catch (e: Exception) {
+            false
         }
     }
 
@@ -72,16 +97,18 @@ object AutoChecks {
     ): Boolean = withContext(Dispatchers.IO) {
         val deadline = System.currentTimeMillis() + timeoutMs
         while (System.currentTimeMillis() < deadline) {
-            if (runningAppProcesses(context).contains(packageName)) {
+            if (runningAppProcesses(context).any { it.processName == packageName }) {
                 return@withContext true
             }
             delay(POLL_MS)
         }
-        runningAppProcesses(context).contains(packageName)
+        runningAppProcesses(context).any { it.processName == packageName }
     }
 
-    private fun runningAppProcesses(context: Context): List<String> {
+    private fun runningAppProcesses(
+        context: Context,
+    ): List<ActivityManager.RunningAppProcessInfo> {
         val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
-        return am?.runningAppProcesses.orEmpty().map { it.processName }
+        return am?.runningAppProcesses.orEmpty()
     }
 }
