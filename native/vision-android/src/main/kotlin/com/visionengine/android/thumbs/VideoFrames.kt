@@ -129,23 +129,27 @@ object VideoFrames {
             if (target !== frame) {
                 frame.recycle()
             }
-            val out = ByteArrayOutputStream()
             try {
-                if (!target.compress(
-                        Bitmap.CompressFormat.JPEG,
-                        85,
-                        out,
+                val out = ByteArrayOutputStream()
+                try {
+                    if (!target.compress(
+                            Bitmap.CompressFormat.JPEG,
+                            85,
+                            out,
+                        )
+                    ) {
+                        return null
+                    }
+                    return VideoFrame(
+                        out.toByteArray(),
+                        target.width,
+                        target.height,
                     )
-                ) {
-                    target.recycle()
-                    return null
+                } finally {
+                    out.close()
                 }
-                val encoded = out.toByteArray()
-                val result = VideoFrame(encoded, target.width, target.height)
-                target.recycle()
-                return result
             } finally {
-                out.close()
+                target.recycle()
             }
         } catch (e: Exception) {
             return null

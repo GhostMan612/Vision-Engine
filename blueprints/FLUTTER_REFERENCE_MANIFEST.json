@@ -284,7 +284,7 @@
     },
     {
       "path": "app/lib/features/erase/erase_models.dart",
-      "bytes": 565,
+      "bytes": 584,
       "sha256": "a7f68fb70749f5cc6dd9f6d64bf5c4ce11e69feb7e67027984dfc2f1869ccd50"
     },
     {
@@ -299,7 +299,7 @@
     },
     {
       "path": "app/lib/features/erase/tflite_mask.dart",
-      "bytes": 4718,
+      "bytes": 4878,
       "sha256": "bdbe5c47bcf82a78db31bfaa4c9f693a29eb5610684db47a667c8f8354e19292"
     },
     {
@@ -1484,8 +1484,8 @@
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/saf/GrantHealth.kt",
-      "bytes": 719,
-      "sha256": "c972d94704e90450c67ef7da435b50492cda9fed6e1ca4bb5e0053b5ca496937"
+      "bytes": 914,
+      "sha256": "bee255c8f319187870e87e5070aecc41b73557478f48657883286caaca0e8f6c"
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/saf/GrantModel.kt",
@@ -1509,13 +1509,13 @@
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/thumbs/PhotoThumbs.kt",
-      "bytes": 5140,
-      "sha256": "17cfa12bc353c3160a2912739f8229668c521d27acb43b3c9d2f47b5a0d14245"
+      "bytes": 5255,
+      "sha256": "71fe9ef64d799deb5020481126ff6247cbccc91f25a2ce30ada648094ce8b671"
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/thumbs/VideoFrames.kt",
-      "bytes": 4817,
-      "sha256": "0769286971bbb9fb1843fac551dedf0889fd160faa9efcafe94e19495a92ee14"
+      "bytes": 4917,
+      "sha256": "a3646c5a4500fdc77f6e2a75353b0582d13ffb1919680f22adb9dfaae4d7f12e"
     },
     {
       "path": "native/vision-android/src/main/kotlin/com/visionengine/android/tracing/TraceSection.kt",
@@ -1684,8 +1684,8 @@
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/renamer/RenamerScreenTest.kt",
-      "bytes": 7739,
-      "sha256": "597d5142627044e6e02603e137eb98344999ea9d64dbf1e64304ed8bf52bba18"
+      "bytes": 8092,
+      "sha256": "7de5d3c90ab2364f4ad8f3aa722e8b706472d531d283aca3cca562ab54fa8fb3"
     },
     {
       "path": "native/vision-app/src/test/kotlin/com/visionengine/app/renamer/RenamerViewModelTest.kt",
@@ -1744,8 +1744,8 @@
     },
     {
       "path": "native/vision-core/src/main/kotlin/com/visionengine/core/DetailFields.kt",
-      "bytes": 5149,
-      "sha256": "6759d649f9841b829cb88125e588a57ede59ba7e64fcb6d511a459431c6bfa4a"
+      "bytes": 5482,
+      "sha256": "8d094b827eb41a9d4c509255b6f4046c92a66c7dc5615b8a9405ea63f0a9a81f"
     },
     {
       "path": "native/vision-core/src/main/kotlin/com/visionengine/core/ExtractStatus.kt",
@@ -1784,8 +1784,8 @@
     },
     {
       "path": "native/vision-core/src/main/kotlin/com/visionengine/core/Ordering.kt",
-      "bytes": 1364,
-      "sha256": "732d790a90d5bbdef6d79aba0833fbd8512c7a374d0b281d87b4b39a2b4a33bd"
+      "bytes": 1441,
+      "sha256": "26f8c77ef3b08024452f91a3e48d9131e439b91d935a59e314e8f6b33cbe0370"
     },
     {
       "path": "native/vision-core/src/main/kotlin/com/visionengine/core/PhotoMeta.kt",
@@ -1849,8 +1849,8 @@
     },
     {
       "path": "native/vision-core/src/test/kotlin/com/visionengine/core/DetailFieldsTest.kt",
-      "bytes": 9048,
-      "sha256": "311d2a46db05575239513dcd65eddc0fb9b1b1722083b94984ffc13af08b519a"
+      "bytes": 9236,
+      "sha256": "c3811444e7cd281e7e9e1a60414faf205436776eee36a97206c748c52279b9f3"
     },
     {
       "path": "native/vision-core/src/test/kotlin/com/visionengine/core/DimensionsTest.kt",
@@ -1869,8 +1869,8 @@
     },
     {
       "path": "native/vision-core/src/test/kotlin/com/visionengine/core/LibraryTest.kt",
-      "bytes": 6589,
-      "sha256": "c10c088946d7647631a1362e41018247359a3b0eb841f2d8cf8f86bd9bda3807"
+      "bytes": 6713,
+      "sha256": "56c5f496458a0641d958d7777a835be397fe6f95e45e0ec2ae6e4bf472e179bb"
     },
     {
       "path": "native/vision-core/src/test/kotlin/com/visionengine/core/MimeTypesTest.kt",
@@ -2310,6 +2310,6 @@
   ],
   "counts": {
     "files": 461,
-    "bytes": 35052719
+    "bytes": 35054383
   }
 }

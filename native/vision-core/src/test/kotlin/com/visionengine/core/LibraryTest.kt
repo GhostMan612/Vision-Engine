@@ -72,6 +72,10 @@ class OrderingTest {
         assertTrue(pageOf(all, offset = 5, limit = 2).isEmpty())
         assertTrue(pageOf(all, offset = -1, limit = 2).isEmpty())
         assertTrue(pageOf(all, offset = 0, limit = 0).isEmpty())
+        assertEquals(
+            listOf(1, 2, 3, 4),
+            pageOf(all, offset = 1, limit = Int.MAX_VALUE),
+        )
     }
 }
 
