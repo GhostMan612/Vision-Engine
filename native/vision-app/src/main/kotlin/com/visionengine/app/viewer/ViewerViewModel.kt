@@ -204,6 +204,9 @@ class ViewerViewModel(
             return
         }
         loadJob?.cancel()
+        // A fresh generation: the cancelled job's finally must not clear
+        // _loading while the new load runs, and it must stop publishing.
+        loadGeneration++
         coroutineScope {
             loadJob = coroutineContext[Job]
             _loading.value = true
@@ -266,6 +269,7 @@ class ViewerViewModel(
             _hasMore.value = false
             return
         }
+        val updates = LinkedHashMap<String, ViewerRecord>()
         for (index in page.indices) {
             val fetched = try {
                 withContext(Dispatchers.IO) {
@@ -308,7 +312,20 @@ class ViewerViewModel(
             } else {
                 fetched.info.reason
             }
-            updateRecord(page[index].source.id, status, bitmap, reason)
+            updates[page[index].source.id] = ViewerRecord(
+                page[index],
+                status,
+                bitmap,
+                reason,
+            )
+        }
+        // One pass, one emission per page instead of one per record.
+        if (updates.isNotEmpty()) {
+            _records.value = _records.value.map { viewerRecord ->
+                updates[viewerRecord.record.source.id] ?: viewerRecord
+            }
+            val lastId = updates.keys.last()
+            enforceBitmapCap(lastId)
         }
     }
 
