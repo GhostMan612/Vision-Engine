@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import java.io.IOException
 
@@ -28,6 +29,18 @@ data class AppUiState(
     val appName: String = "Vision Engine",
     val ready: Boolean = true,
 )
+
+/** One sealed state for the folder screen instead of four parallel flows. */
+sealed interface FoldersUiState {
+    data object Loading : FoldersUiState
+
+    data class Loaded(
+        val entries: List<GrantEntry>,
+        val persistedUris: Set<String>,
+        val lastDiscovery: Map<String, GrantDiscovery>,
+        val pickFailure: String?,
+    ) : FoldersUiState
+}
 
 class MainViewModel(
     private val store: GrantStore,
@@ -37,18 +50,22 @@ class MainViewModel(
     private val _uiState = MutableStateFlow(AppUiState())
     val uiState: StateFlow<AppUiState> = _uiState.asStateFlow()
 
-    val entries: Flow<List<GrantEntry>> = store.entries
-
     private val _persistedUris = MutableStateFlow<Set<String>>(emptySet())
-    val persistedUris: StateFlow<Set<String>> = _persistedUris.asStateFlow()
 
     private val _lastDiscovery =
         MutableStateFlow<Map<String, GrantDiscovery>>(emptyMap())
-    val lastDiscovery: StateFlow<Map<String, GrantDiscovery>> =
-        _lastDiscovery.asStateFlow()
 
     private val _pickFailure = MutableStateFlow<String?>(null)
-    val pickFailure: StateFlow<String?> = _pickFailure.asStateFlow()
+
+    val foldersUiState: Flow<FoldersUiState> = combine(
+        store.entries,
+        _persistedUris,
+        _lastDiscovery,
+        _pickFailure,
+    ) { entries, persisted, discovery, failure ->
+        FoldersUiState.Loaded(entries, persisted, discovery, failure)
+            as FoldersUiState
+    }
 
     suspend fun refreshHealth(resolver: ContentResolver) {
         _persistedUris.value = persistedGrantUris(resolver)
