@@ -81,7 +81,15 @@ class EraseService {
         );
       }
       final String target = _editPath(path, '.png');
-      await File(target).writeAsBytes(png);
+      final File tmp = File('$target.tmp');
+      try {
+        tmp.writeAsBytesSync(png);
+        tmp.renameSync(target);
+      } finally {
+        if (tmp.existsSync()) {
+          tmp.deleteSync();
+        }
+      }
       final Uint8List after = await File(path).readAsBytes();
       final bool sourceIntact = _sameBytes(sourceBytes, after);
       return EraseReceipt(
